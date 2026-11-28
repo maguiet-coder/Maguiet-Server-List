@@ -5,6 +5,11 @@
 
 const CAMBIOS = [
  {
+  "fecha": "2026-11-28",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Skeletal Shenanigans  (#59, 55 pts, Medium Demon)."
+ },
+ {
   "fecha": "2026-11-24",
   "tipo": "puntos",
   "texto": "Allegiance: 1100 → 1060 pts."
