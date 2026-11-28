@@ -569,6 +569,15 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Bloodbath Z ",
+    "video": "https://youtu.be/L60crdA1hrc",
+    "id": "21761387",
+    "creador": "Zyzyx",
+    "puntos": 54,
+    "dificultad": "Medium Demon",
+    "leaderboard": []
+  },
+  {
     "nombre": "Electrodynamix v2",
     "video": "https://youtu.be/LO6_3xeI-BA?si=IbKX_WU3KRiYcDFZ",
     "id": "839175",
