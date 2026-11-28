@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-11-28",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Bloodbath Z  (#43, 54 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-11-28",
   "tipo": "puesto",
   "texto": "Skeletal Shenanigans : sube del puesto #59 al #42."
  },
