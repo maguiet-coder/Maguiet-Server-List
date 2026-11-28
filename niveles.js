@@ -556,6 +556,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Skeletal Shenanigans ",
+    "video": "https://youtu.be/mgzTHUKATqo",
+    "id": "118609879",
+    "creador": "YoReid",
+    "puntos": 55,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
+  },
+  {
     "nombre": "Electrodynamix v2",
     "video": "https://youtu.be/LO6_3xeI-BA?si=IbKX_WU3KRiYcDFZ",
     "id": "839175",
@@ -863,19 +876,6 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
-      }
-    ]
-  },
-  {
-    "nombre": "Skeletal Shenanigans ",
-    "video": "https://youtu.be/mgzTHUKATqo",
-    "id": "118609879",
-    "creador": "YoReid",
-    "puntos": 55,
-    "dificultad": "Medium Demon",
-    "leaderboard": [
-      {
-        "jugador": "Aiman89"
       }
     ]
   }
