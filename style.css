@@ -1332,6 +1332,12 @@ html.saliendo body { opacity: 0; transition: opacity 0.16s ease; }
 .logro[data-tier="4"] { --anillo: #ffd166; --brillo: rgba(255, 209, 102, 0.4); }
 .logro[data-tier="5"] { --anillo: #ff8a2b; --brillo: rgba(255, 138, 43, 0.45); }
 .logro[data-tier="6"] { --anillo: #ff5a3c; --brillo: rgba(255, 90, 60, 0.5); }
+.logro[data-tier="7"] { --anillo: #b388ff; --brillo: rgba(179, 136, 255, 0.5); }
+.logro[data-tier="8"] { --anillo: #4dd0e1; --brillo: rgba(77, 208, 225, 0.5); }
+.logro[data-tier="9"] { --anillo: #ff5ec4; --brillo: rgba(255, 94, 196, 0.55); }
+.logro[data-tier="10"] { --anillo: #fff1b8; --brillo: rgba(255, 241, 184, 0.65); animation: brillo-cumbre 2.6s ease-in-out infinite; }
+.logro[data-tier="especial"] { --anillo: #5eead4; --brillo: rgba(94, 234, 212, 0.45); }
+@keyframes brillo-cumbre { 50% { filter: drop-shadow(0 0 9px rgba(255, 241, 184, 0.75)); } }
 
 .nombre-linea { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.55rem; }
 .nombre-linea .logro { font-size: 0.8rem; }
@@ -1424,3 +1430,39 @@ button.logro-card:hover { border-color: var(--orange); background: var(--card-ho
 }
 
 .insignias-mas:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ---------- Lista: arreglos ---------- */
+
+/* Al buscar, la lista se redibuja sin repetir la animación de entrada (evita el parpadeo) */
+.level-list[data-filtrado] > li { animation: none; }
+
+/* Tarjeta de un nivel sin vídeo */
+.thumb.sin-video { display: grid; place-items: center; }
+.thumb.sin-video::before { content: "Sin vídeo"; color: var(--muted); font-size: 0.9rem; }
+
+/* El botón de cerrar acompaña al menú aunque se desplace (antes se perdía de vista en el móvil) */
+.level-dialog > .close {
+  position: sticky;
+  top: 0.4rem;
+  right: auto;
+  float: right;
+  margin: -0.55rem -0.35rem 0 0;
+}
+
+/* En pantallas táctiles no hay "pasar el cursor": que las tarjetas no se queden marcadas tras tocarlas */
+@media (hover: none) {
+  .level-card:hover {
+    transform: none;
+    background: var(--card);
+    border-color: rgba(255, 138, 43, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .player-card.level-card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 14px rgba(0, 0, 0, 0.3); }
+  .level-card:hover::before { opacity: 0; }
+  .level-card:hover .thumb img { transform: none; }
+  .level-card:hover .play { transform: translate(-50%, -50%); background: rgba(18, 18, 20, 0.78); }
+  .hub-btn:hover { transform: none; background: var(--card); border-color: var(--line); }
+  .hub-btn:hover strong::after { opacity: 0; transform: translateX(-6px); }
+  .hub-main:hover { transform: none; box-shadow: 0 14px 40px rgba(232, 100, 28, 0.3); }
+  .hub-main:hover::after { transform: translateX(-100%); }
+}

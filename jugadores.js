@@ -7,6 +7,17 @@ const Jug = (function () {
   const categorias = () => (typeof CATEGORIAS === "undefined" ? [] : CATEGORIAS);
   const totalNiveles = () => (typeof NIVELES === "undefined" ? 0 : NIVELES.length);
   const totalPacks = () => (typeof PACKS === "undefined" ? 0 : PACKS.length);
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); // 10000 -> 10.000
+  // Cuántas personas distintas se han pasado un nivel
+  const victores = (nivel) => new Set((nivel.leaderboard || []).map((r) => String(r.jugador || "").trim().toLowerCase()).filter(Boolean)).size;
+  // El nivel que menos puntos da y el que más (solo si hay al menos 3 niveles y no todos valen lo mismo)
+  function extremos() {
+    const n = typeof NIVELES === "undefined" ? [] : NIVELES;
+    if (n.length < 3) return null;
+    let min = n[0], max = n[0];
+    n.forEach((x) => { if (pts(x.puntos) < pts(min.puntos)) min = x; if (pts(x.puntos) > pts(max.puntos)) max = x; });
+    return pts(min.puntos) === pts(max.puntos) ? null : [min, max];
+  }
 
   // Jugadores ordenados por puntos, con todo lo necesario para calcular sus logros
   function calcular() {
@@ -21,7 +32,7 @@ const Jug = (function () {
       if (!mapa.has(clave)) mapa.set(clave, { nombre, puntos: 0, completions: [], packs: [], primeros: 0, creados: 0, difs: new Set() });
       const j = mapa.get(clave);
       if (j.completions.some((c) => c.nivel === nivel)) return;
-      j.completions.push({ nivel, puesto: i + 1, fecha: r.fecha || "" });
+      j.completions.push({ nivel, puesto: i + 1, fecha: r.fecha || "", orden: k });
       j.puntos += pts(nivel.puntos);
       if (k === 0) j.primeros++; // el primero de la leaderboard de un nivel es su first victor
       j.difs.add(nivel.dificultad);
@@ -67,6 +78,15 @@ const Jug = (function () {
       case "todosNiveles": return totalNiveles() >= 3 && j.completions.length === totalNiveles();
       case "todosPacks": return totalPacks() >= 1 && j.packs.length === totalPacks();
       case "todo": return totalNiveles() >= 3 && j.completions.length === totalNiveles() && totalPacks() >= 1 && j.packs.length === totalPacks();
+      case "hardestPts": return pts(j.hardest.nivel.puntos) >= l.valor;
+      case "podioNivel": return j.completions.some((c) => c.orden < l.valor);
+      case "unico": return j.completions.some((c) => victores(c.nivel) === 1);
+      case "escalera": { const e = extremos(); return !!e && e.every((n) => j.completions.some((c) => c.nivel === n)); }
+      case "mismoDia": {
+        const dias = {};
+        j.completions.forEach((c) => { if (c.fecha) dias[c.fecha] = (dias[c.fecha] || 0) + 1; });
+        return Object.values(dias).some((n) => n >= l.valor);
+      }
       default: return false;
     }
   }
@@ -102,7 +122,7 @@ const Jug = (function () {
   function insignia(l, conTitulo) {
     const s = document.createElement("span");
     s.className = "logro";
-    s.dataset.tier = l.nivel;
+    s.dataset.tier = l.anillo || l.nivel;
     s.textContent = l.icono;
     if (conTitulo !== false) s.title = `${l.nombre}: ${l.desc}`;
     return s;
@@ -113,7 +133,7 @@ const Jug = (function () {
     if (l.detalle) return l.detalle;
     const v = l.valor;
     switch (l.tipo) {
-      case "puntos": return `Alcanza ${v} puntos totales en la leaderboard. Cuentan los puntos de cada nivel que te has pasado y los bonus de los packs que hayas completado enteros.`;
+      case "puntos": return `Alcanza ${fmt(v)} puntos totales en la leaderboard. Cuentan los puntos de cada nivel que te has pasado y los bonus de los packs que hayas completado enteros.`;
       case "completions": return `Completa ${v === 1 ? "al menos un nivel" : v + " niveles distintos"} de la lista. Cada nivel cuenta una sola vez, sin importar su dificultad ni su puesto.`;
       case "hardest": return `Tu Hardest Completion, que es el nivel que más puntos te da de todos los que te has pasado, tiene que ser de dificultad ${v}${v === "Extreme Demon" ? "" : " o superior"}. Cuanto más difícil sea el nivel, más alto llegas.`;
       case "packs": return `Completa ${v === 1 ? "un pack entero" : v + " packs enteros"}: hay que pasarse todos los niveles de cada pack. Además de este logro, cada pack completado te da su bonus de puntos.`;
@@ -126,6 +146,11 @@ const Jug = (function () {
       case "todosNiveles": return "Pásate absolutamente todos los niveles de la lista (hace falta que haya al menos 3). Si se añade un nivel nuevo, tendrás que pasártelo también para conservarlo.";
       case "todosPacks": return "Completa todos los packs que haya en la web, con todos los niveles de cada uno. Si se añade un pack nuevo, tendrás que completarlo también para conservar el logro.";
       case "todo": return "Pásate todos los niveles de la lista y completa todos los packs. Es el logro más difícil de conservar: cualquier nivel o pack nuevo te obliga a ponerte al día.";
+      case "hardestPts": return `Que el nivel que más puntos te da, tu Hardest Completion, valga ${fmt(v)} puntos o más. Cuanto más difícil el nivel, más puntos da.`;
+      case "podioNivel": return `Sé uno de los ${v} primeros de la leaderboard de algún nivel, es decir, de las primeras personas en pasárselo. Cuenta el orden en que aparecen en la leaderboard de ese nivel.`;
+      case "unico": return "Sé la única persona de la leaderboard de algún nivel. Se pierde en cuanto otro jugador se lo pase, así que cuanto más difícil sea el nivel, más durará.";
+      case "escalera": return "Pásate el nivel que menos puntos da de toda la lista y también el que más puntos da. Hace falta que haya al menos 3 niveles y que no valgan todos lo mismo.";
+      case "mismoDia": return `Pásate ${v} niveles el mismo día. Se usa la fecha que figure en las leaderboards, así que solo cuentan las completions que tengan fecha.`;
       default: return l.desc;
     }
   }

@@ -20,7 +20,7 @@ const dialog = $("logro-dialog");
 
 function abrir(logro, cat, total, quienes) {
   $("lg-emoji").replaceChildren(Jug.insignia(logro, false));
-  $("lg-tema").textContent = `${cat.nombre} · escalón ${logro.nivel} de ${total}`;
+  $("lg-tema").textContent = logro.anillo ? `${cat.nombre} · logro especial` : `${cat.nombre} · escalón ${logro.nivel} de ${total}`;
   $("lg-nombre").textContent = logro.nombre;
   $("lg-larga").textContent = Jug.explicacion(logro);
   $("lg-titulo-quien").textContent = `Lo tienen (${quienes.length})`;

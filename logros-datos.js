@@ -21,6 +21,12 @@
 //         cuantos       -> ha completado >= cantidad niveles de dificultad valor o superior
 //         todosNiveles  -> ha completado todos los niveles de la lista
 //         todo          -> todos los niveles y todos los packs
+//         hardestPts    -> el nivel que más puntos le da (su Hardest) vale >= valor puntos
+//         podioNivel    -> es de los primeros "valor" en pasarse algún nivel
+//         unico         -> es la única persona que se ha pasado algún nivel
+//         escalera      -> se ha pasado el nivel que menos puntos da y el que más
+//         mismoDia      -> se ha pasado >= valor niveles el mismo día (usa la fecha de las leaderboards)
+//  "anillo" (opcional) cambia el color del aro de la insignia: los logros sueltos usan "especial".
 // =====================================================================
 
 const CATEGORIAS = [
@@ -34,16 +40,22 @@ const CATEGORIAS = [
   { id: "especialistas", nombre: "Especialistas", desc: "Por acumular niveles difíciles.", peso: 4 },
   { id: "packs", nombre: "Packs", desc: "Por los packs de niveles que has completado enteros.", peso: 3 },
   { id: "creadores", nombre: "Creadores", desc: "Por tener niveles propios en la lista.", peso: 3 },
-  { id: "variedad", nombre: "Variedad", desc: "Por haber probado dificultades distintas.", peso: 2 }
+  { id: "variedad", nombre: "Variedad", desc: "Por haber probado dificultades distintas.", peso: 2 },
+  { id: "botin", nombre: "Botín", desc: "Por los puntos que te da un solo nivel, el de tu Hardest Completion.", peso: 3 },
+  { id: "especiales", nombre: "Especiales", desc: "Logros sueltos, cada uno con su condición concreta.", peso: 3 }
 ];
 
 const LOGROS = [
   { id: "puntos-50", categoria: "puntos", nivel: 1, icono: "🌱", nombre: "Calentando", desc: "Suma 50 puntos.", tipo: "puntos", valor: 50 },
   { id: "puntos-250", categoria: "puntos", nivel: 2, icono: "🔥", nombre: "Cogiendo ritmo", desc: "Suma 250 puntos.", tipo: "puntos", valor: 250 },
   { id: "puntos-500", categoria: "puntos", nivel: 3, icono: "⚡", nombre: "Sin frenos", desc: "Suma 500 puntos.", tipo: "puntos", valor: 500 },
-  { id: "puntos-1000", categoria: "puntos", nivel: 4, icono: "💎", nombre: "Bolsillos llenos", desc: "Suma 1000 puntos.", tipo: "puntos", valor: 1000 },
-  { id: "puntos-2500", categoria: "puntos", nivel: 5, icono: "🏆", nombre: "Pa' la vitrina", desc: "Suma 2500 puntos.", tipo: "puntos", valor: 2500 },
-  { id: "puntos-5000", categoria: "puntos", nivel: 6, icono: "🌠", nombre: "Fuera de órbita", desc: "Suma 5000 puntos.", tipo: "puntos", valor: 5000 },
+  { id: "puntos-1000", categoria: "puntos", nivel: 4, icono: "💎", nombre: "Bolsillos llenos", desc: "Suma 1.000 puntos.", tipo: "puntos", valor: 1000 },
+  { id: "puntos-2500", categoria: "puntos", nivel: 5, icono: "🏆", nombre: "Pa' la vitrina", desc: "Suma 2.500 puntos.", tipo: "puntos", valor: 2500 },
+  { id: "puntos-5000", categoria: "puntos", nivel: 6, icono: "🌠", nombre: "Fuera de órbita", desc: "Suma 5.000 puntos.", tipo: "puntos", valor: 5000 },
+  { id: "puntos-10000", categoria: "puntos", nivel: 7, icono: "☄️", nombre: "Bola de fuego", desc: "Suma 10.000 puntos.", tipo: "puntos", valor: 10000 },
+  { id: "puntos-25000", categoria: "puntos", nivel: 8, icono: "🌌", nombre: "Ya ni se ve", desc: "Suma 25.000 puntos.", tipo: "puntos", valor: 25000 },
+  { id: "puntos-50000", categoria: "puntos", nivel: 9, icono: "🛸", nombre: "Viene de otro planeta", desc: "Suma 50.000 puntos.", tipo: "puntos", valor: 50000 },
+  { id: "puntos-100000", categoria: "puntos", nivel: 10, icono: "🐉", nombre: "Cien mil, ahí es nada", desc: "Suma 100.000 puntos.", tipo: "puntos", valor: 100000 },
 
   { id: "hard-easy", categoria: "hardest", nivel: 1, icono: "🐣", nombre: "Novato en demons", desc: "Tu Hardest Completion es un Easy Demon o superior.", tipo: "hardest", valor: "Easy Demon" },
   { id: "hard-medium", categoria: "hardest", nivel: 2, icono: "🦊", nombre: "Ya muerde", desc: "Tu Hardest Completion es un Medium Demon o superior.", tipo: "hardest", valor: "Medium Demon" },
@@ -90,5 +102,15 @@ const LOGROS = [
 
   { id: "var-3", categoria: "variedad", nivel: 1, icono: "🎲", nombre: "De todo un poco", desc: "Pásate niveles de 3 dificultades distintas.", tipo: "variedad", valor: 3 },
   { id: "var-4", categoria: "variedad", nivel: 2, icono: "🌈", nombre: "Para todos los gustos", desc: "Pásate niveles de 4 dificultades distintas.", tipo: "variedad", valor: 4 },
-  { id: "var-5", categoria: "variedad", nivel: 3, icono: "🧪", nombre: "Lo ha probado todo", desc: "Pásate niveles de las 5 dificultades.", tipo: "variedad", valor: 5 }
+  { id: "var-5", categoria: "variedad", nivel: 3, icono: "🧪", nombre: "Lo ha probado todo", desc: "Pásate niveles de las 5 dificultades.", tipo: "variedad", valor: 5 },
+
+  { id: "botin-100", categoria: "botin", nivel: 1, icono: "🪙", nombre: "Buen trozo", desc: "Un solo nivel te da 100 puntos o más.", tipo: "hardestPts", valor: 100 },
+  { id: "botin-300", categoria: "botin", nivel: 2, icono: "💰", nombre: "Pez gordo", desc: "Un solo nivel te da 300 puntos o más.", tipo: "hardestPts", valor: 300 },
+  { id: "botin-600", categoria: "botin", nivel: 3, icono: "🏦", nombre: "Caja fuerte", desc: "Un solo nivel te da 600 puntos o más.", tipo: "hardestPts", valor: 600 },
+  { id: "botin-1000", categoria: "botin", nivel: 4, icono: "🏺", nombre: "Reliquia", desc: "Un solo nivel te da 1.000 puntos o más.", tipo: "hardestPts", valor: 1000 },
+
+  { id: "esp-podio", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🏃", nombre: "De los primeros", desc: "Sé de los 3 primeros en pasarte un nivel.", tipo: "podioNivel", valor: 3 },
+  { id: "esp-unico", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🦄", nombre: "Único en el mundo", desc: "Sé la única persona que se ha pasado un nivel.", tipo: "unico", valor: 1 },
+  { id: "esp-escalera", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🪜", nombre: "Escalera completa", desc: "Pásate el nivel que menos puntos da y el que más.", tipo: "escalera", valor: 1 },
+  { id: "esp-dia", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🎢", nombre: "Día de locos", desc: "Pásate 3 niveles el mismo día.", tipo: "mismoDia", valor: 3 }
 ];
