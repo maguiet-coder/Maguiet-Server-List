@@ -284,6 +284,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Allegiance",
+    "video": "https://youtu.be/DUIUHb4AKEs?si=BXM55_298uSDlaOT",
+    "id": "20761188",
+    "creador": "Nikroplays ",
+    "puntos": 1060,
+    "dificultad": "Extreme Demon",
+    "leaderboard": [
+      {
+        "jugador": "LeXa [GD]"
+      }
+    ]
+  },
+  {
     "nombre": "Redemption",
     "video": "https://www.youtube.com/watch?v=Ka3a3dxSmlk",
     "id": "66851981",
@@ -479,8 +492,24 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Hell",
+    "video": "https://youtu.be/gTtsrzNUJM8",
+    "id": "25696351",
+    "creador": "Serponge",
+    "puntos": 65,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
+      }
+    ]
+  },
+  {
     "nombre": "Sakupen Egg",
-    "video": "https://youtu.be/JiA1atKYuSU?is=bGhj-eqXHcmzlAhk",
+    "video": "https://youtu.be/Htie8z4XLR4",
     "id": "58002670",
     "creador": "Sivlol",
     "puntos": 60,
@@ -488,6 +517,22 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
+      }
+    ]
+  },
+  {
+    "nombre": "Mechanical Showdown",
+    "video": "https://youtu.be/jTfLxbgexvc?si=0DRrMlVS54tXbpzk",
+    "id": "27786218",
+    "creador": "Tongii",
+    "puntos": 58,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Anexy"
       },
       {
         "jugador": "YtNeux"
@@ -511,11 +556,33 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Skeletal Shenanigans ",
+    "video": "https://youtu.be/mgzTHUKATqo",
+    "id": "118609879",
+    "creador": "YoReid",
+    "puntos": 55,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
+  },
+  {
+    "nombre": "Bloodbath Z ",
+    "video": "https://youtu.be/L60crdA1hrc",
+    "id": "21761387",
+    "creador": "Zyzyx",
+    "puntos": 54,
+    "dificultad": "Medium Demon",
+    "leaderboard": []
+  },
+  {
     "nombre": "Electrodynamix v2",
     "video": "https://youtu.be/LO6_3xeI-BA?si=IbKX_WU3KRiYcDFZ",
     "id": "839175",
     "creador": "iiiNePtunEiii",
-    "puntos": 50,
+    "puntos": 54,
     "dificultad": "Medium Demon",
     "leaderboard": [
       {
@@ -531,7 +598,7 @@ const NIVELES = [
     "video": "https://youtu.be/eJvjpBpXw24?si=9V345hB54KLjSf2t",
     "id": "152397804",
     "creador": "Maguiet",
-    "puntos": 49,
+    "puntos": 53,
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
@@ -558,6 +625,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
@@ -628,6 +698,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
@@ -695,6 +768,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
@@ -768,6 +844,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Aiman89"
       }
     ]
   },
@@ -795,7 +874,7 @@ const NIVELES = [
     "video": "https://youtu.be/VInQkeec188?si=LHSS5O8zU0z81KHY",
     "id": "None",
     "creador": "RobTop",
-    "puntos": 10,
+    "puntos": 13,
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
@@ -839,6 +918,15 @@ const PACKS = [
       "Platinum Adventure",
       "iSpyWithMyLittleEye",
       "iS"
+    ]
+  },
+  {
+    "nombre": "Apocalyptic triology",
+    "puntos": 200,
+    "niveles": [
+      "Bloodbath",
+      "aftermath",
+      "Cataclysm"
     ]
   }
 ];

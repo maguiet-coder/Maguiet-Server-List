@@ -5,6 +5,66 @@
 
 const CAMBIOS = [
  {
+  "fecha": "2026-11-28",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Bloodbath Z  (#43, 54 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-11-28",
+  "tipo": "puesto",
+  "texto": "Skeletal Shenanigans : sube del puesto #59 al #42."
+ },
+ {
+  "fecha": "2026-11-28",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Skeletal Shenanigans  (#59, 55 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "puntos",
+  "texto": "Allegiance: 1100 → 1060 pts."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Allegiance (#21, 1100 pts, Extreme Demon)."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "puntos",
+  "texto": "Electrodynamix v2: 50 → 54 pts."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "puntos",
+  "texto": "Bioluminescence: 49 → 53 pts."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "puntos",
+  "texto": "Clubstep: 10 → 13 pts."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Mechanical Showdown (#39, 58 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-11-24",
+  "tipo": "pack",
+  "texto": "Nuevo pack: Apocalyptic triology (+200 pts por completar Bloodbath, aftermath, Cataclysm)."
+ },
+ {
+  "fecha": "2026-11-22",
+  "tipo": "puesto",
+  "texto": "Hell: sube del puesto #56 al #37."
+ },
+ {
+  "fecha": "2026-11-22",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Hell (#56, 65 pts, Medium Demon)."
+ },
+ {
   "fecha": "2026-11-22",
   "tipo": "nivel",
   "texto": "Nuevo nivel: WcropoliX (#2, 3740 pts, Extreme Demon)."
