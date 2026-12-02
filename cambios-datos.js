@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-02",
+  "tipo": "puesto",
+  "texto": "Christmas Is Here: sube del puesto #61 al #46."
+ },
+ {
+  "fecha": "2026-12-02",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Christmas Is Here (#61, 50 pts, Easy Demon)."
  },
