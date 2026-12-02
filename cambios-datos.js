@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-02",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Way of Darkness  (#42, 55 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-12-02",
   "tipo": "puesto",
   "texto": "Christmas Is Here: sube del puesto #61 al #46."
  },
