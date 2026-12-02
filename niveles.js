@@ -565,6 +565,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Ytos"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
@@ -588,7 +591,11 @@ const NIVELES = [
     "creador": "Zyzyx",
     "puntos": 54,
     "dificultad": "Medium Demon",
-    "leaderboard": []
+    "leaderboard": [
+      {
+        "jugador": "YtNeux"
+      }
+    ]
   },
   {
     "nombre": "Electrodynamix v2",
@@ -638,6 +645,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
