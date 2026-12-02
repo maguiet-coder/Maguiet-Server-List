@@ -5,6 +5,11 @@
 
 const CAMBIOS = [
  {
+  "fecha": "2026-12-02",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Christmas Is Here (#61, 50 pts, Easy Demon)."
+ },
+ {
   "fecha": "2026-11-28",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Bloodbath Z  (#43, 54 pts, Medium Demon)."
