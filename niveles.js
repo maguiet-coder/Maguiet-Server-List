@@ -556,6 +556,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Way of Darkness ",
+    "video": "https://youtu.be/HlofO7OZTRU",
+    "id": "553327",
+    "creador": "IIINePtunEIII",
+    "puntos": 55,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Ytos"
+      }
+    ]
+  },
+  {
     "nombre": "Skeletal Shenanigans ",
     "video": "https://youtu.be/mgzTHUKATqo",
     "id": "118609879",
