@@ -926,7 +926,7 @@ const NIVELES = [
   },
   {
     "nombre": "Crazy",
-    "video": "",
+    "video": "https://youtu.be/staOXtQ0x4Q",
     "id": "40945673",
     "creador": "DavJT",
     "puntos": 90,
