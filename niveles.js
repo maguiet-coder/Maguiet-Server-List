@@ -923,6 +923,19 @@ const NIVELES = [
         "jugador": "Maguiet"
       }
     ]
+  },
+  {
+    "nombre": "Crazy",
+    "video": "",
+    "id": "40945673",
+    "creador": "DavJT",
+    "puntos": 90,
+    "dificultad": "Hard Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
   }
 ];
 
