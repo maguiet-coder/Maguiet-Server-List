@@ -492,6 +492,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Crazy",
+    "video": "https://youtu.be/staOXtQ0x4Q",
+    "id": "40945673",
+    "creador": "DavJT",
+    "puntos": 90,
+    "dificultad": "Hard Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
+  },
+  {
     "nombre": "Hell",
     "video": "https://youtu.be/gTtsrzNUJM8",
     "id": "25696351",
@@ -921,19 +934,6 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
-      }
-    ]
-  },
-  {
-    "nombre": "Crazy",
-    "video": "https://youtu.be/staOXtQ0x4Q",
-    "id": "40945673",
-    "creador": "DavJT",
-    "puntos": 90,
-    "dificultad": "Hard Demon",
-    "leaderboard": [
-      {
-        "jugador": "Aiman89"
       }
     ]
   }
