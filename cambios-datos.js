@@ -7,6 +7,16 @@ const CAMBIOS = [
  {
   "fecha": "2026-12-08",
   "tipo": "pack",
+  "texto": "Pack renombrado:  → Christmas Pack ."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "pack",
+  "texto": "Christmas Pack : bonus 0 → 50 pts."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "pack",
   "texto": "Nuevo pack:  (+0 pts por completar Frosbite Meadow, Christmas Is Here, Noel Electra )."
  },
  {
