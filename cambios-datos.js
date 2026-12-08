@@ -7,6 +7,16 @@ const CAMBIOS = [
  {
   "fecha": "2026-12-08",
   "tipo": "puesto",
+  "texto": "Noel Electra : sube del puesto #50 al #42."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "puesto",
+  "texto": "Christmas Is Here: baja del puesto #42 al #50."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "puesto",
   "texto": "Christmas Is Here: sube del puesto #49 al #42."
  },
  {
