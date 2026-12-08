@@ -553,6 +553,22 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Christmas Is Here",
+    "video": "https://youtu.be/T0Z8wQ2y9Cs",
+    "id": "113127362",
+    "creador": "BolYarB",
+    "puntos": 50,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
+      }
+    ]
+  },
+  {
     "nombre": "Frosbite Meadow",
     "video": "https://youtu.be/_Gm7xjU792Q",
     "id": "87582121",
@@ -662,18 +678,15 @@ const NIVELES = [
     ]
   },
   {
-    "nombre": "Christmas Is Here",
-    "video": "https://youtu.be/T0Z8wQ2y9Cs",
-    "id": "113127362",
-    "creador": "BolYarB",
-    "puntos": 50,
-    "dificultad": "Easy Demon",
+    "nombre": "Noel Electra ",
+    "video": "https://youtu.be/wxMfpaivBfg?",
+    "id": "113409074",
+    "creador": "Serponge",
+    "puntos": 58,
+    "dificultad": "Medium Demon",
     "leaderboard": [
       {
-        "jugador": "Aiman89"
-      },
-      {
-        "jugador": "YtNeux"
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -947,19 +960,6 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
-      }
-    ]
-  },
-  {
-    "nombre": "Noel Electra ",
-    "video": "https://youtu.be/wxMfpaivBfg?",
-    "id": "113409074",
-    "creador": "Serponge",
-    "puntos": 58,
-    "dificultad": "Medium Demon",
-    "leaderboard": [
-      {
-        "jugador": "Shamyron"
       }
     ]
   }
