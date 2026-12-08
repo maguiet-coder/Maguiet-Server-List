@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-08",
+  "tipo": "anuncio",
+  "texto": "Nuevo pack añadido (Christmas Pack) que su valor adicional es de +50 puntos"
+ },
+ {
+  "fecha": "2026-12-08",
   "tipo": "puesto",
   "texto": "Noel Electra : sube del puesto #50 al #42."
  },
