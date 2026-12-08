@@ -553,18 +553,15 @@ const NIVELES = [
     ]
   },
   {
-    "nombre": "Christmas Is Here",
-    "video": "https://youtu.be/T0Z8wQ2y9Cs",
-    "id": "113127362",
-    "creador": "BolYarB",
-    "puntos": 50,
-    "dificultad": "Easy Demon",
+    "nombre": "Noel Electra ",
+    "video": "https://youtu.be/wxMfpaivBfg?",
+    "id": "113409074",
+    "creador": "Serponge",
+    "puntos": 58,
+    "dificultad": "Medium Demon",
     "leaderboard": [
       {
-        "jugador": "Aiman89"
-      },
-      {
-        "jugador": "YtNeux"
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -678,15 +675,18 @@ const NIVELES = [
     ]
   },
   {
-    "nombre": "Noel Electra ",
-    "video": "https://youtu.be/wxMfpaivBfg?",
-    "id": "113409074",
-    "creador": "Serponge",
-    "puntos": 58,
-    "dificultad": "Medium Demon",
+    "nombre": "Christmas Is Here",
+    "video": "https://youtu.be/T0Z8wQ2y9Cs",
+    "id": "113127362",
+    "creador": "BolYarB",
+    "puntos": 50,
+    "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Shamyron"
+        "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
