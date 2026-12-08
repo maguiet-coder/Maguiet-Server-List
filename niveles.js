@@ -553,6 +553,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Frosbite Meadow",
+    "video": "https://youtu.be/_Gm7xjU792Q",
+    "id": "",
+    "creador": "Cherry team ",
+    "puntos": 58,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
+  },
+  {
     "nombre": "B",
     "video": "https://youtu.be/ohKPqGxotao?si=576g5WnJ3NzL4S6q",
     "id": "34085027",
