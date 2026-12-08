@@ -7,6 +7,11 @@ const CAMBIOS = [
  {
   "fecha": "2026-12-08",
   "tipo": "nivel",
+  "texto": "Nuevo nivel: Noel Electra  (#65, 58 pts, Medium Demon)."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "nivel",
   "texto": "Nuevo nivel: Frosbite Meadow (#42, 58 pts, Medium Demon)."
  },
  {
