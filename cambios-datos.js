@@ -6,6 +6,26 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-08",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Problematic (#54, 40 pts, Easy Demon)."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: PHJORK  (#56, 35 pts, Easy Demon)."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Noting (#57, 35 pts, Easy Demon)."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "nivel",
+  "texto": "Nuevo nivel: Change of scene (#59, 35 pts, Easy Demon)."
+ },
+ {
+  "fecha": "2026-12-08",
   "tipo": "anuncio",
   "texto": "Nuevo pack añadido (Christmas Pack) que su valor adicional es de +50 puntos"
  },
