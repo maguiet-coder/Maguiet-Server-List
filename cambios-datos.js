@@ -6,6 +6,16 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-08",
+  "tipo": "puesto",
+  "texto": "Christmas Is Here: sube del puesto #49 al #42."
+ },
+ {
+  "fecha": "2026-12-08",
+  "tipo": "puesto",
+  "texto": "Noel Electra : sube del puesto #63 al #50."
+ },
+ {
+  "fecha": "2026-12-08",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Noel Electra  (#65, 58 pts, Medium Demon)."
  },
