@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-08",
+  "tipo": "pack",
+  "texto": "Nuevo pack:  (+0 pts por completar Frosbite Meadow, Christmas Is Here, Noel Electra )."
+ },
+ {
+  "fecha": "2026-12-08",
   "tipo": "puesto",
   "texto": "Christmas Is Here: sube del puesto #49 al #42."
  },
