@@ -1003,5 +1003,14 @@ const PACKS = [
       "aftermath",
       "Cataclysm"
     ]
+  },
+  {
+    "nombre": "",
+    "puntos": 0,
+    "niveles": [
+      "Frosbite Meadow",
+      "Christmas Is Here",
+      "Noel Electra "
+    ]
   }
 ];
