@@ -745,6 +745,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Problematic",
+    "video": "https://youtu.be/N18tn6vfyGg",
+    "id": "7116121",
+    "creador": "Dhafin",
+    "puntos": 40,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Anexzy"
+      }
+    ]
+  },
+  {
     "nombre": "iSpyWithMyLittleEye",
     "video": "https://youtu.be/Ow7nDnZTbDw?si=sZwpqKisu6eFdejC",
     "id": "89886591",
@@ -760,6 +773,38 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Anexzy"
+      }
+    ]
+  },
+  {
+    "nombre": "PHJORK ",
+    "video": "https://youtu.be/3Kle1U8xEfk",
+    "id": "56587109",
+    "creador": "Cerufiffy ",
+    "puntos": 35,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      },
+      {
+        "jugador": "Anexzy"
+      }
+    ]
+  },
+  {
+    "nombre": "Noting",
+    "video": "https://youtu.be/DeSXTh06h40",
+    "id": "68061608",
+    "creador": "iriswolfx.",
+    "puntos": 35,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -776,6 +821,22 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      }
+    ]
+  },
+  {
+    "nombre": "Change of scene",
+    "video": "https://youtu.be/alafxkFTprU",
+    "id": "90475473",
+    "creador": "Bli",
+    "puntos": 35,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aimam89"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -830,6 +891,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -881,6 +945,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -900,6 +967,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -922,6 +992,9 @@ const NIVELES = [
       },
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   },
@@ -960,6 +1033,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Anexzy"
       }
     ]
   }
