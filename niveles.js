@@ -1005,8 +1005,8 @@ const PACKS = [
     ]
   },
   {
-    "nombre": "",
-    "puntos": 0,
+    "nombre": "Christmas Pack ",
+    "puntos": 50,
     "niveles": [
       "Frosbite Meadow",
       "Christmas Is Here",
