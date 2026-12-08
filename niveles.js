@@ -949,6 +949,19 @@ const NIVELES = [
         "jugador": "Maguiet"
       }
     ]
+  },
+  {
+    "nombre": "Noel Electra ",
+    "video": "https://youtu.be/wxMfpaivBfg?",
+    "id": "113409074",
+    "creador": "Serponge",
+    "puntos": 58,
+    "dificultad": "Medium Demon",
+    "leaderboard": [
+      {
+        "jugador": "Shamyron"
+      }
+    ]
   }
 ];
 
