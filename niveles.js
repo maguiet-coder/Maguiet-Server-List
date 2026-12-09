@@ -591,6 +591,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -703,6 +706,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -722,6 +728,9 @@ const NIVELES = [
       },
       {
         "jugador": "Rip_IanOficial"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -776,6 +785,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexzy"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -837,6 +849,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexzy"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -856,6 +871,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -872,6 +890,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -894,6 +915,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexzy"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -948,6 +972,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexzy"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
@@ -970,6 +997,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexzy"
+      },
+      {
+        "jugador": "Shamyron"
       }
     ]
   },
