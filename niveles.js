@@ -562,6 +562,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
@@ -575,6 +578,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "YtNeux"
       }
     ]
   },
