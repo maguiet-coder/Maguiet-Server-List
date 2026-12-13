@@ -449,6 +449,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "LeXa [GD]"
+      },
+      {
+        "jugador": "F4ED"
       }
     ]
   },
