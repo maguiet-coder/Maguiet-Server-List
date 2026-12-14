@@ -151,7 +151,7 @@ function pintarNivel(item, enGiro) {
   // Cada resultado entra con un desplazamiento corto y un fundido suave.
   if (!sinMovimiento) {
     [reel.querySelector(".reel-thumb"), reel.querySelector(".reel-cuerpo")].forEach((nodo) => {
-      if (!nodo) return;
+      if (!nodo || typeof nodo.animate !== "function") return;
       nodo.animate(
         [
           { opacity: 0.48, transform: "translateY(7px) scale(0.99)" },
