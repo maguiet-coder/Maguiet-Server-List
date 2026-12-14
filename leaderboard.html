@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("msl-loading");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard · Maguiet Server List</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,6 +13,10 @@
   <link rel="stylesheet" href="mejoras.css">
 </head>
 <body>
+  <div id="pantalla-carga" role="status" aria-live="polite">
+    <span class="msl-loader-spinner" aria-hidden="true"></span>
+    <span>Cargando</span>
+  </div>
   <header class="site-header">
     <h1>Leaderboard</h1>
     <p class="tagline">Puntos de los niveles completados más el bonus de los packs.</p>
@@ -24,11 +29,24 @@
     <ol id="player-list" class="level-list"></ol>
     <p id="list-empty" class="empty" hidden>Todavía no hay jugadores en la clasificación.</p>
   </main>
+
+  <dialog id="player-dialog" class="level-dialog player-dialog" aria-labelledby="player-dialog-name">
+    <button class="close" id="player-dialog-close" type="button" aria-label="Cerrar">&times;</button>
+    <div class="dlg-title player-dialog-title">
+      <span class="dlg-rank" id="player-dialog-rank"></span>
+      <div>
+        <h2 id="player-dialog-name"></h2>
+        <p class="hint" id="player-dialog-summary"></p>
+      </div>
+    </div>
+    <div id="player-dialog-content" class="player-dialog-content"></div>
+  </dialog>
   <script src="niveles.js"></script>
   <script src="logros-datos.js"></script>
   <script src="jugadores.js"></script>
   <script src="nav.js"></script>
   <script src="leaderboard.js"></script>
   <script src="particulas.js"></script>
+  <script src="carga.js"></script>
 </body>
 </html>
