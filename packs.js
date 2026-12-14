@@ -10,6 +10,7 @@ document.getElementById("list-empty").hidden = packsLista.length > 0;
 
 packsLista.forEach((pack) => {
   const li = document.createElement("li");
+  li.style.setProperty("--entry-index", String(cont.children.length));
   const caja = document.createElement("article");
   caja.className = "pack";
 
