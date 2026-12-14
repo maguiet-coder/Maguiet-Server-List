@@ -16,6 +16,8 @@ const els = {
 function dibujar(filtro) {
   lista.replaceChildren();
   const q = (filtro || "").trim().toLowerCase();
+  if (q) lista.dataset.filtrado = "";
+  else delete lista.dataset.filtrado;
   let mostrados = 0;
 
   NIVELES.forEach((nivel, i) => {
