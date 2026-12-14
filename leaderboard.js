@@ -120,6 +120,7 @@ jugadores.forEach((j, i) => {
   const puestoActual = puesto;
 
   const li = el("li");
+  li.style.setProperty("--entry-index", String(Math.min(i, 18)));
   const fila = el("button", "level-card player-card");
   fila.type = "button";
   if (puestoActual <= 3) {
