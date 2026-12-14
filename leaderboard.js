@@ -22,7 +22,7 @@ const el = (tag, cls, txt) => {
 };
 
 function panelDe(j) {
-  const panel = el("div", "player-dialog-content");
+  const panel = document.createDocumentFragment();
 
   // Hardest Completion
   const s1 = el("section");
@@ -122,6 +122,10 @@ jugadores.forEach((j, i) => {
   const li = el("li");
   const fila = el("button", "level-card player-card");
   fila.type = "button";
+  if (puestoActual <= 3) {
+    fila.classList.add("top-player", `top-player-${puestoActual}`);
+    fila.style.setProperty("--entry-index", String(i));
+  }
 
   // Nombre con su mejor insignia de cada categoría (solo en esta leaderboard)
   const info = el("div", "card-info");
@@ -152,6 +156,7 @@ jugadores.forEach((j, i) => {
   fila.append(el("span", "rank player-rank", `#${puestoActual}`), info, el("span", "points", `${j.puntos} pts`));
 
   fila.setAttribute("aria-haspopup", "dialog");
+  fila.style.setProperty("--entry-index", String(Math.min(i, 18)));
   fila.addEventListener("click", () => abrirJugador(j, puestoActual));
 
   li.appendChild(fila);
