@@ -489,3 +489,10 @@ body.msl-listo .cambios-bloque {
     animation: none !important;
   }
 }
+
+
+/* Buscar en la lista no debe volver a reproducir la animación de entrada. */
+body.msl-listo .level-list[data-filtrado] > li {
+  animation: none !important;
+  opacity: 1;
+}
