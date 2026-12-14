@@ -188,9 +188,10 @@ function acordeon(obj, titulo, acciones) {
 }
 
 function mover(i, d) {
-  const j = i + d;
-  if (j < 0 || j >= niveles.length) return;
-  [niveles[i], niveles[j]] = [niveles[j], niveles[i]];
+  const destino = Math.max(0, Math.min(niveles.length - 1, i + d));
+  if (destino === i) return;
+  const [nivel] = niveles.splice(i, 1);
+  niveles.splice(destino, 0, nivel);
   pintar();
 }
 function quitarNivel(i) {
@@ -206,7 +207,15 @@ function pintarNiveles() {
   c.replaceChildren();
   niveles.forEach((n, i) => {
     const titulo = (nom) => `#${i + 1} ${nom || "Nivel nuevo"}`;
-    const a = acordeon(n, titulo(n.nombre), [["↑", () => mover(i, -1)], ["↓", () => mover(i, 1)], ["Eliminar", () => quitarNivel(i)]]);
+    const a = acordeon(n, titulo(n.nombre), [
+      ["↑1", () => mover(i, -1)],
+      ["↑5", () => mover(i, -5)],
+      ["↑10", () => mover(i, -10)],
+      ["↓1", () => mover(i, 1)],
+      ["↓5", () => mover(i, 5)],
+      ["↓10", () => mover(i, 10)],
+      ["Eliminar", () => quitarNivel(i)]
+    ]);
     a.cuerpo.appendChild(campo("Nombre del nivel", n.nombre, (v) => {
       packs.forEach((p) => { p.niveles = p.niveles.map((x) => (x === n.nombre ? v : x)); });
       n.nombre = v;
