@@ -266,6 +266,8 @@ $("continuar").addEventListener("click", () => {
 /* ---------- Final ---------- */
 
 function terminar(victoria) {
+  if (!run) return;
+  botones(true);
   const logrado = run.historial.length ? run.historial[run.historial.length - 1].pct : 0;
   const mejor = Number(leerLS(CLAVE_MEJOR)) || 0;
   const record = logrado > mejor;
