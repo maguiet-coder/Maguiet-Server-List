@@ -196,3 +196,242 @@ body.msl-listo .level-list > li:nth-child(n+5) { animation-delay: .09s; }
   #pantalla-carga .msl-loader-spinner { animation: none; }
   body.msl-listo > .site-header, body.msl-listo > main, body.msl-listo .level-list > li { animation: none !important; }
 }
+
+
+/* =========================================================
+   Ajustes de la segunda pasada: carga, ranking, menú y ruleta
+   ========================================================= */
+
+/* El loader no existe visualmente en páginas que cargan en menos de 500 ms. */
+#pantalla-carga { display: none; }
+html.msl-loading #pantalla-carga,
+#pantalla-carga.oculta {
+  display: flex;
+}
+#pantalla-carga.oculta {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.msl-loading body > :not(#pantalla-carga) {
+  visibility: hidden !important;
+}
+
+/* Entrada individual: el encabezado y cada tarjeta tienen su propio ritmo. */
+body.msl-listo > .site-header,
+body.msl-listo > main,
+body.msl-listo > .nav-btn,
+body.msl-listo > .nav-panel,
+body.msl-listo > .pie {
+  animation: none !important;
+}
+body.msl-listo .site-header h1 {
+  animation: msl-text-in .58s cubic-bezier(.18,.72,.22,1) both;
+}
+body.msl-listo .site-header .tagline {
+  animation: msl-text-in .55s cubic-bezier(.18,.72,.22,1) .09s both;
+}
+body.msl-listo .site-header::after {
+  animation: msl-line-in .55s ease .18s both;
+}
+body.msl-listo main > *:not(.level-list) {
+  animation: msl-card-in .48s cubic-bezier(.18,.72,.22,1) both;
+}
+body.msl-listo main > *:nth-child(2):not(.level-list) { animation-delay: .06s; }
+body.msl-listo main > *:nth-child(3):not(.level-list) { animation-delay: .12s; }
+body.msl-listo .level-list > li {
+  opacity: 0;
+  animation: msl-card-in .52s cubic-bezier(.18,.72,.22,1) forwards;
+  animation-delay: calc(70ms + min(var(--entry-index, 0), 18) * 38ms);
+}
+@keyframes msl-text-in {
+  from { opacity: 0; transform: translateY(11px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes msl-line-in {
+  from { opacity: 0; transform: scaleX(.35); transform-origin: left; }
+  to { opacity: 1; transform: scaleX(1); transform-origin: left; }
+}
+@keyframes msl-card-in {
+  from { opacity: 0; transform: translateY(13px) scale(.988); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Top 10 de niveles: color y brillo propios para cada escalón. */
+#level-list > li.top-level { --top-tint: rgba(255, 162, 79, .13); --top-border: rgba(255, 162, 79, .48); --top-glow: rgba(255, 162, 79, .10); }
+#level-list > li.top-level-1 { --top-tint: rgba(255, 207, 100, .19); --top-border: rgba(255, 220, 130, .9); --top-glow: rgba(255, 194, 70, .29); }
+#level-list > li.top-level-2 { --top-tint: rgba(213, 226, 242, .15); --top-border: rgba(213, 226, 242, .76); --top-glow: rgba(191, 212, 239, .2); }
+#level-list > li.top-level-3 { --top-tint: rgba(214, 151, 105, .16); --top-border: rgba(224, 160, 111, .78); --top-glow: rgba(205, 124, 76, .2); }
+#level-list > li.top-level-4 { --top-tint: rgba(255, 157, 83, .14); --top-border: rgba(255, 157, 83, .66); --top-glow: rgba(255, 157, 83, .16); }
+#level-list > li.top-level-5 { --top-tint: rgba(255, 170, 94, .13); --top-border: rgba(255, 170, 94, .62); --top-glow: rgba(255, 170, 94, .15); }
+#level-list > li.top-level-6 { --top-tint: rgba(255, 178, 109, .12); --top-border: rgba(255, 178, 109, .59); --top-glow: rgba(255, 178, 109, .14); }
+#level-list > li.top-level-7 { --top-tint: rgba(255, 184, 120, .11); --top-border: rgba(255, 184, 120, .56); --top-glow: rgba(255, 184, 120, .13); }
+#level-list > li.top-level-8 { --top-tint: rgba(255, 190, 132, .10); --top-border: rgba(255, 190, 132, .53); --top-glow: rgba(255, 190, 132, .12); }
+#level-list > li.top-level-9 { --top-tint: rgba(255, 196, 143, .095); --top-border: rgba(255, 196, 143, .5); --top-glow: rgba(255, 196, 143, .11); }
+#level-list > li.top-level-10 { --top-tint: rgba(255, 202, 153, .09); --top-border: rgba(255, 202, 153, .46); --top-glow: rgba(255, 202, 153, .10); }
+
+#level-list > li.top-level .level-card {
+  border-color: var(--top-border);
+  background: linear-gradient(112deg, var(--top-tint), rgba(38, 38, 44, .96) 58%);
+  box-shadow: 0 8px 26px rgba(0,0,0,.25), 0 0 20px var(--top-glow), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#level-list > li.top-level .level-card::before {
+  opacity: 1;
+  background: var(--top-border);
+  box-shadow: 0 0 12px var(--top-glow);
+}
+#level-list > li.top-level .level-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 24%, rgba(255,255,255,.10) 48%, transparent 68%);
+  transform: translateX(-130%);
+  animation: top-level-sheen 7.5s ease-in-out infinite;
+  animation-delay: calc(var(--top-index, 1) * -0.55s);
+}
+#level-list > li.top-level-1 .level-card {
+  box-shadow: 0 10px 32px rgba(0,0,0,.3), 0 0 25px rgba(255,194,70,.23), inset 0 1px 0 rgba(255,255,255,.12);
+}
+#level-list > li.top-level-1 .rank { color: #ffdb82; text-shadow: 0 0 22px rgba(255,210,100,.42); }
+#level-list > li.top-level-2 .rank { color: #dce8f6; text-shadow: 0 0 18px rgba(204,222,244,.28); }
+#level-list > li.top-level-3 .rank { color: #e9b38d; text-shadow: 0 0 18px rgba(224,160,111,.3); }
+
+@keyframes top-level-sheen {
+  0%, 62% { transform: translateX(-130%); opacity: 0; }
+  70% { opacity: .8; }
+  88%, 100% { transform: translateX(130%); opacity: 0; }
+}
+
+/* Top 3 de la leaderboard: medallas discretas y un halo propio. */
+#player-list .player-card.top-player {
+  border-color: var(--player-border);
+  background: linear-gradient(105deg, var(--player-tint), rgba(38,38,44,.96) 55%);
+  box-shadow: 0 5px 20px rgba(0,0,0,.24), 0 0 17px var(--player-glow), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#player-list .player-card.top-player::before {
+  opacity: 1;
+  background: var(--player-border);
+  box-shadow: 0 0 12px var(--player-glow);
+}
+#player-list .player-card.top-player-1 {
+  --player-border: rgba(255,220,130,.9);
+  --player-tint: rgba(255,207,100,.17);
+  --player-glow: rgba(255,194,70,.25);
+}
+#player-list .player-card.top-player-2 {
+  --player-border: rgba(213,226,242,.74);
+  --player-tint: rgba(213,226,242,.12);
+  --player-glow: rgba(191,212,239,.18);
+}
+#player-list .player-card.top-player-3 {
+  --player-border: rgba(224,160,111,.78);
+  --player-tint: rgba(214,151,105,.13);
+  --player-glow: rgba(205,124,76,.18);
+}
+#player-list .player-card.top-player-1 .player-rank { color: #ffdb82; }
+#player-list .player-card.top-player-2 .player-rank { color: #dce8f6; }
+#player-list .player-card.top-player-3 .player-rank { color: #e9b38d; }
+#player-list .player-card.top-player-1 { animation: msl-card-in .52s cubic-bezier(.18,.72,.22,1) both, top-player-pulse 4.8s ease-in-out 1s infinite; }
+@keyframes top-player-pulse {
+  0%, 100% { box-shadow: 0 5px 20px rgba(0,0,0,.24), 0 0 15px rgba(255,194,70,.16), inset 0 1px 0 rgba(255,255,255,.07); }
+  50% { box-shadow: 0 8px 26px rgba(0,0,0,.26), 0 0 25px rgba(255,194,70,.3), inset 0 1px 0 rgba(255,255,255,.1); }
+}
+
+/* Menú lateral: cada sección entra con retraso propio al desplegar el panel. */
+.nav-panel a {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: background .22s, color .22s, padding-left .22s, transform .22s;
+}
+.nav-panel.open a {
+  animation: nav-link-in .34s cubic-bezier(.18,.72,.22,1) both;
+  animation-delay: calc(var(--nav-index, 0) * 38ms);
+}
+@keyframes nav-link-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.nav-panel:not(.open) a { pointer-events: none; }
+
+/* Ruleta: no desenfoques rápidos; cada nivel entra con un fundido corto. */
+.reel { overflow: hidden; position: relative; }
+.reel.girando {
+  border-color: rgba(255, 183, 113, .75);
+  box-shadow: 0 0 0 1px rgba(255,162,79,.09), 0 9px 28px rgba(0,0,0,.22), 0 0 22px rgba(255,138,43,.1);
+}
+.reel.girando .reel-thumb, .reel.girando .reel-cuerpo {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.reel-thumb, .reel-cuerpo {
+  will-change: opacity, transform;
+}
+.reel-nombre { transition: color .25s ease; }
+.reel.girando .reel-nombre { color: #ffd2a2; }
+.barra i { transition: width .65s cubic-bezier(.2,.8,.2,1); }
+.objetivo strong { transition: color .28s ease, text-shadow .28s ease; }
+
+/* Cambios de vista de la ruleta: salir y entrar en dos movimientos pequeños. */
+.caja.vista-saliendo {
+  animation: ruleta-sale .17s ease both !important;
+  pointer-events: none;
+}
+.caja.vista-entrando {
+  animation: ruleta-entra .36s cubic-bezier(.18,.72,.22,1) both !important;
+}
+@keyframes ruleta-sale {
+  to { opacity: 0; transform: translateY(-7px) scale(.992); }
+}
+@keyframes ruleta-entra {
+  from { opacity: 0; transform: translateY(9px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ruleta-acciones button {
+  transition: transform .24s cubic-bezier(.2,.75,.25,1), background .24s, box-shadow .24s, opacity .24s;
+}
+.ruleta-acciones button:disabled { opacity: .55; }
+
+/* Perfil modal: secciones directas en la cuadrícula, sin una cuadrícula anidada. */
+.player-dialog-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .85rem;
+}
+.player-dialog-content > section {
+  min-width: 0;
+  width: 100%;
+}
+.player-dialog-content > section.completions,
+.player-dialog-content > section.logros-panel {
+  grid-column: 1 / -1;
+}
+.player-dialog-content .row-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+.player-dialog-content .hardest > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.player-dialog {
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 700px) {
+  .player-dialog-content { grid-template-columns: minmax(0, 1fr); }
+  .player-dialog-content > section.completions,
+  .player-dialog-content > section.logros-panel { grid-column: auto; }
+}
+
+/* Accesibilidad y rendimiento: no animaciones costosas si el usuario las reduce. */
+@media (prefers-reduced-motion: reduce) {
+  #level-list > li.top-level .level-card::after,
+  #player-list .player-card.top-player-1 {
+    animation: none !important;
+  }
+  .nav-panel.open a { animation: none !important; opacity: 1; transform: none; }
+}
