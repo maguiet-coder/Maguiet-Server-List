@@ -79,8 +79,9 @@ function copiar(texto, hecho) {
   titulo.className = "nav-title";
   titulo.textContent = "Maguiet Server List";
   panel.appendChild(titulo);
-  SECCIONES.forEach(([nombre, href]) => {
+  SECCIONES.forEach(([nombre, href], i) => {
     const a = document.createElement("a");
+    a.style.setProperty("--nav-index", String(i));
     a.href = href;
     a.textContent = nombre;
     if (href === actual) a.setAttribute("aria-current", "page");
