@@ -117,6 +117,7 @@ const filas = [];
 let puesto = 1;
 jugadores.forEach((j, i) => {
   if (i > 0 && j.puntos < jugadores[i - 1].puntos) puesto = i + 1; // empates comparten puesto
+  const puestoActual = puesto;
 
   const li = el("li");
   const fila = el("button", "level-card player-card");
@@ -150,14 +151,14 @@ jugadores.forEach((j, i) => {
   info.appendChild(el("span", "player-detail",
     `${n} ${n === 1 ? "nivel" : "niveles"} · ${m} ${m === 1 ? "pack" : "packs"} · Hardest: ${j.hardest.nivel.nombre}`));
 
-  fila.append(el("span", "rank player-rank", `#${puesto}`), info, el("span", "points", `${j.puntos} pts`));
+  fila.append(el("span", "rank player-rank", `#${puestoActual}`), info, el("span", "points", `${j.puntos} pts`));
 
   fila.setAttribute("aria-haspopup", "dialog");
-  fila.addEventListener("click", () => abrirJugador(j, puesto));
+  fila.addEventListener("click", () => abrirJugador(j, puestoActual));
 
   li.appendChild(fila);
   lista.appendChild(li);
-  filas.push({ li, puesto, nombre: j.nombre });
+  filas.push({ li, puesto: puestoActual, nombre: j.nombre });
 });
 
 // Búsqueda por nombre o por puesto ("3", "#3", "1-10")
