@@ -39,6 +39,7 @@ CATEGORIAS.forEach((cat) => {
   const logros = LOGROS.filter((l) => l.categoria === cat.id).sort((a, b) => a.nivel - b.nivel);
   if (!logros.length) return;
   const sec = el("section", "logros-cat");
+  sec.style.setProperty("--entry-index", String($("logros-lista").children.length));
   sec.appendChild(el("h2", "tema-titulo", cat.nombre));
   sec.appendChild(el("p", "hint tema-desc", cat.desc));
   const grid = el("div", "logros-grid");
@@ -46,6 +47,7 @@ CATEGORIAS.forEach((cat) => {
     const quienes = Jug.quienTiene(logro, lista);
     const tarjeta = el("button", "logro-card" + (quienes.length ? "" : " sin-nadie"));
     tarjeta.type = "button";
+    tarjeta.style.setProperty("--entry-index", String(grid.children.length));
     const texto = el("span", "logro-texto");
     texto.append(
       el("strong", "", logro.nombre),
