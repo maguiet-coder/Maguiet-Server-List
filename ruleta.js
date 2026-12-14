@@ -157,7 +157,7 @@ function pintarNivel(item, enGiro) {
           { opacity: 0.48, transform: "translateY(7px) scale(0.99)" },
           { opacity: 1, transform: "translateY(0) scale(1)" }
         ],
-        { duration: 280, easing: "cubic-bezier(.2, .75, .25, 1)" }
+        { duration: enGiro ? 140 : 340, easing: "cubic-bezier(.2, .75, .25, 1)" }
       );
     });
   }
@@ -186,7 +186,7 @@ function girar(destino) {
     }
 
     const progreso = i / pasos;
-    const espera = Math.round(42 + Math.pow(progreso, 3) * 420);
+    const espera = Math.round(115 + Math.pow(progreso, 3) * 210);
     window.setTimeout(paso, espera);
   };
 
