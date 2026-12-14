@@ -120,3 +120,79 @@ button,a { -webkit-tap-highlight-color:transparent; }
   *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }
 }
+
+
+/* ---------- Carga inicial: primero se construye el contenido, después aparece ---------- */
+html.msl-loading body > :not(#pantalla-carga) { visibility: hidden !important; }
+
+#pantalla-carga {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem;
+  background:
+    radial-gradient(600px 360px at 50% 35%, rgba(255, 145, 62, .13), transparent 72%),
+    linear-gradient(155deg, #202025, #121215 78%);
+  color: #f7f2ed;
+  font: 700 1rem var(--font-body, "DM Sans", sans-serif);
+  letter-spacing: .12em; text-transform: uppercase;
+  opacity: 1; visibility: visible;
+  transition: opacity .32s ease, visibility 0s linear .32s;
+}
+#pantalla-carga.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+.msl-loader-spinner {
+  width: 42px; height: 42px;
+  border: 3px solid rgba(255, 255, 255, .13);
+  border-top-color: #ffa24f; border-right-color: rgba(255, 162, 79, .55);
+  border-radius: 50%; box-shadow: 0 0 22px rgba(255, 138, 43, .12);
+  animation: msl-gira .85s linear infinite;
+}
+@keyframes msl-gira { to { transform: rotate(360deg); } }
+
+/* Se desactiva la transición automática de capturas entre páginas: causaba flashes. */
+@view-transition { navigation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+
+@keyframes msl-aparece {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.msl-listo > .site-header { animation: msl-aparece .48s cubic-bezier(.2, .75, .25, 1) both; }
+body.msl-listo > main { animation: msl-aparece .52s cubic-bezier(.2, .75, .25, 1) .035s both; }
+body.msl-listo > .nav-btn, body.msl-listo > .nav-panel, body.msl-listo > .pie { animation: msl-aparece .4s ease both; }
+body.msl-listo .level-list > li { animation: msl-aparece .38s cubic-bezier(.2, .75, .25, 1) both; }
+body.msl-listo .level-list > li:nth-child(2) { animation-delay: .025s; }
+body.msl-listo .level-list > li:nth-child(3) { animation-delay: .05s; }
+body.msl-listo .level-list > li:nth-child(4) { animation-delay: .075s; }
+body.msl-listo .level-list > li:nth-child(n+5) { animation-delay: .09s; }
+
+/* ---------- Perfiles: ventana modal como la ficha de cada nivel ---------- */
+.player-dialog { width: min(940px, calc(100vw - 1.5rem)); }
+.player-dialog-title { align-items: center; gap: 1rem; margin-top: .2rem; padding-right: 2rem; }
+.player-dialog-title h2 { margin: 0; overflow-wrap: anywhere; }
+.player-dialog-title .hint { margin-top: .2rem; }
+.player-dialog-content {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem;
+}
+.player-dialog-content > section {
+  min-width: 0; padding: .9rem;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 17px; background: rgba(0, 0, 0, .16);
+}
+.player-dialog-content > .completions, .player-dialog-content > .logros-panel { grid-column: 1 / -1; }
+.player-dialog-content .panel-title { margin-bottom: .65rem; }
+.player-dialog-content .row-list { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.player-card::after {
+  width: 8px; height: 8px; border: 0;
+  border-top: 2px solid var(--muted); border-right: 2px solid var(--muted);
+  transform: rotate(45deg); opacity: .8;
+}
+.player-card:hover::after { border-color: var(--orange); opacity: 1; }
+
+@media (max-width: 700px) {
+  .player-dialog-content { grid-template-columns: 1fr; }
+  .player-dialog-content > .completions, .player-dialog-content > .logros-panel { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pantalla-carga .msl-loader-spinner { animation: none; }
+  body.msl-listo > .site-header, body.msl-listo > main, body.msl-listo .level-list > li { animation: none !important; }
+}
