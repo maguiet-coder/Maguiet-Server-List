@@ -28,6 +28,7 @@ function listaDe(entradas) {
   const ul = el("ul", "row-list cambios-list");
   entradas.forEach((c) => {
     const li = el("li", c.tipo === "nivel" ? "cambio-nuevo" : "");
+    li.style.setProperty("--entry-index", String(ul.children.length));
     const chip = el("span", "chip", c.tipo === "nivel" ? "✨ Nuevo nivel" : (ETIQUETAS[c.tipo] || "Cambio"));
     chip.dataset.tipo = c.tipo;
     li.append(chip, textoDe(c));
@@ -47,6 +48,7 @@ if (visibles.length) {
   const antiguos = visibles.filter((c) => c.fecha < hoy);
 
   const rec = el("section", "cambios-bloque");
+  rec.style.setProperty("--entry-index", "0");
   rec.append(el("h2", "bloque-titulo", "Cambios recientes"), el("p", "hint bloque-sub", `Los de hoy, ${bonita(hoy)}.`));
   rec.appendChild(recientes.length ? listaDe(recientes) : el("p", "empty", "Hoy no hay cambios. Los anteriores están en Cambios antiguos."));
   cont.appendChild(rec);
