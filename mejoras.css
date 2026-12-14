@@ -496,3 +496,32 @@ body.msl-listo .level-list[data-filtrado] > li {
   animation: none !important;
   opacity: 1;
 }
+
+
+/* Impide que las animaciones antiguas empiecen durante el parseo inicial. */
+.level-list > li,
+.hub-grid .hub-btn,
+.pack,
+.normas,
+.caja {
+  animation: none;
+}
+body.msl-listo .hub-main {
+  animation: msl-card-in .56s cubic-bezier(.18,.72,.22,1) .04s both;
+}
+body.msl-listo .hub-grid .hub-btn {
+  opacity: 0;
+  animation: msl-card-in .5s cubic-bezier(.18,.72,.22,1) forwards;
+  animation-delay: calc(90ms + var(--hub-index, 0) * 55ms);
+}
+body.msl-listo .hub-grid .hub-btn:nth-child(1) { --hub-index: 0; }
+body.msl-listo .hub-grid .hub-btn:nth-child(2) { --hub-index: 1; }
+body.msl-listo .hub-grid .hub-btn:nth-child(3) { --hub-index: 2; }
+body.msl-listo .hub-grid .hub-btn:nth-child(4) { --hub-index: 3; }
+body.msl-listo .hub-grid .hub-btn:nth-child(5) { --hub-index: 4; }
+body.msl-listo .hub-grid .hub-btn:nth-child(6) { --hub-index: 5; }
+
+html.msl-loading .hub-grid .hub-btn {
+  animation: none !important;
+  opacity: 0;
+}
