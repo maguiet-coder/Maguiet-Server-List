@@ -21,10 +21,8 @@ const el = (tag, cls, txt) => {
   return e;
 };
 
-function panelDe(j, id) {
-  const panel = el("div", "player-panel");
-  panel.id = id;
-  panel.hidden = true;
+function panelDe(j) {
+  const panel = el("div", "player-dialog-content");
 
   // Hardest Completion
   const s1 = el("section");
@@ -90,6 +88,26 @@ function panelDe(j, id) {
   return panel;
 }
 
+const jugadorDialog = document.getElementById("player-dialog");
+const jugadorDialogContenido = document.getElementById("player-dialog-content");
+
+function abrirJugador(j, puesto) {
+  document.getElementById("player-dialog-rank").textContent = `#${puesto}`;
+  document.getElementById("player-dialog-name").textContent = conCorona(j.nombre);
+  document.getElementById("player-dialog-summary").textContent =
+    `${pts(j.puntos)} puntos · ${j.completions.length} niveles completados · ${j.packs.length} packs`;
+  jugadorDialogContenido.replaceChildren(panelDe(j));
+  if (!jugadorDialog.open) jugadorDialog.showModal();
+}
+
+document.getElementById("player-dialog-close").addEventListener("click", () => jugadorDialog.close());
+jugadorDialog.addEventListener("click", (e) => {
+  const r = jugadorDialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+    jugadorDialog.close();
+  }
+});
+
 const jugadores = Jug.calcular();
 const lista = document.getElementById("player-list");
 const vacio = document.getElementById("list-empty");
@@ -134,14 +152,10 @@ jugadores.forEach((j, i) => {
 
   fila.append(el("span", "rank player-rank", `#${puesto}`), info, el("span", "points", `${j.puntos} pts`));
 
-  const panel = panelDe(j, `jugador-${i}`);
-  fila.addEventListener("click", () => {
-    const abierto = fila.getAttribute("aria-expanded") === "true";
-    fila.setAttribute("aria-expanded", String(!abierto));
-    panel.hidden = abierto;
-  });
+  fila.setAttribute("aria-haspopup", "dialog");
+  fila.addEventListener("click", () => abrirJugador(j, puesto));
 
-  li.append(fila, panel);
+  li.appendChild(fila);
   lista.appendChild(li);
   filas.push({ li, puesto, nombre: j.nombre });
 });
