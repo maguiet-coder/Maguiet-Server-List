@@ -525,3 +525,40 @@ html.msl-loading .hub-grid .hub-btn {
   animation: none !important;
   opacity: 0;
 }
+
+
+/* Acciones del vídeo: botón de YouTube claro y siempre justo bajo el reproductor. */
+.dlg-video-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: .7rem 0 1rem;
+}
+.dlg-video-actions .yt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 40px;
+  margin: 0;
+  padding: .48rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 162, 79, .1);
+  color: var(--orange);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.dlg-video-actions .yt-link:hover {
+  background: var(--orange);
+  color: #1a1a1d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 138, 43, .2);
+}
+.dlg-video-actions .badge { margin-left: auto; }
+@media (max-width: 560px) {
+  .dlg-video-actions { align-items: flex-start; }
+  .dlg-video-actions .badge { margin-left: 0; }
+}
