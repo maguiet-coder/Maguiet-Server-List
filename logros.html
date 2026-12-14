@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("msl-loading");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logros · Maguiet Server List</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,6 +13,10 @@
   <link rel="stylesheet" href="mejoras.css">
 </head>
 <body>
+  <div id="pantalla-carga" role="status" aria-live="polite">
+    <span class="msl-loader-spinner" aria-hidden="true"></span>
+    <span>Cargando</span>
+  </div>
   <header class="site-header">
     <h1>Logros</h1>
     <p class="tagline">Los hitos que se pueden conseguir y quién ya los tiene.</p>
@@ -44,5 +49,6 @@
   <script src="nav.js"></script>
   <script src="logros.js"></script>
   <script src="particulas.js"></script>
+  <script src="carga.js"></script>
 </body>
 </html>
