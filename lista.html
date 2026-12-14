@@ -2,7 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.add("msl-loading");</script>
+  <script>
+(() => {
+  const root = document.documentElement;
+  let ready = false;
+  const timer = window.setTimeout(() => {
+    if (!ready) root.classList.add("msl-loading");
+  }, 500);
+  document.addEventListener("DOMContentLoaded", () => {
+    ready = true;
+    window.clearTimeout(timer);
+  }, { once: true });
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lista · Maguiet Server List</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
