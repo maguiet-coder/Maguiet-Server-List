@@ -31,8 +31,31 @@ const pool = () => todos.filter((x) => activas.has(x.nivel.dificultad));
 
 let run = null, girando = false;
 
+let cambioVistaTimer = 0;
+
 function vista(nombre) {
-  ["inicio", "juego", "fin"].forEach((v) => { $("vista-" + v).hidden = v !== nombre; });
+  const destino = $("vista-" + nombre);
+  const vistas = ["inicio", "juego", "fin"].map((v) => $("vista-" + v));
+  const actual = vistas.find((v) => !v.hidden);
+  if (actual === destino) return;
+
+  window.clearTimeout(cambioVistaTimer);
+  if (!actual) {
+    destino.hidden = false;
+    destino.classList.add("vista-entrando");
+    cambioVistaTimer = window.setTimeout(() => destino.classList.remove("vista-entrando"), 360);
+    return;
+  }
+
+  actual.classList.remove("vista-entrando");
+  actual.classList.add("vista-saliendo");
+  cambioVistaTimer = window.setTimeout(() => {
+    actual.hidden = true;
+    actual.classList.remove("vista-saliendo");
+    destino.hidden = false;
+    destino.classList.add("vista-entrando");
+    cambioVistaTimer = window.setTimeout(() => destino.classList.remove("vista-entrando"), 360);
+  }, 170);
 }
 
 /* ---------- Inicio ---------- */
@@ -109,7 +132,8 @@ function pintarJuego() {
 
 function pintarNivel(item, enGiro) {
   const n = item.nivel, vid = videoId(n.video);
-  $("reel").classList.toggle("girando", !!enGiro);
+  const reel = $("reel");
+  reel.classList.toggle("girando", !!enGiro);
   const img = $("r-img");
   img.hidden = !vid;
   if (vid) img.src = `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
@@ -123,25 +147,50 @@ function pintarNivel(item, enGiro) {
   $("r-gd").href = `https://gdbrowser.com/${encodeURIComponent(String(n.id).trim())}`;
   $("r-yt").hidden = !vid;
   if (vid) $("r-yt").href = `https://www.youtube.com/watch?v=${vid}`;
+
+  // Cada resultado entra con un desplazamiento corto y un fundido suave.
+  if (!sinMovimiento) {
+    [reel.querySelector(".reel-thumb"), reel.querySelector(".reel-cuerpo")].forEach((nodo) => {
+      if (!nodo) return;
+      nodo.animate(
+        [
+          { opacity: 0.48, transform: "translateY(7px) scale(0.99)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }
+        ],
+        { duration: 280, easing: "cubic-bezier(.2, .75, .25, 1)" }
+      );
+    });
+  }
+
   const copiarId = $("r-copiar");
   copiarId.textContent = "Copiar ID";
   copiarId.onclick = () => copiar(String(n.id), () => { copiarId.textContent = "ID copiado"; });
 }
 
-// La ruleta: varios niveles pasan rápido y cada vez más despacio hasta parar en el elegido
+// La ruleta acelera al principio y desacelera de forma progresiva al final.
 function girar(destino) {
   girando = true;
   botones(true);
-  const pasos = sinMovimiento ? 1 : 14;
+  const pasos = sinMovimiento ? 1 : 15;
   let i = 0;
+
   const paso = () => {
     i++;
     const ultimo = i >= pasos;
     pintarNivel(ultimo ? destino : run.pool[Math.floor(Math.random() * run.pool.length)], !ultimo);
-    if (ultimo) { girando = false; botones(false); return; }
-    setTimeout(paso, 50 + i * i * 1.1);
+
+    if (ultimo) {
+      girando = false;
+      botones(false);
+      return;
+    }
+
+    const progreso = i / pasos;
+    const espera = Math.round(42 + Math.pow(progreso, 3) * 420);
+    window.setTimeout(paso, espera);
   };
-  paso();
+
+  window.requestAnimationFrame(paso);
 }
 
 function empezar() {
