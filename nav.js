@@ -106,26 +106,3 @@ function copiar(texto, hecho) {
   f.textContent = "Maguiet Server List · La Lista Oficial del Servidor";
   document.body.appendChild(f);
 })();
-
-// Respaldo de la transición entre páginas: solo en navegadores que no la hacen por sí solos
-(function transicionRespaldo() {
-  if ("CSSViewTransitionRule" in window) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a[href]");
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
-    const url = new URL(a.href, location.href);
-    if (url.protocol !== location.protocol || url.host !== location.host) return;   // enlaces a otras webs
-    if (url.pathname === location.pathname && url.search === location.search) return; // mismo sitio o solo "#"
-    e.preventDefault();
-    document.documentElement.classList.add("saliendo");
-    setTimeout(() => { location.href = a.href; }, 160);
-  });
-
-  // Al volver atrás desde la caché, la página no debe quedarse invisible
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) document.documentElement.classList.remove("saliendo");
-  });
-})();
