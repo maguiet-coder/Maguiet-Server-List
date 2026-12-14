@@ -435,3 +435,57 @@ body.msl-listo .level-list > li {
   }
   .nav-panel.open a { animation: none !important; opacity: 1; transform: none; }
 }
+
+
+/* Las animaciones decorativas empiezan cuando el contenido ya está disponible. */
+#level-list > li.top-level .level-card::after { animation: none; }
+body.msl-listo #level-list > li.top-level .level-card::after {
+  animation: top-level-sheen 7.5s ease-in-out infinite;
+  animation-delay: calc(var(--top-index, 1) * -0.55s);
+}
+#player-list .player-card.top-player-1 { animation: none; }
+body.msl-listo #player-list .player-card.top-player-1 {
+  animation: top-player-pulse 4.8s ease-in-out 1s infinite;
+}
+
+/* Con carga lenta, no gastamos ciclos animando elementos detrás del overlay. */
+html.msl-loading .level-list > li,
+html.msl-loading .logros-cat,
+html.msl-loading .logro-card,
+html.msl-loading .cambios-list > li,
+html.msl-loading #pack-list > li {
+  animation: none !important;
+  opacity: 0;
+}
+
+/* También entran de uno en uno los contenidos que se generan con JavaScript. */
+body.msl-listo .logros-cat {
+  animation: msl-card-in .5s cubic-bezier(.18,.72,.22,1) both;
+  animation-delay: calc(min(var(--entry-index, 0), 8) * 55ms);
+}
+body.msl-listo .logros-grid .logro-card {
+  opacity: 0;
+  animation: msl-card-in .45s cubic-bezier(.18,.72,.22,1) forwards;
+  animation-delay: calc(80ms + min(var(--entry-index, 0), 14) * 31ms);
+}
+body.msl-listo #pack-list > li {
+  opacity: 0;
+  animation: msl-card-in .48s cubic-bezier(.18,.72,.22,1) forwards;
+  animation-delay: calc(70ms + min(var(--entry-index, 0), 12) * 42ms);
+}
+body.msl-listo .cambios-list > li {
+  opacity: 0;
+  animation: msl-card-in .42s cubic-bezier(.18,.72,.22,1) forwards;
+  animation-delay: calc(50ms + min(var(--entry-index, 0), 14) * 27ms);
+}
+body.msl-listo .cambios-bloque {
+  animation: msl-card-in .48s cubic-bezier(.18,.72,.22,1) both;
+}
+
+/* El Top 1 de jugadores conserva su animación de entrada y luego pasa al pulso suave. */
+@media (prefers-reduced-motion: reduce) {
+  body.msl-listo #level-list > li.top-level .level-card::after,
+  body.msl-listo #player-list .player-card.top-player-1 {
+    animation: none !important;
+  }
+}
