@@ -4,18 +4,8 @@
   <meta charset="utf-8">
   <script>
 (() => {
-  const root = document.documentElement;
-  let ready = false;
-  const timer = window.setTimeout(() => {
-    if (!ready) {
-      window.__mslLoaderShownAt = performance.now();
-      root.classList.add("msl-loading");
-    }
-  }, 500);
-  document.addEventListener("DOMContentLoaded", () => {
-    ready = true;
-    window.clearTimeout(timer);
-  }, { once: true });
+  // Mantiene una pantalla neutra mientras se descargan recursos y se ejecutan scripts.
+  document.documentElement.classList.add("msl-loading");
 })();
 </script>
   <meta name="robots" content="noindex">
