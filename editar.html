@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("msl-loading");</script>
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Editar · Maguiet Server List</title>
@@ -13,6 +14,10 @@
   <link rel="stylesheet" href="mejoras.css">
 </head>
 <body>
+  <div id="pantalla-carga" role="status" aria-live="polite">
+    <span class="msl-loader-spinner" aria-hidden="true"></span>
+    <span>Cargando</span>
+  </div>
   <header class="site-header">
     <h1>Editar</h1>
     <p class="tagline">Solo para quien tiene acceso al proyecto de GitHub.</p>
@@ -75,5 +80,6 @@
   <script src="nav.js"></script>
   <script src="editar.js"></script>
   <script src="particulas.js"></script>
+  <script src="carga.js"></script>
 </body>
 </html>
