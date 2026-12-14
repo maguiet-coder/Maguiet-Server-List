@@ -122,8 +122,6 @@ jugadores.forEach((j, i) => {
   const li = el("li");
   const fila = el("button", "level-card player-card");
   fila.type = "button";
-  fila.setAttribute("aria-expanded", "false");
-  fila.setAttribute("aria-controls", `jugador-${i}`);
 
   // Nombre con su mejor insignia de cada categoría (solo en esta leaderboard)
   const info = el("div", "card-info");
