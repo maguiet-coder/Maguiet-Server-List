@@ -22,18 +22,24 @@ const el = (tag, cls, txt) => {
   if (txt !== undefined) e.textContent = txt;
   return e;
 };
-const fechaHoy = () => {
-  const d = new Date(), p = (x) => String(x).padStart(2, "0");
-  return \`\${d.getFullYear()}-\${p(d.getMonth() + 1)}-\${p(d.getDate())}\`;
+const fechaISO = (d) => {
+  const p = (x) => String(x).padStart(2, "0");
+  return [d.getFullYear(), p(d.getMonth() + 1), p(d.getDate())].join("-");
+};
+const fechaHoy = () => fechaISO(new Date());
+const fechaLimiteRecientes = () => {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - 6);
+  return fechaISO(d);
 };
 const bonita = (f) => String(f).split("-").reverse().join("/");
 const fechaMillis = (f) => {
-  const m = String(f || "").match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+  const m = String(f || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return NaN;
   return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12).getTime();
 };
 const diferenciaDias = (fecha, hoy) => Math.round((fechaMillis(hoy) - fechaMillis(fecha)) / 86400000);
-const grupoDe = (tipo) => Object.keys(GRUPOS).find((grupo) => GRUPOS[grupo].includes(tipo)) || "anuncios";
 
 // Evita que una misma modificación aparezca repetida si se duplicó al publicar.
 const vistos = new Set();
@@ -47,7 +53,7 @@ const cambios = CAMBIOS.filter((c) => {
 
 function textoDe(c) {
   const t = el("span", "cambio-texto");
-  const m = c.tipo === "nivel" && String(c.texto).match(/^Nuevo nivel: (.+?) (\\(.*\\)\\.?)$/);
+  const m = c.tipo === "nivel" && String(c.texto).match(/^Nuevo nivel: (.+?) (\(.*\)\.?)$/);
   if (m) t.append("Nuevo nivel: ", el("strong", "", m[1]), " " + m[2]);
   else t.textContent = c.texto;
   return t;
@@ -100,9 +106,7 @@ function bloquePeriodo(titulo, descripcion, entradas, hoy) {
   const sec = el("section", "cambios-periodo");
   const cab = el("div", "cambios-periodo-head");
   cab.append(
-    el("div", "cambios-periodo-copy",
-      titulo
-    ),
+    el("div", "cambios-periodo-copy", titulo),
     el("span", "cambios-periodo-total", String(entradas.length))
   );
   sec.append(cab);
@@ -122,13 +126,13 @@ function pintar() {
   const modo = filtro.value;
   const visibles = modo === "todos"
     ? cambios
-    : cambios.filter((c) => GRUPOS[modo]?.includes(c.tipo));
+    : cambios.filter((c) => GRUPOS[modo] && GRUPOS[modo].includes(c.tipo));
 
   cont.replaceChildren();
   const fechas = new Set(visibles.map((c) => c.fecha));
   resumen.textContent = modo === "todos"
-    ? \`\${visibles.length} cambios registrados · \${fechas.size} fechas\`
-    : \`\${visibles.length} \${visibles.length === 1 ? "resultado" : "resultados"}\`;
+    ? visibles.length + " cambios registrados · " + fechas.size + " fechas"
+    : visibles.length + (visibles.length === 1 ? " resultado" : " resultados");
 
   vacio.hidden = visibles.length > 0;
   if (!visibles.length) {
@@ -139,25 +143,21 @@ function pintar() {
   }
 
   const hoy = fechaHoy();
+  const limite = fechaLimiteRecientes();
   const programados = visibles.filter((c) => c.fecha > hoy);
-  const recientes = visibles.filter((c) => {
-    const dias = diferenciaDias(c.fecha, hoy);
-    return dias >= 0 && dias < 7;
-  });
-  const antiguos = visibles.filter((c) => c.fecha < (new Date(
-    new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6, 12
-  )).getFullYear() + "-" + String(new Date(
-    new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6, 12
-  ).getMonth() + 1).padStart(2, "0") + "-" + String(new Date(
-    new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6, 12
-  ).getDate()).padStart(2, "0"));
+  const recientes = visibles.filter((c) => c.fecha >= limite && c.fecha <= hoy);
+  const antiguos = visibles.filter((c) => c.fecha < limite);
 
-  if (programados.length) cont.appendChild(bloquePeriodo("Programados", "Cambios con fecha futura.", programados, hoy));
-  if (recientes.length) cont.appendChild(bloquePeriodo("Últimos 7 días", "Las actualizaciones más recientes, agrupadas por día.", recientes, hoy));
-
+  if (programados.length) {
+    cont.appendChild(bloquePeriodo("Programados", "Cambios con fecha futura.", programados, hoy));
+  }
+  if (recientes.length) {
+    cont.appendChild(bloquePeriodo("Últimos 7 días", "Las actualizaciones más recientes, agrupadas por día.", recientes, hoy));
+  }
   if (antiguos.length) {
     const det = el("details", "antiguos cambios-antiguos");
-    const summary = el("summary", "", "Historial anterior · " + antiguos.length + (antiguos.length === 1 ? " cambio" : " cambios"));
+    const summary = el("summary", "", "Historial anterior · " + antiguos.length +
+      (antiguos.length === 1 ? " cambio" : " cambios"));
     const cuerpo = el("div", "antiguos-cuerpo cambios-antiguos-cuerpo");
     pintarDias(cuerpo, antiguos, hoy);
     det.append(summary, cuerpo);
