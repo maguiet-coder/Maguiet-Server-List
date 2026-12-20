@@ -482,6 +482,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Crazy ii",
+    "video": "https://youtu.be/NvNLIokGVoI?si=voMGLB2Yg-gXtII6",
+    "id": "47620786",
+    "creador": "DavJT",
+    "puntos": 190,
+    "dificultad": "Insane Demon",
+    "leaderboard": [
+      {
+        "jugador": "Aiman89"
+      }
+    ]
+  },
+  {
     "nombre": "Ultimate MortalTerra",
     "video": "https://youtu.be/wmLmklrnO8I",
     "id": "140986997",
