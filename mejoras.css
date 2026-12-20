@@ -1351,3 +1351,14 @@ button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-g
     padding: .45rem .9rem;
   }
 }
+
+
+/* Ajustes de jerarquía para categorías de logros y packs */
+.logros-cat-contador {
+  border-color: rgba(var(--msl-accent-rgb), .3);
+  background: rgba(var(--msl-accent-rgb), .08);
+  color: var(--msl-accent-light);
+  letter-spacing: .01em;
+}
+.packs-tab { letter-spacing: .01em; }
+.packs-group-title { margin-bottom: .15rem; }
