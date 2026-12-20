@@ -27,10 +27,6 @@ function dibujar(filtro) {
     const vid = videoId(nivel.video);
 
     const li = document.createElement("li");
-    if (puesto <= 10) {
-      li.classList.add("top-level", `top-level-${puesto}`);
-      li.style.setProperty("--top-index", String(puesto));
-    }
     li.style.setProperty("--entry-index", String(Math.min(i, 18)));
     const card = document.createElement("button");
     card.type = "button";
