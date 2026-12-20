@@ -495,6 +495,19 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Nine Circles",
+    "video": "https://youtu.be/noczSLuiaUw?si=6RiQHeWNkveQcEza",
+    "id": "4284013",
+    "creador": "Zobros",
+    "puntos": 180,
+    "dificultad": "Hard Demon",
+    "leaderboard": [
+      {
+        "jugador": "AXEL708"
+      }
+    ]
+  },
+  {
     "nombre": "Ultimate MortalTerra",
     "video": "https://youtu.be/wmLmklrnO8I",
     "id": "140986997",
