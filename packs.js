@@ -1,4 +1,4 @@
-// Packs separados por temporada y eternos, con el evento actual destacado.
+// Packs organizados por tipo: eternos y de temporada.
 if (typeof NIVELES === "undefined" || !Array.isArray(NIVELES)) {
   const aviso = document.getElementById("list-empty");
   aviso.hidden = false;
@@ -24,7 +24,7 @@ function tarjetaPack(pack,opciones={}){
   const head=crear("div","pack-card-head"), identidad=crear("div","pack-identity");
   const icono=crear("span","pack-icon",emojiPack(pack));icono.setAttribute("aria-hidden","true");
   const tituloWrap=crear("div","pack-title-wrap");
-  const eyebrow=crear("span","pack-eyebrow",opciones.destacado?"EVENTO ACTUAL":(temporada?(vencido?"EVENTO FINALIZADO":"PACK DE TEMPORADA"):"PACK ETERNO"));
+  const eyebrow=crear("span","pack-eyebrow",temporada?(vencido?"PACK FINALIZADO":"PACK DE TEMPORADA"):"PACK ETERNO");
   const titulo=crear("h3","pack-card-title",String(pack.nombre||"Pack sin nombre").trim());
   tituloWrap.append(eyebrow,titulo);identidad.append(icono,tituloWrap);
   const acciones=crear("div","pack-card-actions");
@@ -51,12 +51,10 @@ function renderSeccion(contenedor,lista,mensaje){
 }
 const temporada=packsLista.filter(p=>tipoPack(p)==="temporada"), eternos=packsLista.filter(p=>tipoPack(p)==="eterno");
 const activos=temporada.filter(p=>!caducado(p)), expirados=temporada.filter(p=>caducado(p));
-const evento=activos.find(p=>p.destacado)||activos[0]||null;
+
 $pack("count-temporada").textContent=String(temporada.length);$pack("count-eternos").textContent=String(eternos.length);
 $pack("list-empty").hidden=packsLista.length>0;
-const destacado=$pack("pack-evento");
-if(evento){destacado.hidden=false;destacado.appendChild(tarjetaPack(evento,{destacado:true}));}
-renderSeccion($pack("packs-temporada-activos"),activos.filter(p=>p!==evento),evento?"El evento actual aparece destacado arriba. Aquí aparecerán otros packs temporales mientras estén en curso.":"No hay eventos de temporada activos ahora mismo.");
+renderSeccion($pack("packs-temporada"),activos,"No hay packs de temporada disponibles ahora mismo.");
 renderSeccion($pack("packs-temporada-caducados"),expirados,"Todavía no hay packs de temporada caducados.");
 renderSeccion($pack("packs-eternos"),eternos,"Aún no se han añadido packs eternos.");
 const tabs=[...document.querySelectorAll("[data-pack-tab]")];
@@ -73,4 +71,4 @@ tabs.forEach((tab,indice)=>{
     activarTab(tabs[next].dataset.packTab,true);
   });
 });
-activarTab("temporada");
+activarTab("eternos");
