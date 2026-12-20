@@ -26,9 +26,22 @@
     <h1>Cambios</h1>
     <p class="tagline">Novedades de la lista: niveles, puntos, puestos, packs y anuncios.</p>
   </header>
-  <main>
-    <div id="cambios-list"></div>
-    <p id="list-empty" class="empty" hidden>Todavía no hay cambios.</p>
+  <main class="cambios-main">
+    <section class="cambios-toolbar" aria-label="Resumen y filtro del historial">
+      <p id="cambios-resumen" class="cambios-resumen">Cargando historial...</p>
+      <label class="cambios-filtro">
+        <span>Filtrar cambios</span>
+        <select id="cambios-filtro" class="search">
+          <option value="todos">Todos los cambios</option>
+          <option value="niveles">Niveles</option>
+          <option value="puntos">Puntos y puestos</option>
+          <option value="packs">Packs</option>
+          <option value="anuncios">Anuncios</option>
+        </select>
+      </label>
+    </section>
+    <div id="cambios-list" aria-live="polite"></div>
+    <p id="list-empty" class="empty" hidden>Todavía no hay cambios que mostrar.</p>
   </main>
   <script src="cambios-datos.js"></script>
   <script src="nav.js"></script>
