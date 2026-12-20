@@ -878,12 +878,6 @@ body {
 }
 #player-list .player-rank { color: var(--orange) !important; text-shadow: 0 0 14px rgba(var(--msl-accent-rgb), .18) !important; }
 #player-list .player-card::before, #player-list .player-card::after { content: none !important; animation: none !important; }
-@media (max-width: 560px) {
-  .theme-dock { left: .65rem; bottom: .65rem; width: min(198px, calc(100vw - 5rem)); padding: .45rem .6rem .5rem; }
-  main { padding-bottom: 7.5rem; }
-}
-@media (prefers-reduced-motion: reduce) { .theme-dock, .theme-dock * { transition: none !important; } }
-
 /* ---------- Portada: novedades compactas y adaptables ---------- */
 .hub-latest { display:grid; gap:.85rem; min-width:0; }
 .hub-latest-head { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:.75rem 1rem; }
