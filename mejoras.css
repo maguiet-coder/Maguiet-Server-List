@@ -571,3 +571,106 @@ html.msl-loading .hub-grid .hub-btn {
   .dlg-video-actions { align-items: flex-start; }
   .dlg-video-actions .badge { margin-left: 0; }
 }
+
+/* ---------- Ruleta: transiciones sin solapamiento y pulido visual ---------- */
+#vista-inicio[hidden],
+#vista-juego[hidden],
+#vista-fin[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#vista-inicio.vista-entrando,
+#vista-juego.vista-entrando,
+#vista-fin.vista-entrando {
+  animation: ruleta-panel-in .34s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes ruleta-panel-in {
+  from { opacity: 0; transform: translateY(9px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#vista-inicio,
+#vista-juego,
+#vista-fin {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(255,255,255,.12);
+  background:
+    radial-gradient(560px 190px at 100% 0, rgba(255,162,79,.09), transparent 72%),
+    linear-gradient(145deg, rgba(49,49,57,.98), rgba(31,31,37,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 14px 38px rgba(0,0,0,.3);
+}
+#vista-inicio::before,
+#vista-juego::before,
+#vista-fin::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #ffd09b, var(--orange), var(--orange-deep));
+  pointer-events: none;
+}
+.caja-titulo, .panel-title { letter-spacing: -.025em; }
+.reglas-ruleta { display: grid; gap: .35rem; padding-left: 1.65rem; }
+.reglas-ruleta li { padding: .18rem .15rem; line-height: 1.65; }
+.filtros { gap: .55rem; }
+.filtro { min-height: 42px; border-color: rgba(255,255,255,.12); }
+.filtro[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgba(255,162,79,.16), 0 4px 14px rgba(255,138,43,.1);
+}
+.ruleta-acciones { gap: .65rem; }
+.ruleta-acciones button { min-height: 46px; font-weight: 700; }
+.ruleta-acciones button:focus-visible,
+.filtro:focus-visible,
+#r-copiar:focus-visible {
+  outline: 3px solid rgba(255,190,130,.9);
+  outline-offset: 3px;
+}
+.saltos-caja {
+  padding: .7rem .9rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  background: rgba(12,12,16,.28);
+}
+.barra {
+  height: 13px;
+  border-color: rgba(255,255,255,.12);
+  background: rgba(10,10,14,.55);
+}
+.barra i {
+  background: linear-gradient(90deg, #ffd09b 0%, #ffa24f 45%, #ed702d 100%);
+  box-shadow: 0 0 14px rgba(255,138,43,.3);
+}
+.reel {
+  border-color: rgba(255,162,79,.48);
+  background:
+    radial-gradient(360px 150px at 0 0, rgba(255,190,130,.12), transparent 75%),
+    rgba(255,162,79,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 10px 28px rgba(0,0,0,.18);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.reel.girando {
+  border-color: rgba(255,190,130,.9);
+  box-shadow: 0 0 0 1px rgba(255,162,79,.12), 0 12px 34px rgba(0,0,0,.25), 0 0 28px rgba(255,138,43,.14);
+}
+.reel-nombre { letter-spacing: -.025em; }
+.historial { scrollbar-width: thin; scrollbar-color: rgba(255,162,79,.4) transparent; }
+.historial li {
+  padding: .55rem .75rem;
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: 12px;
+  background: rgba(12,12,16,.22);
+}
+.hint { line-height: 1.55; }
+@media (max-width: 560px) {
+  .reglas-ruleta { padding-left: 1.35rem; }
+  .saltos-caja { padding: .55rem .7rem; }
+  .ruleta-acciones { gap: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vista-inicio.vista-entrando,
+  #vista-juego.vista-entrando,
+  #vista-fin.vista-entrando { animation: none !important; }
+  .reel, .ruleta-acciones button { transition: none !important; }
+}
