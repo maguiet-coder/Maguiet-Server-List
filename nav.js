@@ -71,8 +71,8 @@ function copiar(texto, hecho) {
 
   function tonoColor(value) {
     const vino = { h: 344, s: 60, l: 52 };
-    const original = { h: 26.88679245, s: 100, l: 58.43137255 };
-    const mostaza = { h: 44, s: 78, l: 52 };
+    const original = { h: 386.88679245, s: 100, l: 58.43137255 };
+    const mostaza = { h: 404, s: 78, l: 52 };
     const a = value <= DEFAULT_TONE ? vino : original;
     const b = value <= DEFAULT_TONE ? original : mostaza;
     const t = value <= DEFAULT_TONE ? value / DEFAULT_TONE : (value - DEFAULT_TONE) / (100 - DEFAULT_TONE);
@@ -84,6 +84,7 @@ function copiar(texto, hecho) {
   }
 
   function hslRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360;
     s /= 100;
     l /= 100;
     const c = (1 - Math.abs(2 * l - 1)) * s;
@@ -111,21 +112,22 @@ function copiar(texto, hecho) {
   function aplicarTono(value, guardar) {
     const tono = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
     const color = tonoColor(tono);
-    const rgb = hslRgb(color.h, color.s, color.l);
+    const hue = ((color.h % 360) + 360) % 360;
+    const rgb = hslRgb(hue, color.s, color.l);
     const rgbText = rgb.join(", ");
     const raiz = document.documentElement.style;
     const original = tono === DEFAULT_TONE;
 
     // En el punto predeterminado se conservan exactamente los colores de la web actual.
-    raiz.setProperty("--orange", original ? "#ff8a2b" : `hsl(${color.h.toFixed(2)} ${color.s.toFixed(2)}% ${color.l.toFixed(2)}%)`);
+    raiz.setProperty("--orange", original ? "#ff8a2b" : `hsl(${hue.toFixed(2)} ${color.s.toFixed(2)}% ${color.l.toFixed(2)}%)`);
     raiz.setProperty("--orange-deep", original
       ? "#e8641c"
-      : `hsl(${((color.h - 7 + 360) % 360).toFixed(2)} ${Math.max(55, color.s - 12).toFixed(2)}% ${Math.max(42, color.l - 9).toFixed(2)}%)`);
+      : `hsl(${((hue - 7 + 360) % 360).toFixed(2)} ${Math.max(55, color.s - 12).toFixed(2)}% ${Math.max(42, color.l - 9).toFixed(2)}%)`);
     raiz.setProperty("--orange-soft", original ? "rgba(255, 138, 43, 0.14)" : `rgba(${rgbText}, 0.14)`);
     raiz.setProperty("--msl-accent-rgb", rgbText);
     raiz.setProperty("--msl-accent-light", original
       ? "#ffb36b"
-      : `hsl(${color.h.toFixed(2)} ${Math.max(55, color.s - 5).toFixed(2)}% ${Math.min(82, color.l + 13).toFixed(2)}%)`);
+      : `hsl(${hue.toFixed(2)} ${Math.max(55, color.s - 5).toFixed(2)}% ${Math.min(82, color.l + 13).toFixed(2)}%)`);
 
     if (guardar) {
       try { localStorage.setItem(STORAGE_KEY, String(tono)); } catch (e) {}
@@ -224,7 +226,6 @@ function copiar(texto, hecho) {
   });
   tono.setAttribute("aria-valuetext", tonoInicial === DEFAULT_TONE ? "Color original" : tonoInicial === 0 ? "Vino" : tonoInicial === 100 ? "Amarillo mostaza" : "Color personalizado");
 
-  temaCabecera.appendChild(document.createElement("span"));
   tema.append(temaCabecera, escala, ayuda, restaurar);
   panel.appendChild(tema);
 
