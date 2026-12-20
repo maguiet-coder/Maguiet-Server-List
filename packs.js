@@ -14,14 +14,22 @@ packsLista.forEach((pack) => {
   const caja = document.createElement("article");
   caja.className = "pack";
 
+  const hoy = new Date();
+  const fechaActual = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+  const caducado = /^\d{4}-\d{2}-\d{2}$/.test(pack.fechaFin || "") && fechaActual > pack.fechaFin;
+  const fechaBonita = (fecha) => String(fecha || "").split("-").reverse().join("/");
   const cab = document.createElement("div");
   cab.className = "pack-head";
   const titulo = document.createElement("h2");
   titulo.textContent = pack.nombre;
   const bonus = document.createElement("span");
   bonus.className = "points";
-  bonus.textContent = `+${pack.puntos} pts extra`;
-  cab.append(titulo, bonus);
+  bonus.textContent = caducado ? `Bonus cerrado (+${pack.puntos} pts)` : `+${pack.puntos} pts extra`;
+  const estado = document.createElement("span");
+  estado.className = "pack-status" + (caducado ? " caducado" : "");
+  estado.textContent = caducado ? `Caducado el ${fechaBonita(pack.fechaFin)}` : pack.fechaFin ? `Disponible hasta ${fechaBonita(pack.fechaFin)}` : "Sin fecha límite";
+  cab.append(titulo, bonus, estado);
+  if (caducado) caja.classList.add("pack-caducado");
 
   const ul = document.createElement("ul");
   ul.className = "pack-levels";
@@ -43,7 +51,7 @@ packsLista.forEach((pack) => {
 
   const total = document.createElement("p");
   total.className = "hint";
-  total.textContent = `Pasándote todos: ${suma} pts de los niveles + ${pack.puntos} del pack = ${suma + (Number(pack.puntos) || 0)} pts.`;
+  total.textContent = caducado ? `Este pack ya no admite nuevas completions desde el ${fechaBonita(pack.fechaFin)}. Los bonus obtenidos antes de esa fecha se conservan.` : `Pasándote todos: ${suma} pts de los niveles + ${pack.puntos} del pack = ${suma + (Number(pack.puntos) || 0)} pts.` + (pack.fechaFin ? ` Disponible hasta el ${fechaBonita(pack.fechaFin)} inclusive.` : "");
   caja.append(cab, ul, total);
   li.appendChild(caja);
   cont.appendChild(li);
