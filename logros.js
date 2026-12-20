@@ -60,6 +60,7 @@ function pintar() {
     const todosCat = LOGROS.filter((l) => l.categoria === cat.id);
     const estado = todosCat.map((l) => ({ logro: l, quienes: Jug.quienTiene(l, jugadores) }));
     const conseguidos = estado.filter((x) => x.quienes.length > 0).length;
+    const puntosCategoria = todosCat.reduce((total, logro) => total + (Number(logro.recompensa) || 0), 0);
     const visibles = estado.filter((x) => {
       const texto = (x.logro.nombre + " " + x.logro.desc + " " + cat.nombre + " " + x.logro.recompensa).toLocaleLowerCase("es");
       if (q && !texto.includes(q)) return false;
@@ -74,18 +75,9 @@ function pintar() {
     const cab = el("div", "logros-cat-head");
     const izquierda = el("div", "logros-cat-titulos");
     izquierda.append(el("h2", "tema-titulo", cat.nombre), el("p", "hint tema-desc", cat.desc));
-    const contador = el("span", "logros-cat-contador", conseguidos + "/" + todosCat.length + " desbloqueados");
+    const contador = el("span", "logros-cat-contador", fmt(puntosCategoria) + " pts en premios");
+    contador.setAttribute("aria-label", fmt(puntosCategoria) + " puntos extra disponibles en la categoría " + cat.nombre);
     cab.append(izquierda, contador);
-
-    const progreso = el("div", "logros-cat-track");
-    progreso.setAttribute("role", "progressbar");
-    progreso.setAttribute("aria-label", "Logros de " + cat.nombre + " conseguidos por algún jugador");
-    progreso.setAttribute("aria-valuemin", "0");
-    progreso.setAttribute("aria-valuemax", String(todosCat.length));
-    progreso.setAttribute("aria-valuenow", String(conseguidos));
-    const relleno = el("span", "logros-cat-fill");
-    relleno.style.width = (todosCat.length ? (conseguidos / todosCat.length) * 100 : 0) + "%";
-    progreso.appendChild(relleno);
 
     const grid = el("div", "logros-grid");
     visibles.forEach((item, i) => {
@@ -112,7 +104,7 @@ function pintar() {
       grid.appendChild(tarjeta);
     });
 
-    sec.append(cab, progreso, grid);
+    sec.append(cab, grid);
     contenedor.appendChild(sec);
     mostrados += visibles.length;
   });
