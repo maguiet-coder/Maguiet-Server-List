@@ -7,6 +7,11 @@ const CAMBIOS = [
  {
   "fecha": "2026-12-20",
   "tipo": "nivel",
+  "texto": "Nuevo nivel: Nine Circles (#38, 180 pts, Hard Demon)."
+ },
+ {
+  "fecha": "2026-12-20",
+  "tipo": "nivel",
   "texto": "Nuevo nivel: Crazy ii (#37, 190 pts, Insane Demon)."
  },
  {
