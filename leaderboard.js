@@ -121,7 +121,7 @@ jugadores.forEach((j, i) => {
 
   const li = el("li");
   li.style.setProperty("--entry-index", String(Math.min(i, 18)));
-  const fila = el("button", "level-card player-card");
+  const fila = el("button", "level-card player-card" + (puestoActual <= 3 ? " podium-player podium-player-" + puestoActual : ""));
   fila.type = "button";
 
   // Nombre con su mejor insignia de cada categoría (solo en esta leaderboard)
@@ -146,6 +146,11 @@ jugadores.forEach((j, i) => {
     linea.appendChild(caja);
   }
   info.appendChild(linea);
+  if (puestoActual <= 3) {
+    const distintivo = el("span", "player-top-badge", puestoActual === 1 ? "TOP 1 · LÍDER" : "TOP " + puestoActual + " · PODIO");
+    distintivo.setAttribute("aria-label", "Jugador entre los tres primeros");
+    info.appendChild(distintivo);
+  }
   const n = j.completions.length, m = j.packs.length;
   info.appendChild(el("span", "player-detail",
     `${n} ${n === 1 ? "nivel" : "niveles"} · ${m} ${m === 1 ? "pack" : "packs"} · +${pts(j.bonusLogros)} pts de logros · Hardest: ${j.hardest.nivel.nombre}`));
