@@ -71,7 +71,7 @@ function vista(nombre) {
   // Respaldo contra el scroll anchoring del navegador al sustituir paneles de distinta altura.
   window.requestAnimationFrame(() => {
     if (Math.abs(window.scrollY - scrollAntes) > 1) {
-      window.scrollTo({ top: scrollAntes, behavior: "instant" });
+      window.scrollTo(0, scrollAntes);
     }
   });
 }
