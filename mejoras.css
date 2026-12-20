@@ -795,7 +795,7 @@ body {
   border-radius: 999px;
   appearance: none;
   -webkit-appearance: none;
-  background: linear-gradient(90deg, #bd4b6a 0%, #ff8a2b 73%, #d8ad32 100%);
+  background: linear-gradient(90deg, #d13861 0%, #ff8a2b 73%, #e4b125 100%);
   cursor: pointer;
 }
 .nav-theme-slider::-webkit-slider-thumb {
