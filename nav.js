@@ -102,7 +102,9 @@ function copiar(texto, hecho) {
 
   function leerTono() {
     try {
-      const guardado = Number(localStorage.getItem(STORAGE_KEY));
+      const almacenado = localStorage.getItem(STORAGE_KEY);
+      if (almacenado === null || almacenado === "") return DEFAULT_TONE;
+      const guardado = Number(almacenado);
       return Number.isInteger(guardado) && guardado >= 0 && guardado <= 100 ? guardado : DEFAULT_TONE;
     } catch (e) {
       return DEFAULT_TONE;
