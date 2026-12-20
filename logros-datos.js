@@ -1,116 +1,59 @@
-// =====================================================================
-//  LOGROS
-//  Aquí puedes cambiar nombres, iconos y números, o añadir los tuyos.
-//  En la Leaderboard, junto al nombre, salen los 3 logros más importantes de cada jugador
-//  y un "+X" con el resto. Al pulsar el "+X" se ven todos.
-//
-//  CATEGORIAS: id, nombre, desc y peso (lo importante que es la categoría; sirve para elegir los 3 que se muestran).
-//  LOGROS:     categoria, nivel (1, 2, 3... es el escalón dentro de su categoría; define el color del aro),
-//              icono, nombre, desc (corta), tipo y valor. "detalle" es opcional: una explicación más larga.
-//
-//  tipo:  puntos        -> puntos totales >= valor
-//         completions   -> niveles completados >= valor
-//         hardest       -> dificultad de su Hardest Completion >= valor ("Hard Demon"...)
-//         packs         -> packs completados >= valor
-//         todosPacks    -> ha completado todos los packs de la web
-//         puesto        -> se ha pasado un nivel del puesto <= valor de la lista (Top 10, Top 3, #1)
-//         ranking       -> su puesto en la leaderboard general es <= valor
-//         primeros      -> es el primero en pasarse >= valor niveles
-//         creados       -> es el creador de >= valor niveles de la lista
-//         variedad      -> ha completado niveles de >= valor dificultades distintas
-//         cuantos       -> ha completado >= cantidad niveles de dificultad valor o superior
-//         todosNiveles  -> ha completado todos los niveles de la lista
-//         todo          -> todos los niveles y todos los packs
-//         hardestPts    -> el nivel que más puntos le da (su Hardest) vale >= valor puntos
-//         podioNivel    -> es de los primeros "valor" en pasarse algún nivel
-//         unico         -> es la única persona que se ha pasado algún nivel
-//         escalera      -> se ha pasado el nivel que menos puntos da y el que más
-//         mismoDia      -> se ha pasado >= valor niveles el mismo día (usa la fecha de las leaderboards)
-//  "anillo" (opcional) cambia el color del aro de la insignia: los logros sueltos usan "especial".
-// =====================================================================
+// Sistema de logros y recompensas de Maguiet Server List.
+// Cada logro conseguido suma su recompensa a la puntuación del jugador.
+// Las condiciones se calculan con los puntos base (niveles + packs), antes de sumar
+// recompensas de logros, para evitar que un bonus active otros logros en cadena.
 
 const CATEGORIAS = [
-  { id: "puntos", nombre: "Puntos", desc: "Por los puntos totales que has sumado, con los bonus de packs incluidos.", peso: 6 },
-  { id: "hardest", nombre: "Hardest", desc: "Según la dificultad del nivel que más puntos te da.", peso: 6 },
-  { id: "ranking", nombre: "Leaderboard", desc: "Por el puesto que ocupas en la leaderboard general.", peso: 5 },
-  { id: "elite", nombre: "Top de niveles", desc: "Por pasarte niveles de lo más alto de la lista.", peso: 5 },
-  { id: "completista", nombre: "Completismo", desc: "Por pasártelo todo.", peso: 5 },
-  { id: "completions", nombre: "Completions", desc: "Por la cantidad de niveles de la lista que te has pasado.", peso: 4 },
-  { id: "pioneros", nombre: "Primeras completions", desc: "Por ser el primero en pasarte un nivel.", peso: 4 },
-  { id: "especialistas", nombre: "Demons", desc: "Por acumular niveles difíciles.", peso: 4 },
-  { id: "packs", nombre: "Packs", desc: "Por los packs de niveles que has completado enteros.", peso: 3 },
-  { id: "creadores", nombre: "Creadores", desc: "Por tener niveles propios en la lista.", peso: 3 },
-  { id: "variedad", nombre: "Variedad", desc: "Por haber probado dificultades distintas.", peso: 2 },
-  { id: "botin", nombre: "Hardest por puntos", desc: "Por los puntos que te da un solo nivel, el de tu Hardest Completion.", peso: 3 },
-  { id: "especiales", nombre: "Especiales", desc: "Logros sueltos, cada uno con su condición concreta.", peso: 3 }
+  { id: "progreso", nombre: "Progreso", desc: "Cada nivel completado te acerca al siguiente hito.", peso: 6 },
+  { id: "puntos", nombre: "Puntos", desc: "Acumula puntos base de niveles y packs.", peso: 5 },
+  { id: "dificultad", nombre: "Dificultad", desc: "Demuestra hasta dónde llega tu Hardest Completion.", peso: 6 },
+  { id: "top", nombre: "La lista", desc: "Completa niveles que ocupan los puestos más altos.", peso: 5 },
+  { id: "packs", nombre: "Packs", desc: "Completa packs enteros y consigue sus recompensas.", peso: 4 },
+  { id: "variedad", nombre: "Variedad", desc: "Prueba diferentes dificultades.", peso: 3 },
+  { id: "pioneros", nombre: "Pioneros", desc: "Sé de los primeros en completar un nivel.", peso: 4 },
+  { id: "creadores", nombre: "Creación", desc: "Aporta niveles propios a la lista.", peso: 3 }
 ];
 
 const LOGROS = [
-  { id: "puntos-50", categoria: "puntos", nivel: 1, icono: "🌱", nombre: "Puntos - 50", desc: "Suma 50 puntos.", tipo: "puntos", valor: 50 },
-  { id: "puntos-250", categoria: "puntos", nivel: 2, icono: "🔥", nombre: "Puntos - 250", desc: "Suma 250 puntos.", tipo: "puntos", valor: 250 },
-  { id: "puntos-500", categoria: "puntos", nivel: 3, icono: "⚡", nombre: "Puntos - 500", desc: "Suma 500 puntos.", tipo: "puntos", valor: 500 },
-  { id: "puntos-1000", categoria: "puntos", nivel: 4, icono: "💎", nombre: "Puntos - 1.000", desc: "Suma 1.000 puntos.", tipo: "puntos", valor: 1000 },
-  { id: "puntos-2500", categoria: "puntos", nivel: 5, icono: "🏆", nombre: "Puntos - 2.500", desc: "Suma 2.500 puntos.", tipo: "puntos", valor: 2500 },
-  { id: "puntos-5000", categoria: "puntos", nivel: 6, icono: "🌠", nombre: "Puntos - 5.000", desc: "Suma 5.000 puntos.", tipo: "puntos", valor: 5000 },
-  { id: "puntos-10000", categoria: "puntos", nivel: 7, icono: "☄️", nombre: "Puntos - 10.000", desc: "Suma 10.000 puntos.", tipo: "puntos", valor: 10000 },
-  { id: "puntos-25000", categoria: "puntos", nivel: 8, icono: "🌌", nombre: "Puntos - 25.000", desc: "Suma 25.000 puntos.", tipo: "puntos", valor: 25000 },
-  { id: "puntos-50000", categoria: "puntos", nivel: 9, icono: "🛸", nombre: "Puntos - 50.000", desc: "Suma 50.000 puntos.", tipo: "puntos", valor: 50000 },
-  { id: "puntos-100000", categoria: "puntos", nivel: 10, icono: "🐉", nombre: "Puntos - 100.000", desc: "Suma 100.000 puntos.", tipo: "puntos", valor: 100000 },
+  // Progreso: hasta 60 puntos por los hitos de completions.
+  { id: "progreso-1", categoria: "progreso", nivel: 1, icono: "🎯", nombre: "Primer paso", desc: "Completa tu primer nivel de la lista.", tipo: "completions", valor: 1, recompensa: 10 },
+  { id: "progreso-5", categoria: "progreso", nivel: 2, icono: "⚡", nombre: "En marcha", desc: "Completa 5 niveles distintos.", tipo: "completions", valor: 5, recompensa: 15 },
+  { id: "progreso-10", categoria: "progreso", nivel: 3, icono: "🔥", nombre: "Constante", desc: "Completa 10 niveles distintos.", tipo: "completions", valor: 10, recompensa: 25 },
+  { id: "progreso-20", categoria: "progreso", nivel: 4, icono: "💎", nombre: "Veterano", desc: "Completa 20 niveles distintos.", tipo: "completions", valor: 20, recompensa: 40 },
+  { id: "progreso-35", categoria: "progreso", nivel: 5, icono: "🏆", nombre: "Leyenda del servidor", desc: "Completa 35 niveles distintos.", tipo: "completions", valor: 35, recompensa: 60 },
 
-  { id: "hard-easy", categoria: "hardest", nivel: 1, icono: "🐣", nombre: "Hardest - Easy Demon", desc: "Tu Hardest Completion es un Easy Demon o superior.", tipo: "hardest", valor: "Easy Demon" },
-  { id: "hard-medium", categoria: "hardest", nivel: 2, icono: "🦊", nombre: "Hardest - Medium Demon", desc: "Tu Hardest Completion es un Medium Demon o superior.", tipo: "hardest", valor: "Medium Demon" },
-  { id: "hard-hard", categoria: "hardest", nivel: 3, icono: "🐺", nombre: "Hardest - Hard Demon", desc: "Tu Hardest Completion es un Hard Demon o superior.", tipo: "hardest", valor: "Hard Demon" },
-  { id: "hard-insane", categoria: "hardest", nivel: 4, icono: "💀", nombre: "Hardest - Insane Demon", desc: "Tu Hardest Completion es un Insane Demon o superior.", tipo: "hardest", valor: "Insane Demon" },
-  { id: "hard-extreme", categoria: "hardest", nivel: 5, icono: "☠️", nombre: "Hardest - Extreme Demon", desc: "Tu Hardest Completion es un Extreme Demon.", tipo: "hardest", valor: "Extreme Demon" },
+  // Hitos de puntos evaluados sin contar los propios bonus de logros.
+  { id: "puntos-100", categoria: "puntos", nivel: 1, icono: "🪙", nombre: "Primeros puntos", desc: "Alcanza 100 puntos base.", tipo: "puntos", valor: 100, recompensa: 10 },
+  { id: "puntos-500", categoria: "puntos", nivel: 2, icono: "💰", nombre: "Buen botín", desc: "Alcanza 500 puntos base.", tipo: "puntos", valor: 500, recompensa: 20 },
+  { id: "puntos-1000", categoria: "puntos", nivel: 3, icono: "💸", nombre: "Mil puntos", desc: "Alcanza 1.000 puntos base.", tipo: "puntos", valor: 1000, recompensa: 30 },
+  { id: "puntos-2500", categoria: "puntos", nivel: 4, icono: "💠", nombre: "Gran reserva", desc: "Alcanza 2.500 puntos base.", tipo: "puntos", valor: 2500, recompensa: 45 },
+  { id: "puntos-5000", categoria: "puntos", nivel: 5, icono: "🌟", nombre: "Cinco mil", desc: "Alcanza 5.000 puntos base.", tipo: "puntos", valor: 5000, recompensa: 65 },
 
-  { id: "rank-10", categoria: "ranking", nivel: 1, icono: "📈", nombre: "Leaderboard - Top 10", desc: "Entra entre los 10 primeros de la leaderboard.", tipo: "ranking", valor: 10 },
-  { id: "rank-3", categoria: "ranking", nivel: 2, icono: "🎖️", nombre: "Leaderboard - Top 3", desc: "Entra entre los 3 primeros de la leaderboard.", tipo: "ranking", valor: 3 },
-  { id: "rank-1", categoria: "ranking", nivel: 3, icono: "🐐", nombre: "Leaderboard - Top 1", desc: "Ocupa el primer puesto de la leaderboard.", tipo: "ranking", valor: 1 },
+  // Dificultad: no se exige Insane ni Extreme Demon.
+  { id: "dificultad-easy", categoria: "dificultad", nivel: 1, icono: "🐣", nombre: "Primer Demon", desc: "Tu Hardest Completion es Easy Demon o superior.", tipo: "hardest", valor: "Easy Demon", recompensa: 10 },
+  { id: "dificultad-medium", categoria: "dificultad", nivel: 2, icono: "🦊", nombre: "Subiendo el nivel", desc: "Tu Hardest Completion es Medium Demon o superior.", tipo: "hardest", valor: "Medium Demon", recompensa: 25 },
+  { id: "dificultad-hard", categoria: "dificultad", nivel: 3, icono: "🐺", nombre: "Jugador experto", desc: "Tu Hardest Completion es Hard Demon o superior.", tipo: "hardest", valor: "Hard Demon", recompensa: 50 },
 
-  { id: "top-10", categoria: "elite", nivel: 1, icono: "🥉", nombre: "Niveles - Top 10", desc: "Pásate un nivel del Top 10.", tipo: "puesto", valor: 10 },
-  { id: "top-3", categoria: "elite", nivel: 2, icono: "🥈", nombre: "Niveles - Top 3", desc: "Pásate un nivel del Top 3.", tipo: "puesto", valor: 3 },
-  { id: "top-1", categoria: "elite", nivel: 3, icono: "🥇", nombre: "Niveles - Top 1", desc: "Pásate el nivel #1 de la lista.", tipo: "puesto", valor: 1 },
+  // Puestos: se elimina la exigencia de completar el nivel #1.
+  { id: "top-25", categoria: "top", nivel: 1, icono: "📍", nombre: "A la vista", desc: "Completa un nivel del Top 25.", tipo: "puesto", valor: 25, recompensa: 15 },
+  { id: "top-10", categoria: "top", nivel: 2, icono: "🚀", nombre: "Zona alta", desc: "Completa un nivel del Top 10.", tipo: "puesto", valor: 10, recompensa: 35 },
+  { id: "top-5", categoria: "top", nivel: 3, icono: "👑", nombre: "Casi en la cima", desc: "Completa un nivel del Top 5.", tipo: "puesto", valor: 5, recompensa: 60 },
 
-  { id: "todo-niveles", categoria: "completista", nivel: 1, icono: "🧩", nombre: "Todos los niveles", desc: "Pásate todos los niveles de la lista.", tipo: "todosNiveles", valor: 1 },
-  { id: "todo-todo", categoria: "completista", nivel: 2, icono: "🗿", nombre: "Lista completa - niveles y packs", desc: "Todos los niveles y todos los packs.", tipo: "todo", valor: 1 },
+  // Packs: metas razonables; no hace falta completarlos todos.
+  { id: "packs-1", categoria: "packs", nivel: 1, icono: "📦", nombre: "Un pack menos", desc: "Completa 1 pack entero.", tipo: "packs", valor: 1, recompensa: 20 },
+  { id: "packs-2", categoria: "packs", nivel: 2, icono: "🎁", nombre: "Coleccionista", desc: "Completa 2 packs enteros.", tipo: "packs", valor: 2, recompensa: 40 },
+  { id: "packs-3", categoria: "packs", nivel: 3, icono: "🗝️", nombre: "Pack master", desc: "Completa 3 packs enteros.", tipo: "packs", valor: 3, recompensa: 60 },
 
-  { id: "comp-1", categoria: "completions", nivel: 1, icono: "🎯", nombre: "Completions - 1 nivel", desc: "Pásate tu primer nivel de la lista.", tipo: "completions", valor: 1 },
-  { id: "comp-5", categoria: "completions", nivel: 2, icono: "🏹", nombre: "Completions - 5 niveles", desc: "Pásate 5 niveles.", tipo: "completions", valor: 5 },
-  { id: "comp-10", categoria: "completions", nivel: 3, icono: "🛡️", nombre: "Completions - 10 niveles", desc: "Pásate 10 niveles.", tipo: "completions", valor: 10 },
-  { id: "comp-25", categoria: "completions", nivel: 4, icono: "⚔️", nombre: "Completions - 25 niveles", desc: "Pásate 25 niveles.", tipo: "completions", valor: 25 },
-  { id: "comp-50", categoria: "completions", nivel: 5, icono: "🏰", nombre: "Completions - 50 niveles", desc: "Pásate 50 niveles.", tipo: "completions", valor: 50 },
-  { id: "comp-100", categoria: "completions", nivel: 6, icono: "🧱", nombre: "Completions - 100 niveles", desc: "Pásate 100 niveles.", tipo: "completions", valor: 100 },
+  // Variedad: se elimina la obligación de completar las cinco dificultades.
+  { id: "variedad-2", categoria: "variedad", nivel: 1, icono: "🎲", nombre: "Un poco de todo", desc: "Completa niveles de 2 dificultades distintas.", tipo: "variedad", valor: 2, recompensa: 10 },
+  { id: "variedad-3", categoria: "variedad", nivel: 2, icono: "🌈", nombre: "Versátil", desc: "Completa niveles de 3 dificultades distintas.", tipo: "variedad", valor: 3, recompensa: 25 },
+  { id: "variedad-4", categoria: "variedad", nivel: 3, icono: "🧪", nombre: "Todoterreno", desc: "Completa niveles de 4 dificultades distintas.", tipo: "variedad", valor: 4, recompensa: 45 },
 
-  { id: "primero-1", categoria: "pioneros", nivel: 1, icono: "⭐", nombre: "Primeras completions - 1", desc: "Sé la primera persona en pasarte un nivel.", tipo: "primeros", valor: 1 },
-  { id: "primero-3", categoria: "pioneros", nivel: 2, icono: "🚀", nombre: "Primeras completions - 3", desc: "Sé el primero en pasarte 3 niveles.", tipo: "primeros", valor: 3 },
-  { id: "primero-5", categoria: "pioneros", nivel: 3, icono: "🧭", nombre: "Primeras completions - 5", desc: "Sé el primero en pasarte 5 niveles.", tipo: "primeros", valor: 5 },
-  { id: "primero-10", categoria: "pioneros", nivel: 4, icono: "🏁", nombre: "Primeras completions - 10", desc: "Sé el primero en pasarte 10 niveles.", tipo: "primeros", valor: 10 },
+  // First victors: se conservan hitos pequeños y alcanzables.
+  { id: "pionero-1", categoria: "pioneros", nivel: 1, icono: "⭐", nombre: "Abriendo camino", desc: "Sé la primera persona en completar un nivel.", tipo: "primeros", valor: 1, recompensa: 25 },
+  { id: "pionero-3", categoria: "pioneros", nivel: 2, icono: "🧭", nombre: "Pionero", desc: "Sé la primera persona en completar 3 niveles.", tipo: "primeros", valor: 3, recompensa: 55 },
 
-  { id: "esp-hard3", categoria: "especialistas", nivel: 1, icono: "🔨", nombre: "Demons - 3 Hards", desc: "Pásate 3 niveles Hard Demon o más difíciles.", tipo: "cuantos", valor: "Hard Demon", cantidad: 3 },
-  { id: "esp-hard8", categoria: "especialistas", nivel: 2, icono: "🪓", nombre: "Demons - 8 Hards", desc: "Pásate 8 niveles Hard Demon o más difíciles.", tipo: "cuantos", valor: "Hard Demon", cantidad: 8 },
-  { id: "esp-insane3", categoria: "especialistas", nivel: 3, icono: "🌪️", nombre: "Demons - 3 Insanes", desc: "Pásate 3 niveles Insane Demon o más difíciles.", tipo: "cuantos", valor: "Insane Demon", cantidad: 3 },
-  { id: "esp-extreme3", categoria: "especialistas", nivel: 4, icono: "🌋", nombre: "Demons - 3 Extremes", desc: "Pásate 3 niveles Extreme Demon.", tipo: "cuantos", valor: "Extreme Demon", cantidad: 3 },
-
-  { id: "pack-1", categoria: "packs", nivel: 1, icono: "📦", nombre: "Packs - 1", desc: "Completa tu primer pack.", tipo: "packs", valor: 1 },
-  { id: "pack-3", categoria: "packs", nivel: 2, icono: "🎁", nombre: "Packs - 3", desc: "Completa 3 packs.", tipo: "packs", valor: 3 },
-  { id: "pack-5", categoria: "packs", nivel: 3, icono: "🗝️", nombre: "Packs - 5", desc: "Completa 5 packs.", tipo: "packs", valor: 5 },
-  { id: "pack-todos", categoria: "packs", nivel: 4, icono: "🗃️", nombre: "Packs - todos", desc: "Completa todos los packs.", tipo: "todosPacks", valor: 1 },
-
-  { id: "crea-1", categoria: "creadores", nivel: 1, icono: "🎨", nombre: "Creadores - 1 nivel", desc: "Ten un nivel tuyo en la lista.", tipo: "creados", valor: 1 },
-  { id: "crea-3", categoria: "creadores", nivel: 2, icono: "🛠️", nombre: "Creadores - 3 niveles", desc: "Ten 3 niveles tuyos en la lista.", tipo: "creados", valor: 3 },
-  { id: "crea-5", categoria: "creadores", nivel: 3, icono: "🏗️", nombre: "Creadores - 5 niveles", desc: "Ten 5 niveles tuyos en la lista.", tipo: "creados", valor: 5 },
-
-  { id: "var-3", categoria: "variedad", nivel: 1, icono: "🎲", nombre: "Variedad - 3 dificultades", desc: "Pásate niveles de 3 dificultades distintas.", tipo: "variedad", valor: 3 },
-  { id: "var-4", categoria: "variedad", nivel: 2, icono: "🌈", nombre: "Variedad - 4 dificultades", desc: "Pásate niveles de 4 dificultades distintas.", tipo: "variedad", valor: 4 },
-  { id: "var-5", categoria: "variedad", nivel: 3, icono: "🧪", nombre: "Variedad - 5 dificultades", desc: "Pásate niveles de las 5 dificultades.", tipo: "variedad", valor: 5 },
-
-  { id: "botin-100", categoria: "botin", nivel: 1, icono: "🪙", nombre: "Hardest - 100 puntos", desc: "Un solo nivel te da 100 puntos o más.", tipo: "hardestPts", valor: 100 },
-  { id: "botin-300", categoria: "botin", nivel: 2, icono: "💰", nombre: "Hardest - 300 puntos", desc: "Un solo nivel te da 300 puntos o más.", tipo: "hardestPts", valor: 300 },
-  { id: "botin-600", categoria: "botin", nivel: 3, icono: "🏦", nombre: "Hardest - 600 puntos", desc: "Un solo nivel te da 600 puntos o más.", tipo: "hardestPts", valor: 600 },
-  { id: "botin-1000", categoria: "botin", nivel: 4, icono: "🏺", nombre: "Hardest - 1.000 puntos", desc: "Un solo nivel te da 1.000 puntos o más.", tipo: "hardestPts", valor: 1000 },
-
-  { id: "esp-podio", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🏃", nombre: "Podio - Top 3 en un nivel", desc: "Sé de los 3 primeros en pasarte un nivel.", tipo: "podioNivel", valor: 3 },
-  { id: "esp-unico", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🦄", nombre: "Único - completion exclusiva", desc: "Sé la única persona que se ha pasado un nivel.", tipo: "unico", valor: 1 },
-  { id: "esp-escalera", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🪜", nombre: "Extremos - nivel mínimo y máximo", desc: "Pásate el nivel que menos puntos da y el que más.", tipo: "escalera", valor: 1 },
-  { id: "esp-dia", categoria: "especiales", nivel: 1, anillo: "especial", icono: "🎢", nombre: "Racha diaria - 3 niveles", desc: "Pásate 3 niveles el mismo día.", tipo: "mismoDia", valor: 3 }
+  // Creación: basta con aportar uno o dos niveles a la lista.
+  { id: "creador-1", categoria: "creadores", nivel: 1, icono: "🎨", nombre: "Aportación", desc: "Ten 1 nivel propio en la lista.", tipo: "creados", valor: 1, recompensa: 15 },
+  { id: "creador-2", categoria: "creadores", nivel: 2, icono: "🛠️", nombre: "Creador habitual", desc: "Ten 2 niveles propios en la lista.", tipo: "creados", valor: 2, recompensa: 35 }
 ];

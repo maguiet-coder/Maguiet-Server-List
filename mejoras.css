@@ -1034,3 +1034,211 @@ body.hub-page .hub-channel-card:hover,body.hub-page .hub-latest-card:hover {
 }
 body.hub-page .pie { border-top-color:rgba(var(--msl-accent-rgb),.28); }
 body.hub-page .hub-main:focus-visible,body.hub-page .hub-btn:focus-visible { outline-color:var(--msl-accent-light); }
+
+
+/* =========================================================
+   Logros 2.0 · catálogo de retos y recompensas
+   ========================================================= */
+.logros-eyebrow {
+  margin:0 0 .45rem;
+  color:var(--orange);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.logros-main { display:grid; gap:1.35rem; padding-bottom:4rem; }
+.logros-hero {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);
+  gap:1.25rem;
+  align-items:stretch;
+  padding:clamp(1.2rem,3vw,2rem);
+  border:1px solid rgba(255,162,79,.24);
+  border-radius:26px;
+  background:
+    radial-gradient(460px 260px at 0% 0%,rgba(255,162,79,.15),transparent 72%),
+    linear-gradient(145deg,rgba(49,49,57,.97),rgba(28,28,34,.98));
+  box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.logros-hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-width:0; }
+.logros-hero-chip {
+  display:inline-flex; align-items:center;
+  padding:.28rem .7rem;
+  border:1px solid rgba(255,162,79,.32);
+  border-radius:999px;
+  background:rgba(255,162,79,.1);
+  color:var(--orange);
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.logros-hero-copy h2 {
+  margin:.75rem 0 .45rem;
+  font-family:var(--font-display);
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  line-height:1.02;
+  letter-spacing:-.04em;
+}
+.logros-hero-copy > p { max-width:58ch; margin:0; color:var(--muted); line-height:1.6; }
+.logros-hero-copy .logros-regla { margin-top:.8rem; font-size:.8rem; }
+.logros-resumen { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; align-content:center; min-width:0; }
+.logros-resumen-card {
+  display:flex; flex-direction:column; justify-content:center; gap:.3rem;
+  min-height:94px; min-width:0; padding:.85rem 1rem;
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:17px;
+  background:rgba(0,0,0,.18);
+}
+.logros-resumen-card > span { color:var(--muted); font-size:.76rem; font-weight:700; }
+.logros-resumen-card > strong {
+  color:var(--text); font-family:var(--font-display);
+  font-size:clamp(1.55rem,3vw,2.05rem); line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.logros-resumen-puntos { grid-column:1/-1; min-height:85px; border-color:rgba(255,162,79,.24); background:rgba(255,162,79,.07); }
+.logros-resumen-puntos > strong { color:var(--orange); }
+.logros-resumen-card > small { color:var(--muted); font-size:.72rem; }
+.logros-controles { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.35fr); gap:.75rem; align-items:center; }
+.logros-controles .search { margin:0; min-height:48px; }
+.logros-busqueda,.logros-filtro { display:block; min-width:0; }
+.logros-filtro select { cursor:pointer; }
+#logros-lista { display:grid; gap:1.1rem; min-width:0; }
+.logros-cat {
+  margin:0;
+  padding:1.15rem;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(43,43,50,.8),rgba(28,28,34,.82));
+  box-shadow:0 8px 26px rgba(0,0,0,.16);
+}
+.logros-cat-head { display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; }
+.logros-cat-titulos { min-width:0; }
+.logros-cat .tema-titulo { font-size:clamp(1.15rem,2.7vw,1.5rem); letter-spacing:-.02em; }
+.logros-cat .tema-desc { margin:.2rem 0 0; font-size:.85rem; }
+.logros-cat-contador {
+  flex:none; padding:.32rem .65rem;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;
+  color:var(--muted);
+  font-size:.72rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.logros-cat-track {
+  height:5px; margin:.8rem 0 1rem;
+  overflow:hidden; border-radius:999px;
+  background:rgba(255,255,255,.08);
+}
+.logros-cat-fill {
+  display:block; width:0; height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--orange-deep),var(--orange));
+  box-shadow:0 0 12px rgba(255,162,79,.3);
+  transition:width .35s var(--ease-out);
+}
+.logros-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr)); gap:.7rem; }
+button.logro-card {
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) auto;
+  align-items:center;
+  gap:.75rem;
+  min-width:0;
+  min-height:104px;
+  padding:.85rem;
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(52,52,60,.93),rgba(34,34,41,.96));
+  box-shadow:0 5px 16px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.035);
+  text-align:left;
+}
+button.logro-card.is-earned {
+  border-color:rgba(255,162,79,.35);
+  background:linear-gradient(120deg,rgba(255,162,79,.105),rgba(39,39,45,.96) 68%);
+}
+button.logro-card.is-locked { opacity:.78; }
+button.logro-card .logro {
+  display:grid; place-items:center;
+  width:44px; height:44px;
+  border-width:2px;
+  border-radius:14px;
+  background:rgba(0,0,0,.22);
+  font-size:1.35rem;
+  filter:none;
+}
+button.logro-card.is-locked .logro { filter:grayscale(.85); opacity:.72; }
+.logro-texto { display:grid; gap:.22rem; min-width:0; }
+.logro-texto strong { font-family:var(--font-display); font-size:1rem; line-height:1.16; overflow-wrap:anywhere; }
+.logro-texto .logro-desc { color:var(--muted); font-size:.79rem; line-height:1.35; }
+.logro-texto .logro-estado { margin-top:.14rem; color:var(--muted); font-size:.7rem; font-weight:700; }
+.logro-card.is-earned .logro-estado { color:var(--msl-accent-light,var(--orange)); }
+.logro-recompensa {
+  align-self:start;
+  white-space:nowrap;
+  padding:.32rem .48rem;
+  border:1px solid rgba(255,162,79,.28);
+  border-radius:999px;
+  background:rgba(255,162,79,.095);
+  color:var(--orange);
+  font-size:.72rem;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.logro-card.is-locked .logro-recompensa { border-color:rgba(255,255,255,.12); background:rgba(255,255,255,.045); color:var(--muted); }
+button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-gradient(120deg,rgba(255,162,79,.17),rgba(39,39,45,.98) 72%); }
+.logros-nota-final { margin:.1rem 0 0; color:var(--muted); font-size:.8rem; line-height:1.55; }
+.logro-dialog { width:min(600px,calc(100vw - 1.2rem)); padding:1.3rem; }
+.lg-modal-top { display:flex; align-items:center; gap:1rem; margin:.3rem 2.5rem 1rem 0; }
+.lg-modal-heading { min-width:0; }
+.lg-modal-heading h2 { margin:0; font-family:var(--font-display); font-size:clamp(1.35rem,4vw,1.9rem); line-height:1.12; overflow-wrap:anywhere; }
+.lg-modal-heading .hint { margin:0 0 .2rem; }
+.lg-emoji .logro { width:58px; height:58px; border-radius:18px; font-size:2rem; }
+.lg-recompensa {
+  display:inline-flex; align-items:center;
+  min-height:38px; margin:0 0 .9rem; padding:.45rem .8rem;
+  border:1px solid rgba(255,162,79,.36);
+  border-radius:999px; background:rgba(255,162,79,.1);
+  color:var(--orange); font-family:var(--font-display); font-size:1rem; font-weight:800;
+}
+.lg-larga { margin:0 0 1.1rem; color:var(--muted); line-height:1.6; }
+#lg-quien { display:grid; gap:.45rem; margin:.7rem 0 0; padding:0; list-style:none; }
+#lg-quien .lg-jugador {
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  padding:.65rem .8rem; border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; background:rgba(0,0,0,.17);
+}
+#lg-quien .lg-jugador > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.logro-chip-bonus { color:var(--orange); font-size:.72rem; font-weight:800; }
+.logro-chip { gap:.45rem; }
+.logros-aviso { display:none; }
+@media (hover:hover) and (pointer:fine) {
+  button.logro-card { transition:border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
+  button.logro-card:hover { box-shadow:0 12px 26px rgba(0,0,0,.28),0 0 0 1px rgba(255,162,79,.12); transform:translateY(-2px); }
+}
+@media (max-width:760px) {
+  .logros-hero { grid-template-columns:minmax(0,1fr); }
+  .logros-resumen { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .logros-resumen-puntos { grid-column:auto; }
+  .logros-resumen-card { min-height:84px; padding:.7rem; }
+  .logros-controles { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:520px) {
+  .logros-main { gap:1rem; }
+  .logros-hero { padding:1rem; border-radius:20px; }
+  .logros-resumen { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .logros-resumen-puntos { grid-column:1/-1; }
+  .logros-resumen-card { min-height:76px; }
+  .logros-cat { padding:.85rem; border-radius:18px; }
+  .logros-cat-head { flex-direction:column; gap:.45rem; }
+  .logros-cat-contador { align-self:flex-start; }
+  .logros-grid { grid-template-columns:minmax(0,1fr); }
+  button.logro-card { grid-template-columns:42px minmax(0,1fr) auto; gap:.6rem; padding:.72rem; }
+  button.logro-card .logro { width:40px; height:40px; border-radius:12px; font-size:1.2rem; }
+  .logro-texto strong { font-size:.94rem; }
+  .logro-texto .logro-desc { font-size:.75rem; }
+  .logro-recompensa { padding:.28rem .4rem; font-size:.68rem; }
+  #lg-quien .lg-jugador { align-items:flex-start; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .logros-cat-fill,button.logro-card { transition:none!important; }
+}

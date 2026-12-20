@@ -54,17 +54,21 @@ const Jug = (function () {
       const nombre = String(r.jugador || "").trim();
       if (!nombre) return;
       const clave = nombre.toLowerCase();
-      if (!mapa.has(clave)) mapa.set(clave, { nombre, puntos: 0, completions: [], packs: [], primeros: 0, creados: 0, difs: new Set() });
+      if (!mapa.has(clave)) {
+        mapa.set(clave, {
+          nombre, puntosBase: 0, puntos: 0, bonusLogros: 0,
+          completions: [], packs: [], primeros: 0, creados: 0, difs: new Set(), logros: []
+        });
+      }
       const j = mapa.get(clave);
       if (j.completions.some((c) => c.nivel === nivel)) return;
       j.completions.push({ nivel, puesto: i + 1, fecha: r.fecha || "", orden: k });
-      j.puntos += pts(nivel.puntos);
-      if (k === 0) j.primeros++; // el primero de la leaderboard de un nivel es su first victor
+      j.puntosBase += pts(nivel.puntos);
+      if (k === 0) j.primeros++;
       j.difs.add(nivel.dificultad);
     }));
 
     mapa.forEach((j) => {
-      // Primero las completions que más puntos dan; la primera es la Hardest Completion
       j.completions.sort((a, b) => pts(b.nivel.puntos) - pts(a.nivel.puntos) || a.puesto - b.puesto);
       j.hardest = j.completions[0];
       j.creados = niveles.filter((n) => String(n.creador || "").trim().toLowerCase() === j.nombre.toLowerCase()).length;
@@ -72,16 +76,35 @@ const Jug = (function () {
       packs.forEach((p) => {
         if (p.niveles.length && p.niveles.every((n) => hechos.includes(n)) && packElegibleParaJugador(p, j)) {
           j.packs.push(p);
-          j.puntos += pts(p.puntos);
+          j.puntosBase += pts(p.puntos);
         }
       });
+      // El score base incluye los niveles y los packs, pero todavía no los logros.
+      j.puntos = j.puntosBase;
     });
 
+    // Las condiciones de puntos/leaderboard se calculan sobre el score base.
+    // Así los propios premios no provocan nuevos desbloqueos ni bucles de puntuación.
+    const rankingBase = [...mapa.values()].sort((a, b) =>
+      b.puntosBase - a.puntosBase || b.completions.length - a.completions.length || a.nombre.localeCompare(b.nombre));
+    let puestoBase = 1;
+    rankingBase.forEach((j, i) => {
+      if (i > 0 && j.puntosBase < rankingBase[i - 1].puntosBase) puestoBase = i + 1;
+      j.puestoBase = puestoBase;
+    });
+
+    mapa.forEach((j) => {
+      j.logros = logros().filter((l) => cumple(l, j));
+      j.bonusLogros = j.logros.reduce((total, l) => total + Math.max(0, pts(l.recompensa)), 0);
+      j.puntos = j.puntosBase + j.bonusLogros;
+    });
+
+    // La clasificación pública sí incluye los bonus de logros.
     const lista = [...mapa.values()].sort((a, b) =>
       b.puntos - a.puntos || b.completions.length - a.completions.length || a.nombre.localeCompare(b.nombre));
     let puesto = 1;
     lista.forEach((j, i) => {
-      if (i > 0 && j.puntos < lista[i - 1].puntos) puesto = i + 1; // empates comparten puesto
+      if (i > 0 && j.puntos < lista[i - 1].puntos) puesto = i + 1;
       j.puesto = puesto;
     });
     return lista;
@@ -90,13 +113,13 @@ const Jug = (function () {
   // ¿Cumple el jugador este logro?
   function cumple(l, j) {
     switch (l.tipo) {
-      case "puntos": return j.puntos >= l.valor;
+      case "puntos": return pts(j.puntosBase === undefined ? j.puntos : j.puntosBase) >= l.valor;
       case "completions": return j.completions.length >= l.valor;
       case "hardest": return ORDEN_DIF.indexOf(j.hardest.nivel.dificultad) >= ORDEN_DIF.indexOf(l.valor);
       case "packs": return j.packs.length >= l.valor;
       case "puesto": return j.completions.some((c) => c.puesto <= l.valor);
       case "primeros": return j.primeros >= l.valor;
-      case "ranking": return j.puesto <= l.valor;
+      case "ranking": return (j.puestoBase || j.puesto) <= l.valor;
       case "creados": return j.creados >= l.valor;
       case "variedad": return j.difs.size >= l.valor;
       case "cuantos": return j.completions.filter((c) => ORDEN_DIF.indexOf(c.nivel.dificultad) >= ORDEN_DIF.indexOf(l.valor)).length >= l.cantidad;
@@ -116,7 +139,7 @@ const Jug = (function () {
     }
   }
 
-  const logrosDe = (j) => logros().filter((l) => cumple(l, j));
+  const logrosDe = (j) => Array.isArray(j.logros) ? j.logros : logros().filter((l) => cumple(l, j));
 
   // La mejor insignia (el escalón más alto) de cada categoría
   function mejores(j) {
@@ -141,7 +164,7 @@ const Jug = (function () {
       .map((x) => x.l);
   }
 
-  const quienTiene = (l, lista) => lista.filter((j) => cumple(l, j));
+  const quienTiene = (l, lista) => lista.filter((j) => Array.isArray(j.logros) ? j.logros.includes(l) : cumple(l, j));
 
   // Círculo con el emoji del logro; el color del aro depende del escalón
   function insignia(l, conTitulo) {
@@ -158,7 +181,7 @@ const Jug = (function () {
     if (l.detalle) return l.detalle;
     const v = l.valor;
     switch (l.tipo) {
-      case "puntos": return `Alcanza ${fmt(v)} puntos totales en la leaderboard. Cuentan los puntos de cada nivel que te has pasado y los bonus de los packs que hayas completado enteros.`;
+      case "puntos": return `Alcanza ${fmt(v)} puntos base. Cuentan los puntos de los niveles que te has pasado y los bonus de los packs completos; no se cuentan los propios bonus de logros.`;
       case "completions": return `Completa ${v === 1 ? "al menos un nivel" : v + " niveles distintos"} de la lista. Cada nivel cuenta una sola vez, sin importar su dificultad ni su puesto.`;
       case "hardest": return `Tu Hardest Completion, que es el nivel que más puntos te da de todos los que te has pasado, tiene que ser de dificultad ${v}${v === "Extreme Demon" ? "" : " o superior"}. Cuanto más difícil sea el nivel, más alto llegas.`;
       case "packs": return `Completa ${v === 1 ? "un pack entero" : v + " packs enteros"}: hay que pasarse todos los niveles de cada pack. Además de este logro, cada pack completado te da su bonus de puntos.`;
