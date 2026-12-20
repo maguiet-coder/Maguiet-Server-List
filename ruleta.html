@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mejoras.css">
 </head>
-<body>
+<body class="ruleta-page">
   <div id="pantalla-carga" role="status" aria-live="polite">
     <span class="msl-loader-spinner" aria-hidden="true"></span>
     <span>Cargando</span>
@@ -29,7 +29,7 @@
 
   <main>
     <!-- 1. Inicio -->
-    <section id="vista-inicio" class="caja">
+    <section id="vista-inicio" class="caja" tabindex="-1">
       <h2 class="caja-titulo">Cómo funciona</h2>
       <ol class="reglas-ruleta">
         <li>Te toca un nivel al azar de la lista. Tu objetivo empieza en el <strong>1%</strong>.</li>
@@ -50,7 +50,7 @@
     </section>
 
     <!-- 2. Partida -->
-    <section id="vista-juego" class="caja" hidden>
+    <section id="vista-juego" class="caja" hidden tabindex="-1">
       <div class="objetivo">
         <div>
           <span class="hint">Objetivo</span>
@@ -92,7 +92,7 @@
     </section>
 
     <!-- 3. Final -->
-    <section id="vista-fin" class="caja" hidden>
+    <section id="vista-fin" class="caja" hidden tabindex="-1">
       <h2 class="caja-titulo fin-titulo" id="fin-titulo"></h2>
       <p class="hint" id="fin-resumen"></p>
       <ul id="fin-lista" class="row-list historial"></ul>

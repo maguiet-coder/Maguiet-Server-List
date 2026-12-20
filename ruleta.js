@@ -38,8 +38,19 @@ function vista(nombre) {
   const vistas = ["inicio", "juego", "fin"].map((v) => $("vista-" + v)).filter(Boolean);
   if (!destino) return;
 
-  // Cambio atómico: nunca mantener dos paneles visibles durante la transición.
+  const scrollAntes = window.scrollY;
+  const focoActual = document.activeElement;
+  const cambiaDesdeUnControl = vistas.some((panel) => panel !== destino && panel.contains(focoActual));
+
   window.clearTimeout(cambioVistaTimer);
+
+  // Mostrar primero el nuevo panel y trasladar el foco sin desplazar la página.
+  // Así el navegador no intenta mantener visible el botón que acabamos de ocultar.
+  destino.hidden = false;
+  if (cambiaDesdeUnControl && typeof destino.focus === "function") {
+    destino.focus({ preventScroll: true });
+  }
+
   vistas.forEach((panel) => {
     if (panel !== destino) {
       panel.hidden = true;
@@ -47,15 +58,22 @@ function vista(nombre) {
     }
   });
 
-  destino.hidden = false;
   destino.classList.remove("vista-saliendo", "vista-entrando");
   if (sinMovimiento) return;
-  // Reinicia la animación incluso al volver a una vista ya visitada.
+
+  // Transición solo de opacidad: no desplaza verticalmente el panel ni su contenido.
   void destino.offsetWidth;
   destino.classList.add("vista-entrando");
   cambioVistaTimer = window.setTimeout(() => {
     destino.classList.remove("vista-entrando");
-  }, 340);
+  }, 190);
+
+  // Respaldo contra el scroll anchoring del navegador al sustituir paneles de distinta altura.
+  window.requestAnimationFrame(() => {
+    if (Math.abs(window.scrollY - scrollAntes) > 1) {
+      window.scrollTo(0, scrollAntes);
+    }
+  });
 }
 /* ---------- Inicio ---------- */
 
@@ -153,10 +171,10 @@ function pintarNivel(item, enGiro) {
       if (!nodo || typeof nodo.animate !== "function") return;
       nodo.animate(
         [
-          { opacity: 0.48, transform: "translateY(7px) scale(0.99)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" }
+          { opacity: 0.55 },
+          { opacity: 1 }
         ],
-        { duration: enGiro ? 140 : 340, easing: "cubic-bezier(.2, .75, .25, 1)" }
+        { duration: enGiro ? 110 : 180, easing: "ease-out" }
       );
     });
   }

@@ -1350,3 +1350,38 @@ button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-g
 }
 .packs-tab { letter-spacing: .01em; }
 .packs-group-title { margin-bottom: .15rem; }
+
+
+/* ---------- Ruleta: cambios de pantalla sin salto ni animación vertical ---------- */
+.ruleta-page main {
+  overflow-anchor: none;
+}
+.ruleta-page .caja {
+  animation: none !important;
+  transform: none !important;
+}
+.ruleta-page .caja.vista-entrando {
+  animation: ruleta-fade-in .18s ease-out both !important;
+}
+@keyframes ruleta-fade-in {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+.ruleta-page .reel-thumb,
+.ruleta-page .reel-cuerpo {
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruleta-page .caja.vista-entrando {
+    animation: none !important;
+  }
+}
+
+
+/* Mayor especificidad para anular los antiguos keyframes con translateY. */
+body.ruleta-page #vista-inicio.vista-entrando,
+body.ruleta-page #vista-juego.vista-entrando,
+body.ruleta-page #vista-fin.vista-entrando {
+  animation: ruleta-fade-in .18s ease-out both !important;
+  transform: none !important;
+}
