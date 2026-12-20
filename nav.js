@@ -167,14 +167,14 @@ function copiar(texto, hecho) {
 
   // Control de color integrado en el menú, disponible en todas las páginas.
   const tema = document.createElement("section");
-  tema.className = "nav-theme";
+  tema.className = "theme-dock";
   tema.setAttribute("aria-label", "Personalizar el color de la lista");
 
   const temaCabecera = document.createElement("div");
   temaCabecera.className = "nav-theme-head";
   const etiqueta = document.createElement("label");
   etiqueta.htmlFor = "nav-tone";
-  etiqueta.textContent = "Tono de la lista";
+  etiqueta.textContent = "Color";
   const valor = document.createElement("output");
   valor.id = "nav-tone-value";
   valor.htmlFor = "nav-tone";
@@ -206,14 +206,16 @@ function copiar(texto, hecho) {
   escala.append(tono, leyendas);
 
   const ayuda = document.createElement("p");
-  ayuda.className = "nav-theme-help";
+  ayuda.className = "visually-hidden";
   ayuda.id = "nav-tone-help";
   ayuda.textContent = "Desliza para cambiar el color de botones, detalles y acentos. Se guarda en este navegador.";
 
   const restaurar = document.createElement("button");
   restaurar.type = "button";
   restaurar.className = "nav-theme-reset";
-  restaurar.textContent = "Volver al color original";
+  restaurar.textContent = "↺";
+  restaurar.setAttribute("aria-label", "Restablecer color original");
+  restaurar.title = "Restablecer color original";
   restaurar.addEventListener("click", () => {
     tonoInicial = aplicarTono(DEFAULT_TONE, true);
     tono.value = String(tonoInicial);
@@ -228,8 +230,8 @@ function copiar(texto, hecho) {
   });
   tono.setAttribute("aria-valuetext", tonoInicial === DEFAULT_TONE ? "Color original" : tonoInicial === 0 ? "Vino" : tonoInicial === 100 ? "Amarillo mostaza" : "Color personalizado");
 
-  tema.append(temaCabecera, escala, ayuda, restaurar);
-  panel.appendChild(tema);
+  temaCabecera.appendChild(restaurar);
+  tema.append(temaCabecera, escala, ayuda);
 
   const scrim = document.createElement("button");
   scrim.type = "button";
@@ -272,7 +274,7 @@ function copiar(texto, hecho) {
   });
   window.addEventListener("resize", sincronizarViewport, { passive: true });
 
-  document.body.append(btn, scrim, panel);
+  document.body.append(tema, btn, scrim, panel);
 })();
 
 (function pie() {
