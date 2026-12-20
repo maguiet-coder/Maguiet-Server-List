@@ -70,15 +70,15 @@ function panelDe(j) {
   // Logros conseguidos
   const s4 = el("section", "logros-panel");
   const logros = Jug.porImportancia(j);
-  s4.appendChild(el("h3", "panel-title", `Logros (${logros.length})`));
+  s4.appendChild(el("h3", "panel-title", `Logros (${logros.length}) · +${pts(j.bonusLogros)} pts`));
   if (!logros.length) {
     s4.appendChild(el("p", "hint", "Todavía no tiene logros."));
   } else {
     const fila = el("div", "chips-logros");
     logros.forEach((l) => {
       const chip = el("span", "logro-chip");
-      chip.title = l.desc;
-      chip.append(Jug.insignia(l), l.nombre);
+      chip.title = l.desc + ` · Recompensa: +${pts(l.recompensa)} puntos`;
+      chip.append(Jug.insignia(l), el("span", "", l.nombre), el("strong", "logro-chip-bonus", `+${pts(l.recompensa)}`));
       fila.appendChild(chip);
     });
     s4.appendChild(fila);
@@ -95,7 +95,7 @@ function abrirJugador(j, puesto) {
   document.getElementById("player-dialog-rank").textContent = `#${puesto}`;
   document.getElementById("player-dialog-name").textContent = conCorona(j.nombre);
   document.getElementById("player-dialog-summary").textContent =
-    `${pts(j.puntos)} puntos · ${j.completions.length} niveles completados · ${j.packs.length} packs`;
+    `${pts(j.puntos)} puntos · +${pts(j.bonusLogros)} por logros · ${j.completions.length} niveles · ${j.packs.length} packs`;
   jugadorDialogContenido.replaceChildren(panelDe(j));
   if (!jugadorDialog.open) jugadorDialog.showModal();
 }
@@ -148,7 +148,7 @@ jugadores.forEach((j, i) => {
   info.appendChild(linea);
   const n = j.completions.length, m = j.packs.length;
   info.appendChild(el("span", "player-detail",
-    `${n} ${n === 1 ? "nivel" : "niveles"} · ${m} ${m === 1 ? "pack" : "packs"} · Hardest: ${j.hardest.nivel.nombre}`));
+    `${n} ${n === 1 ? "nivel" : "niveles"} · ${m} ${m === 1 ? "pack" : "packs"} · +${pts(j.bonusLogros)} pts de logros · Hardest: ${j.hardest.nivel.nombre}`));
 
   fila.append(el("span", "rank player-rank", `#${puestoActual}`), info, el("span", "points", `${j.puntos} pts`));
 
