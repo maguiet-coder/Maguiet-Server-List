@@ -181,7 +181,7 @@ const Jug = (function () {
     if (l.detalle) return l.detalle;
     const v = l.valor;
     switch (l.tipo) {
-      case "puntos": return `Alcanza ${fmt(v)} puntos totales en la leaderboard. Cuentan los puntos de cada nivel que te has pasado y los bonus de los packs que hayas completado enteros.`;
+      case "puntos": return `Alcanza ${fmt(v)} puntos base. Cuentan los puntos de los niveles que te has pasado y los bonus de los packs completos; no se cuentan los propios bonus de logros.`;
       case "completions": return `Completa ${v === 1 ? "al menos un nivel" : v + " niveles distintos"} de la lista. Cada nivel cuenta una sola vez, sin importar su dificultad ni su puesto.`;
       case "hardest": return `Tu Hardest Completion, que es el nivel que más puntos te da de todos los que te has pasado, tiene que ser de dificultad ${v}${v === "Extreme Demon" ? "" : " o superior"}. Cuanto más difícil sea el nivel, más alto llegas.`;
       case "packs": return `Completa ${v === 1 ? "un pack entero" : v + " packs enteros"}: hay que pasarse todos los niveles de cada pack. Además de este logro, cada pack completado te da su bonus de puntos.`;
