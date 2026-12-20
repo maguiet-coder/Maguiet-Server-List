@@ -1444,7 +1444,7 @@ body.ruleta-page #vista-fin.vista-entrando {
   border-color: rgba(var(--msl-accent-rgb), .4);
   background: rgba(var(--msl-accent-rgb), .07);
 }
-.tool label.chk.pack-nivel-opcion:has(input:checked) {
+.tool label.chk.pack-nivel-opcion.is-selected {
   border-color: rgba(var(--msl-accent-rgb), .48);
   background: rgba(var(--msl-accent-rgb), .1);
 }
