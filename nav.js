@@ -174,7 +174,7 @@ function copiar(texto, hecho) {
   temaCabecera.className = "nav-theme-head";
   const etiqueta = document.createElement("label");
   etiqueta.htmlFor = "nav-tone";
-  etiqueta.textContent = "Color";
+  etiqueta.textContent = "Color de la web";
   const valor = document.createElement("output");
   valor.id = "nav-tone-value";
   valor.htmlFor = "nav-tone";
@@ -208,13 +208,13 @@ function copiar(texto, hecho) {
   const ayuda = document.createElement("p");
   ayuda.className = "visually-hidden";
   ayuda.id = "nav-tone-help";
-  ayuda.textContent = "Desliza para cambiar el color de botones, detalles y acentos. Se guarda en este navegador.";
+  ayuda.textContent = "Desliza para cambiar el color de la página completa. Se guarda en este navegador.";
 
   const restaurar = document.createElement("button");
   restaurar.type = "button";
   restaurar.className = "nav-theme-reset";
-  restaurar.textContent = "↺";
-  restaurar.setAttribute("aria-label", "Restablecer color original");
+  restaurar.textContent = "↺ Restaurar";
+  restaurar.setAttribute("aria-label", "Restablecer el color original");
   restaurar.title = "Restablecer color original";
   restaurar.addEventListener("click", () => {
     tonoInicial = aplicarTono(DEFAULT_TONE, true);
@@ -274,7 +274,11 @@ function copiar(texto, hecho) {
   });
   window.addEventListener("resize", sincronizarViewport, { passive: true });
 
-  document.body.append(tema, btn, scrim, panel);
+  // El selector se integra en la cabecera en lugar de ocupar una esquina de la pantalla.
+  const cabecera = document.querySelector(".site-header");
+  if (cabecera) cabecera.appendChild(tema);
+  else document.body.appendChild(tema);
+  document.body.append(btn, scrim, panel);
 })();
 
 (function pie() {
