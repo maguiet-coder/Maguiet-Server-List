@@ -4,8 +4,8 @@
 // recompensas de logros, para evitar que un bonus active otros logros en cadena.
 
 const CATEGORIAS = [
-  { id: "progreso", nombre: "Progreso", desc: "Cada nivel completado te acerca al siguiente hito.", peso: 6 },
-  { id: "puntos", nombre: "Puntos", desc: "Acumula puntos base de niveles y packs.", peso: 5 },
+  { id: "progreso", nombre: "Completions", desc: "Desbloquea hitos por el número de niveles completados.", peso: 6 },
+  { id: "puntos", nombre: "Puntos", desc: "Alcanza hitos de puntuación desde 50 hasta 50.000 puntos base.", peso: 5 },
   { id: "dificultad", nombre: "Dificultad", desc: "Demuestra hasta dónde llega tu Hardest Completion.", peso: 6 },
   { id: "top", nombre: "La lista", desc: "Completa niveles que ocupan los puestos más altos.", peso: 5 },
   { id: "packs", nombre: "Packs", desc: "Completa packs enteros y consigue sus recompensas.", peso: 4 },
@@ -15,45 +15,52 @@ const CATEGORIAS = [
 ];
 
 const LOGROS = [
-  // Progreso: hasta 60 puntos por los hitos de completions.
-  { id: "progreso-1", categoria: "progreso", nivel: 1, icono: "🎯", nombre: "Primer paso", desc: "Completa tu primer nivel de la lista.", tipo: "completions", valor: 1, recompensa: 10 },
-  { id: "progreso-5", categoria: "progreso", nivel: 2, icono: "⚡", nombre: "En marcha", desc: "Completa 5 niveles distintos.", tipo: "completions", valor: 5, recompensa: 15 },
-  { id: "progreso-10", categoria: "progreso", nivel: 3, icono: "🔥", nombre: "Constante", desc: "Completa 10 niveles distintos.", tipo: "completions", valor: 10, recompensa: 25 },
-  { id: "progreso-20", categoria: "progreso", nivel: 4, icono: "💎", nombre: "Veterano", desc: "Completa 20 niveles distintos.", tipo: "completions", valor: 20, recompensa: 40 },
-  { id: "progreso-35", categoria: "progreso", nivel: 5, icono: "🏆", nombre: "Leyenda del servidor", desc: "Completa 35 niveles distintos.", tipo: "completions", valor: 35, recompensa: 60 },
-
-  // Hitos de puntos evaluados sin contar los propios bonus de logros.
-  { id: "puntos-100", categoria: "puntos", nivel: 1, icono: "🪙", nombre: "Primeros puntos", desc: "Alcanza 100 puntos base.", tipo: "puntos", valor: 100, recompensa: 10 },
-  { id: "puntos-500", categoria: "puntos", nivel: 2, icono: "💰", nombre: "Buen botín", desc: "Alcanza 500 puntos base.", tipo: "puntos", valor: 500, recompensa: 20 },
-  { id: "puntos-1000", categoria: "puntos", nivel: 3, icono: "💸", nombre: "Mil puntos", desc: "Alcanza 1.000 puntos base.", tipo: "puntos", valor: 1000, recompensa: 30 },
-  { id: "puntos-2500", categoria: "puntos", nivel: 4, icono: "💠", nombre: "Gran reserva", desc: "Alcanza 2.500 puntos base.", tipo: "puntos", valor: 2500, recompensa: 45 },
-  { id: "puntos-5000", categoria: "puntos", nivel: 5, icono: "🌟", nombre: "Cinco mil", desc: "Alcanza 5.000 puntos base.", tipo: "puntos", valor: 5000, recompensa: 65 },
-
-  // Dificultad: no se exige Insane ni Extreme Demon.
-  { id: "dificultad-easy", categoria: "dificultad", nivel: 1, icono: "🐣", nombre: "Primer Demon", desc: "Tu Hardest Completion es Easy Demon o superior.", tipo: "hardest", valor: "Easy Demon", recompensa: 10 },
-  { id: "dificultad-medium", categoria: "dificultad", nivel: 2, icono: "🦊", nombre: "Subiendo el nivel", desc: "Tu Hardest Completion es Medium Demon o superior.", tipo: "hardest", valor: "Medium Demon", recompensa: 25 },
-  { id: "dificultad-hard", categoria: "dificultad", nivel: 3, icono: "🐺", nombre: "Jugador experto", desc: "Tu Hardest Completion es Hard Demon o superior.", tipo: "hardest", valor: "Hard Demon", recompensa: 50 },
-
-  // Puestos: se elimina la exigencia de completar el nivel #1.
-  { id: "top-25", categoria: "top", nivel: 1, icono: "📍", nombre: "A la vista", desc: "Completa un nivel del Top 25.", tipo: "puesto", valor: 25, recompensa: 15 },
-  { id: "top-10", categoria: "top", nivel: 2, icono: "🚀", nombre: "Zona alta", desc: "Completa un nivel del Top 10.", tipo: "puesto", valor: 10, recompensa: 35 },
-  { id: "top-5", categoria: "top", nivel: 3, icono: "👑", nombre: "Casi en la cima", desc: "Completa un nivel del Top 5.", tipo: "puesto", valor: 5, recompensa: 60 },
-
-  // Packs: metas razonables; no hace falta completarlos todos.
-  { id: "packs-1", categoria: "packs", nivel: 1, icono: "📦", nombre: "Un pack menos", desc: "Completa 1 pack entero.", tipo: "packs", valor: 1, recompensa: 20 },
-  { id: "packs-2", categoria: "packs", nivel: 2, icono: "🎁", nombre: "Coleccionista", desc: "Completa 2 packs enteros.", tipo: "packs", valor: 2, recompensa: 40 },
-  { id: "packs-3", categoria: "packs", nivel: 3, icono: "🗝️", nombre: "Pack master", desc: "Completa 3 packs enteros.", tipo: "packs", valor: 3, recompensa: 60 },
-
-  // Variedad: se elimina la obligación de completar las cinco dificultades.
-  { id: "variedad-2", categoria: "variedad", nivel: 1, icono: "🎲", nombre: "Un poco de todo", desc: "Completa niveles de 2 dificultades distintas.", tipo: "variedad", valor: 2, recompensa: 10 },
-  { id: "variedad-3", categoria: "variedad", nivel: 2, icono: "🌈", nombre: "Versátil", desc: "Completa niveles de 3 dificultades distintas.", tipo: "variedad", valor: 3, recompensa: 25 },
-  { id: "variedad-4", categoria: "variedad", nivel: 3, icono: "🧪", nombre: "Todoterreno", desc: "Completa niveles de 4 dificultades distintas.", tipo: "variedad", valor: 4, recompensa: 45 },
-
-  // First victors: se conservan hitos pequeños y alcanzables.
-  { id: "pionero-1", categoria: "pioneros", nivel: 1, icono: "⭐", nombre: "Abriendo camino", desc: "Sé la primera persona en completar un nivel.", tipo: "primeros", valor: 1, recompensa: 25 },
-  { id: "pionero-3", categoria: "pioneros", nivel: 2, icono: "🧭", nombre: "Pionero", desc: "Sé la primera persona en completar 3 niveles.", tipo: "primeros", valor: 3, recompensa: 55 },
-
-  // Creación: basta con aportar uno o dos niveles a la lista.
-  { id: "creador-1", categoria: "creadores", nivel: 1, icono: "🎨", nombre: "Aportación", desc: "Ten 1 nivel propio en la lista.", tipo: "creados", valor: 1, recompensa: 15 },
-  { id: "creador-2", categoria: "creadores", nivel: 2, icono: "🛠️", nombre: "Creador habitual", desc: "Ten 2 niveles propios en la lista.", tipo: "creados", valor: 2, recompensa: 35 }
+  {"id":"progreso-1","categoria":"progreso","nivel":1,"icono":"🎯","nombre":"Completions - 1 nivel","desc":"Completa 1 nivel distintos de la lista.","tipo":"completions","valor":1,"recompensa":10},
+  {"id":"progreso-2","categoria":"progreso","nivel":2,"icono":"🔹","nombre":"Completions - 2 niveles","desc":"Completa 2 niveles distintos de la lista.","tipo":"completions","valor":2,"recompensa":10},
+  {"id":"progreso-3","categoria":"progreso","nivel":3,"icono":"🔸","nombre":"Completions - 3 niveles","desc":"Completa 3 niveles distintos de la lista.","tipo":"completions","valor":3,"recompensa":10},
+  {"id":"progreso-5","categoria":"progreso","nivel":4,"icono":"⚡","nombre":"Completions - 5 niveles","desc":"Completa 5 niveles distintos de la lista.","tipo":"completions","valor":5,"recompensa":15},
+  {"id":"progreso-10","categoria":"progreso","nivel":5,"icono":"🔥","nombre":"Completions - 10 niveles","desc":"Completa 10 niveles distintos de la lista.","tipo":"completions","valor":10,"recompensa":20},
+  {"id":"progreso-15","categoria":"progreso","nivel":6,"icono":"💥","nombre":"Completions - 15 niveles","desc":"Completa 15 niveles distintos de la lista.","tipo":"completions","valor":15,"recompensa":20},
+  {"id":"progreso-20","categoria":"progreso","nivel":7,"icono":"💎","nombre":"Completions - 20 niveles","desc":"Completa 20 niveles distintos de la lista.","tipo":"completions","valor":20,"recompensa":25},
+  {"id":"progreso-25","categoria":"progreso","nivel":8,"icono":"🏅","nombre":"Completions - 25 niveles","desc":"Completa 25 niveles distintos de la lista.","tipo":"completions","valor":25,"recompensa":30},
+  {"id":"progreso-30","categoria":"progreso","nivel":9,"icono":"🏆","nombre":"Completions - 30 niveles","desc":"Completa 30 niveles distintos de la lista.","tipo":"completions","valor":30,"recompensa":35},
+  {"id":"progreso-35","categoria":"progreso","nivel":10,"icono":"🎖️","nombre":"Completions - 35 niveles","desc":"Completa 35 niveles distintos de la lista.","tipo":"completions","valor":35,"recompensa":40},
+  {"id":"progreso-50","categoria":"progreso","nivel":11,"icono":"🌟","nombre":"Completions - 50 niveles","desc":"Completa 50 niveles distintos de la lista.","tipo":"completions","valor":50,"recompensa":50},
+  {"id":"puntos-50","categoria":"puntos","nivel":1,"icono":"🪙","nombre":"Puntos - 50 pts","desc":"Alcanza 50 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":50,"recompensa":10},
+  {"id":"puntos-100","categoria":"puntos","nivel":2,"icono":"🪙","nombre":"Puntos - 100 pts","desc":"Alcanza 100 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":100,"recompensa":10},
+  {"id":"puntos-250","categoria":"puntos","nivel":3,"icono":"🪙","nombre":"Puntos - 250 pts","desc":"Alcanza 250 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":250,"recompensa":10},
+  {"id":"puntos-500","categoria":"puntos","nivel":4,"icono":"🪙","nombre":"Puntos - 500 pts","desc":"Alcanza 500 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":500,"recompensa":15},
+  {"id":"puntos-750","categoria":"puntos","nivel":5,"icono":"🪙","nombre":"Puntos - 750 pts","desc":"Alcanza 750 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":750,"recompensa":15},
+  {"id":"puntos-1000","categoria":"puntos","nivel":6,"icono":"🪙","nombre":"Puntos - 1000 pts","desc":"Alcanza 1000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":1000,"recompensa":20},
+  {"id":"puntos-1500","categoria":"puntos","nivel":7,"icono":"🪙","nombre":"Puntos - 1500 pts","desc":"Alcanza 1500 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":1500,"recompensa":20},
+  {"id":"puntos-2000","categoria":"puntos","nivel":8,"icono":"🪙","nombre":"Puntos - 2000 pts","desc":"Alcanza 2000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":2000,"recompensa":20},
+  {"id":"puntos-2500","categoria":"puntos","nivel":9,"icono":"🪙","nombre":"Puntos - 2500 pts","desc":"Alcanza 2500 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":2500,"recompensa":25},
+  {"id":"puntos-3500","categoria":"puntos","nivel":10,"icono":"🪙","nombre":"Puntos - 3500 pts","desc":"Alcanza 3500 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":3500,"recompensa":25},
+  {"id":"puntos-5000","categoria":"puntos","nivel":11,"icono":"🪙","nombre":"Puntos - 5000 pts","desc":"Alcanza 5000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":5000,"recompensa":30},
+  {"id":"puntos-7500","categoria":"puntos","nivel":12,"icono":"🪙","nombre":"Puntos - 7500 pts","desc":"Alcanza 7500 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":7500,"recompensa":30},
+  {"id":"puntos-10000","categoria":"puntos","nivel":13,"icono":"🪙","nombre":"Puntos - 10.000 pts","desc":"Alcanza 10.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":10000,"recompensa":30},
+  {"id":"puntos-15000","categoria":"puntos","nivel":14,"icono":"🪙","nombre":"Puntos - 15.000 pts","desc":"Alcanza 15.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":15000,"recompensa":35},
+  {"id":"puntos-20000","categoria":"puntos","nivel":15,"icono":"🪙","nombre":"Puntos - 20.000 pts","desc":"Alcanza 20.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":20000,"recompensa":35},
+  {"id":"puntos-25000","categoria":"puntos","nivel":16,"icono":"🪙","nombre":"Puntos - 25.000 pts","desc":"Alcanza 25.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":25000,"recompensa":35},
+  {"id":"puntos-30000","categoria":"puntos","nivel":17,"icono":"🪙","nombre":"Puntos - 30.000 pts","desc":"Alcanza 30.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":30000,"recompensa":40},
+  {"id":"puntos-40000","categoria":"puntos","nivel":18,"icono":"🪙","nombre":"Puntos - 40.000 pts","desc":"Alcanza 40.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":40000,"recompensa":40},
+  {"id":"puntos-50000","categoria":"puntos","nivel":19,"icono":"🪙","nombre":"Puntos - 50.000 pts","desc":"Alcanza 50.000 puntos base sumando niveles y packs. Los bonus de logros no cuentan para este requisito.","tipo":"puntos","valor":50000,"recompensa":40},
+  {"id":"dificultad-easy","categoria":"dificultad","nivel":1,"icono":"🐣","nombre":"Dificultad - Easy Demon","desc":"Tu Hardest Completion es Easy Demon o superior.","tipo":"hardest","valor":"Easy Demon","recompensa":10},
+  {"id":"dificultad-medium","categoria":"dificultad","nivel":2,"icono":"🦊","nombre":"Dificultad - Medium Demon","desc":"Tu Hardest Completion es Medium Demon o superior.","tipo":"hardest","valor":"Medium Demon","recompensa":25},
+  {"id":"dificultad-hard","categoria":"dificultad","nivel":3,"icono":"🐺","nombre":"Dificultad - Hard Demon","desc":"Tu Hardest Completion es Hard Demon o superior.","tipo":"hardest","valor":"Hard Demon","recompensa":50},
+  {"id":"top-25","categoria":"top","nivel":1,"icono":"📍","nombre":"Top - Completa un nivel del Top 25","desc":"Completa un nivel situado entre los 25 primeros de la lista.","tipo":"puesto","valor":25,"recompensa":15},
+  {"id":"top-10","categoria":"top","nivel":2,"icono":"🚀","nombre":"Top - Completa un nivel del Top 10","desc":"Completa un nivel situado entre los 10 primeros de la lista.","tipo":"puesto","valor":10,"recompensa":35},
+  {"id":"top-5","categoria":"top","nivel":3,"icono":"👑","nombre":"Top - Completa un nivel del Top 5","desc":"Completa un nivel situado entre los 5 primeros de la lista.","tipo":"puesto","valor":5,"recompensa":60},
+  {"id":"packs-1","categoria":"packs","nivel":1,"icono":"📦","nombre":"Packs - 1 pack","desc":"Completa 1 pack entero de la web.","tipo":"packs","valor":1,"recompensa":20},
+  {"id":"packs-2","categoria":"packs","nivel":2,"icono":"📦","nombre":"Packs - 2 packs","desc":"Completa 2 packs enteros de la web.","tipo":"packs","valor":2,"recompensa":30},
+  {"id":"packs-3","categoria":"packs","nivel":3,"icono":"📦","nombre":"Packs - 3 packs","desc":"Completa 3 packs enteros de la web.","tipo":"packs","valor":3,"recompensa":40},
+  {"id":"packs-4","categoria":"packs","nivel":4,"icono":"📦","nombre":"Packs - 4 packs","desc":"Completa 4 packs enteros de la web.","tipo":"packs","valor":4,"recompensa":50},
+  {"id":"packs-5","categoria":"packs","nivel":5,"icono":"📦","nombre":"Packs - 5 packs","desc":"Completa 5 packs enteros de la web.","tipo":"packs","valor":5,"recompensa":60},
+  {"id":"variedad-2","categoria":"variedad","nivel":1,"icono":"🎲","nombre":"Variedad - 2 dificultades","desc":"Completa niveles de 2 dificultades distintas.","tipo":"variedad","valor":2,"recompensa":10},
+  {"id":"variedad-3","categoria":"variedad","nivel":2,"icono":"🌈","nombre":"Variedad - 3 dificultades","desc":"Completa niveles de 3 dificultades distintas.","tipo":"variedad","valor":3,"recompensa":25},
+  {"id":"variedad-4","categoria":"variedad","nivel":3,"icono":"🧪","nombre":"Variedad - 4 dificultades","desc":"Completa niveles de 4 dificultades distintas.","tipo":"variedad","valor":4,"recompensa":45},
+  {"id":"pionero-1","categoria":"pioneros","nivel":1,"icono":"⭐","nombre":"Primeras completions - 1 nivel","desc":"Sé la primera persona en completar un nivel.","tipo":"primeros","valor":1,"recompensa":25},
+  {"id":"pionero-3","categoria":"pioneros","nivel":2,"icono":"🧭","nombre":"Primeras completions - 3 niveles","desc":"Sé la primera persona en completar 3 niveles.","tipo":"primeros","valor":3,"recompensa":55},
+  {"id":"creador-1","categoria":"creadores","nivel":1,"icono":"🎨","nombre":"Creación - 1 nivel propio","desc":"Ten 1 nivel propio en la lista.","tipo":"creados","valor":1,"recompensa":15},
+  {"id":"creador-2","categoria":"creadores","nivel":2,"icono":"🛠️","nombre":"Creación - 2 niveles propios","desc":"Ten 2 niveles propios en la lista.","tipo":"creados","valor":2,"recompensa":35}
 ];
