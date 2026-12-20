@@ -24,21 +24,20 @@
   </div>
   <header class="site-header">
     <h1>Packs</h1>
-    <p class="tagline">Eventos por tiempo limitado y packs eternos. Completa sus niveles para conseguir puntos extra.</p>
+    <p class="tagline">Packs permanentes y de temporada. Completa sus niveles para conseguir puntos extra.</p>
   </header>
   <main class="packs-main">
-    <section id="pack-evento" class="pack-evento" aria-label="Evento de temporada destacado" hidden></section>
     <div class="packs-switch" role="tablist" aria-label="Tipo de packs">
-      <button class="packs-tab is-active" id="tab-temporada" type="button" role="tab" aria-selected="true" aria-controls="panel-temporada" data-pack-tab="temporada">🎉 Temporada <span id="count-temporada">0</span></button>
-      <button class="packs-tab" id="tab-eternos" type="button" role="tab" aria-selected="false" aria-controls="panel-eternos" data-pack-tab="eternos" tabindex="-1">♾️ Eternos <span id="count-eternos">0</span></button>
+      <button class="packs-tab is-active" id="tab-eternos" type="button" role="tab" aria-selected="true" aria-controls="panel-eternos" data-pack-tab="eternos">Eternos <span id="count-eternos">0</span></button>
+      <button class="packs-tab" id="tab-temporada" type="button" role="tab" aria-selected="false" aria-controls="panel-temporada" data-pack-tab="temporada" tabindex="-1">Temporada <span id="count-temporada">0</span></button>
     </div>
     <section class="packs-panel" id="panel-temporada" role="tabpanel" aria-labelledby="tab-temporada" tabindex="0">
       <section class="packs-group" aria-labelledby="temporada-activos-titulo">
-        <h2 class="packs-group-title" id="temporada-activos-titulo">Eventos en curso</h2>
-        <div class="packs-grid" id="packs-temporada-activos"></div>
+        <h2 class="packs-group-title" id="temporada-activos-titulo">Packs de temporada</h2>
+        <div class="packs-grid" id="packs-temporada"></div>
       </section>
       <section class="packs-group" aria-labelledby="temporada-caducados-titulo">
-        <h2 class="packs-group-title" id="temporada-caducados-titulo">Eventos caducados</h2>
+        <h2 class="packs-group-title" id="temporada-caducados-titulo">Packs caducados</h2>
         <div class="packs-grid" id="packs-temporada-caducados"></div>
       </section>
     </section>

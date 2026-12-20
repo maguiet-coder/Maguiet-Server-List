@@ -1,4 +1,4 @@
-// Packs separados por temporada y eternos, con el evento actual destacado.
+// Packs organizados por tipo: eternos y de temporada.
 if (typeof NIVELES === "undefined" || !Array.isArray(NIVELES)) {
   const aviso = document.getElementById("list-empty");
   aviso.hidden = false;
@@ -24,12 +24,12 @@ function tarjetaPack(pack,opciones={}){
   const head=crear("div","pack-card-head"), identidad=crear("div","pack-identity");
   const icono=crear("span","pack-icon",emojiPack(pack));icono.setAttribute("aria-hidden","true");
   const tituloWrap=crear("div","pack-title-wrap");
-  const eyebrow=crear("span","pack-eyebrow",opciones.destacado?"EVENTO ACTUAL":(temporada?(vencido?"EVENTO FINALIZADO":"PACK DE TEMPORADA"):"PACK ETERNO"));
+  const eyebrow=crear("span","pack-eyebrow",temporada?(vencido?"PACK FINALIZADO":"PACK DE TEMPORADA"):"PACK ETERNO");
   const titulo=crear("h3","pack-card-title",String(pack.nombre||"Pack sin nombre").trim());
   tituloWrap.append(eyebrow,titulo);identidad.append(icono,tituloWrap);
   const acciones=crear("div","pack-card-actions");
   const bonus=crear("span","pack-bonus"+(vencido?" is-closed":""),vencido?"Bonus cerrado · +"+fmtPuntos(pack.puntos)+" pts":"+"+fmtPuntos(pack.puntos)+" pts extra");
-  const estadoTexto=temporada?(vencido?"Caducado el "+fechaBonita(pack.fechaFin):(fechaValida(pack.fechaFin)?"Disponible hasta "+fechaBonita(pack.fechaFin):"En curso")):"Sin caducidad";
+  const estadoTexto=temporada?(vencido?"Caducado el "+fechaBonita(pack.fechaFin):(fechaValida(pack.fechaFin)?"Disponible hasta "+fechaBonita(pack.fechaFin) :"Disponible")):"Sin caducidad";
   const estado=crear("span","pack-status-new"+(vencido?" is-expired":""),estadoTexto);
   acciones.append(bonus,estado);head.append(identidad,acciones);
   const lista=crear("ul","pack-levels-new");let suma=0;
@@ -41,7 +41,7 @@ function tarjetaPack(pack,opciones={}){
     fila.append(texto,puntos);lista.appendChild(fila);
   });
   const resumen=crear("p","pack-summary");
-  if(vencido)resumen.textContent="Este evento terminó el "+fechaBonita(pack.fechaFin)+". Los bonus obtenidos antes de caducar se conservan; no se pueden conseguir nuevos bonus con completions posteriores.";
+  if(vencido)resumen.textContent="Este pack terminó el "+fechaBonita(pack.fechaFin)+". Los bonus obtenidos antes de caducar se conservan; no se pueden conseguir nuevos bonus con completions posteriores.";
   else{resumen.textContent="Completa todos los niveles para recibir "+fmtPuntos(pack.puntos)+" puntos extra. Reparto de niveles: "+fmtPuntos(suma)+" pts + bonus del pack: "+fmtPuntos(pack.puntos)+" pts.";if(temporada&&fechaValida(pack.fechaFin))resumen.textContent+=" Último día disponible: "+fechaBonita(pack.fechaFin)+".";}
   article.append(head,lista,resumen);return article;
 }
@@ -51,12 +51,10 @@ function renderSeccion(contenedor,lista,mensaje){
 }
 const temporada=packsLista.filter(p=>tipoPack(p)==="temporada"), eternos=packsLista.filter(p=>tipoPack(p)==="eterno");
 const activos=temporada.filter(p=>!caducado(p)), expirados=temporada.filter(p=>caducado(p));
-const evento=activos.find(p=>p.destacado)||activos[0]||null;
+
 $pack("count-temporada").textContent=String(temporada.length);$pack("count-eternos").textContent=String(eternos.length);
 $pack("list-empty").hidden=packsLista.length>0;
-const destacado=$pack("pack-evento");
-if(evento){destacado.hidden=false;destacado.appendChild(tarjetaPack(evento,{destacado:true}));}
-renderSeccion($pack("packs-temporada-activos"),activos.filter(p=>p!==evento),evento?"El evento actual aparece destacado arriba. Aquí aparecerán otros packs temporales mientras estén en curso.":"No hay eventos de temporada activos ahora mismo.");
+renderSeccion($pack("packs-temporada"),activos,"No hay packs de temporada disponibles ahora mismo.");
 renderSeccion($pack("packs-temporada-caducados"),expirados,"Todavía no hay packs de temporada caducados.");
 renderSeccion($pack("packs-eternos"),eternos,"Aún no se han añadido packs eternos.");
 const tabs=[...document.querySelectorAll("[data-pack-tab]")];
@@ -73,4 +71,4 @@ tabs.forEach((tab,indice)=>{
     activarTab(tabs[next].dataset.packTab,true);
   });
 });
-activarTab("temporada");
+activarTab("eternos");
