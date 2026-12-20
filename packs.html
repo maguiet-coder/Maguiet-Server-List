@@ -9,7 +9,7 @@
 })();
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Packs · Maguiet Server List</title>
+  <title>Packs de temporada y eternos · Maguiet Server List</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,10 +24,30 @@
   </div>
   <header class="site-header">
     <h1>Packs</h1>
-    <p class="tagline">Completa todos los niveles de un pack y ganas puntos extra.</p>
+    <p class="tagline">Eventos por tiempo limitado y packs eternos. Completa sus niveles para conseguir puntos extra.</p>
   </header>
-  <main>
-    <ul id="pack-list" class="level-list"></ul>
+  <main class="packs-main">
+    <section id="pack-evento" class="pack-evento" aria-label="Evento de temporada destacado" hidden></section>
+    <div class="packs-switch" role="tablist" aria-label="Tipo de packs">
+      <button class="packs-tab is-active" id="tab-temporada" type="button" role="tab" aria-selected="true" aria-controls="panel-temporada" data-pack-tab="temporada">🎉 Temporada <span id="count-temporada">0</span></button>
+      <button class="packs-tab" id="tab-eternos" type="button" role="tab" aria-selected="false" aria-controls="panel-eternos" data-pack-tab="eternos" tabindex="-1">♾️ Eternos <span id="count-eternos">0</span></button>
+    </div>
+    <section class="packs-panel" id="panel-temporada" role="tabpanel" aria-labelledby="tab-temporada" tabindex="0">
+      <section class="packs-group" aria-labelledby="temporada-activos-titulo">
+        <h2 class="packs-group-title" id="temporada-activos-titulo">Eventos en curso</h2>
+        <div class="packs-grid" id="packs-temporada-activos"></div>
+      </section>
+      <section class="packs-group" aria-labelledby="temporada-caducados-titulo">
+        <h2 class="packs-group-title" id="temporada-caducados-titulo">Eventos caducados</h2>
+        <div class="packs-grid" id="packs-temporada-caducados"></div>
+      </section>
+    </section>
+    <section class="packs-panel" id="panel-eternos" role="tabpanel" aria-labelledby="tab-eternos" tabindex="0" hidden>
+      <section class="packs-group" aria-labelledby="eternos-titulo">
+        <h2 class="packs-group-title" id="eternos-titulo">Packs para siempre</h2>
+        <div class="packs-grid" id="packs-eternos"></div>
+      </section>
+    </section>
     <p id="list-empty" class="empty" hidden>Todavía no hay packs.</p>
   </main>
   <script src="niveles.js"></script>
