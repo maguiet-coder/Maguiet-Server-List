@@ -307,14 +307,84 @@ function pintarPacks() {
       if(!v){delete p.fechaFin;delete p.completadosAntesDeCaducar;return;}
       p.fechaFin=v;guardarCompletadoresPrevios(p);
     },"date");
-    a.cuerpo.append(fila,meta,fechaLimite,
-      h("p","hint","Los packs de temporada suelen tener fecha límite. Al caducar, conservan los bonus ya obtenidos pero no admiten nuevas completions."),
-      h("p","hint","Niveles del pack (hay que pasárselos todos para ganar el bonus):"));
-    niveles.forEach(n=>{
-      const l=h("label","chk"),cb=h("input");cb.type="checkbox";cb.checked=p.niveles.includes(n.nombre);
-      cb.addEventListener("change",()=>{p.niveles=cb.checked?[...p.niveles,n.nombre]:p.niveles.filter(x=>x!==n.nombre);});
-      l.append(cb,document.createTextNode(" "+(n.nombre||"(sin nombre)")));a.cuerpo.appendChild(l);
+    const selectorNiveles = h("div", "pack-niveles-selector");
+    const buscarLabel = h("label", "pack-niveles-busqueda", "Buscar niveles");
+    const buscar = h("input");
+    buscar.type = "search";
+    buscar.placeholder = "Nombre, puesto o dificultad...";
+    buscar.autocomplete = "off";
+    buscar.setAttribute("aria-label", "Buscar niveles para este pack");
+    buscarLabel.appendChild(buscar);
+
+    const resumenNiveles = h("p", "pack-niveles-resumen");
+    const rejillaNiveles = h("div", "pack-niveles-grid");
+    const sinResultados = h("p", "hint pack-niveles-vacio", "No hay niveles que coincidan con la búsqueda.");
+    sinResultados.hidden = true;
+
+    const normalizarBusqueda = (valor) => String(valor || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("es")
+      .trim();
+
+    const opcionesNiveles = niveles.map((n, indice) => {
+      const opcion = h("label", "chk pack-nivel-opcion");
+      const cb = h("input");
+      cb.type = "checkbox";
+      cb.checked = p.niveles.includes(n.nombre);
+
+      const texto = h("span", "pack-nivel-texto");
+      const nombre = h("strong", "pack-nivel-nombre", "#" + (indice + 1) + " · " + (n.nombre || "(sin nombre)"));
+      const detalle = h("small", "pack-nivel-meta",
+        (n.dificultad || "Sin dificultad") + " · " + (Number(n.puntos) || 0).toLocaleString("es-ES") + " pts");
+      texto.append(nombre, detalle);
+      opcion.append(cb, texto);
+
+      const indiceBusqueda = normalizarBusqueda(
+        (indice + 1) + " " + n.nombre + " " + n.dificultad
+      );
+      opcion.dataset.busqueda = indiceBusqueda;
+
+      if (cb.checked) opcion.classList.add("is-selected");
+      cb.addEventListener("change", () => {
+        p.niveles = cb.checked
+          ? [...p.niveles, n.nombre]
+          : p.niveles.filter((x) => x !== n.nombre);
+        opcion.classList.toggle("is-selected", cb.checked);
+        actualizarResumenNiveles();
+      });
+      return opcion;
     });
+
+    opcionesNiveles.forEach((opcion) => rejillaNiveles.appendChild(opcion));
+
+    function actualizarResumenNiveles() {
+      resumenNiveles.textContent = p.niveles.length + " de " + niveles.length + " niveles seleccionados";
+    }
+
+    function filtrarNiveles() {
+      const termino = normalizarBusqueda(buscar.value);
+      let visibles = 0;
+      opcionesNiveles.forEach((opcion) => {
+        const coincide = !termino || opcion.dataset.busqueda.includes(termino);
+        opcion.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+      sinResultados.hidden = visibles > 0;
+    }
+
+    buscar.addEventListener("input", filtrarNiveles);
+    actualizarResumenNiveles();
+
+    selectorNiveles.append(buscarLabel, resumenNiveles, rejillaNiveles, sinResultados);
+    a.cuerpo.append(
+      fila,
+      meta,
+      fechaLimite,
+      h("p", "hint", "Los packs de temporada suelen tener fecha límite. Al caducar, conservan los bonus ya obtenidos pero no admiten nuevas completions."),
+      h("p", "hint", "Selecciona todos los niveles que formarán parte del pack:"),
+      selectorNiveles
+    );
     c.appendChild(a.caja);
   });
 }
