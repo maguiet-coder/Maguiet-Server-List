@@ -1376,3 +1376,12 @@ button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-g
     animation: none !important;
   }
 }
+
+
+/* Mayor especificidad para anular los antiguos keyframes con translateY. */
+body.ruleta-page #vista-inicio.vista-entrando,
+body.ruleta-page #vista-juego.vista-entrando,
+body.ruleta-page #vista-fin.vista-entrando {
+  animation: ruleta-fade-in .18s ease-out both !important;
+  transform: none !important;
+}
