@@ -32,13 +32,10 @@ function completadoresActuales(pack) {
 }
 
 function guardarCompletadoresPrevios(pack) {
-  const anteriores = Array.isArray(pack.completadosAntesDeCaducar) ? pack.completadosAntesDeCaducar : [];
-  const todos = new Map();
-  [...anteriores, ...completadoresActuales(pack)].forEach((nombre) => {
-    const clave = claveJugador(nombre);
-    if (clave && !todos.has(clave)) todos.set(clave, String(nombre).trim());
-  });
-  pack.completadosAntesDeCaducar = [...todos.values()];
+  // Se congela una sola vez, al activar por primera vez la fecha límite.
+  // Cambiar la fecha más adelante no añade automáticamente completions posteriores.
+  if (Array.isArray(pack.completadosAntesDeCaducar)) return;
+  pack.completadosAntesDeCaducar = completadoresActuales(pack);
 }
 
 function h(tag, cls, txt) {
