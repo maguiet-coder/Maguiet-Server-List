@@ -1080,7 +1080,8 @@ const NIVELES = [
   }
 ];
 
-// PACKS: quien completa TODOS los niveles de un pack gana sus puntos extra.
+// PACKS: quien completa TODOS los niveles antes de fechaFin gana sus puntos extra.
+// fechaFin (opcional): YYYY-MM-DD, último día incluido. completadosAntesDeCaducar conserva bonus ya obtenidos.
 const PACKS = [
   {
     "nombre": "Maguiet Pack",
@@ -1121,11 +1122,15 @@ const PACKS = [
   },
   {
     "nombre": "Christmas Pack ",
-    "puntos": 50,
+    "puntos": 75,
     "niveles": [
       "Frosbite Meadow",
       "Christmas Is Here",
       "Noel Electra "
+    ],
+    "fechaFin": "2027-01-10",
+    "completadosAntesDeCaducar": [
+      "YtNeux"
     ]
   }
 ];
