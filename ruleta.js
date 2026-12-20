@@ -35,29 +35,28 @@ let cambioVistaTimer = 0;
 
 function vista(nombre) {
   const destino = $("vista-" + nombre);
-  const vistas = ["inicio", "juego", "fin"].map((v) => $("vista-" + v));
-  const actual = vistas.find((v) => !v.hidden);
-  if (actual === destino) return;
+  const vistas = ["inicio", "juego", "fin"].map((v) => $("vista-" + v)).filter(Boolean);
+  if (!destino) return;
 
+  // Cambio atómico: nunca mantener dos paneles visibles durante la transición.
   window.clearTimeout(cambioVistaTimer);
-  if (!actual) {
-    destino.hidden = false;
-    destino.classList.add("vista-entrando");
-    cambioVistaTimer = window.setTimeout(() => destino.classList.remove("vista-entrando"), 360);
-    return;
-  }
+  vistas.forEach((panel) => {
+    if (panel !== destino) {
+      panel.hidden = true;
+      panel.classList.remove("vista-saliendo", "vista-entrando");
+    }
+  });
 
-  actual.classList.remove("vista-entrando");
-  actual.classList.add("vista-saliendo");
+  destino.hidden = false;
+  destino.classList.remove("vista-saliendo", "vista-entrando");
+  if (sinMovimiento) return;
+  // Reinicia la animación incluso al volver a una vista ya visitada.
+  void destino.offsetWidth;
+  destino.classList.add("vista-entrando");
   cambioVistaTimer = window.setTimeout(() => {
-    actual.hidden = true;
-    actual.classList.remove("vista-saliendo");
-    destino.hidden = false;
-    destino.classList.add("vista-entrando");
-    cambioVistaTimer = window.setTimeout(() => destino.classList.remove("vista-entrando"), 360);
-  }, 170);
+    destino.classList.remove("vista-entrando");
+  }, 340);
 }
-
 /* ---------- Inicio ---------- */
 
 function pintarFiltros() {
@@ -96,9 +95,9 @@ function pintarInicio() {
 
 function siguiente() {
   if (!run.bolsa.length) {
-    run.bolsa = mezclar(run.pool);
-    // Evita que el nivel que acaba de salir se repita justo después
-    if (run.pool.length > 1 && run.actual && run.bolsa[run.bolsa.length - 1].nivel === run.actual.nivel) run.bolsa.reverse();
+    // Baraja sin colocar el nivel actual como primera extracción.
+    const disponibles = run.pool.filter((x) => !run.actual || x.nivel !== run.actual.nivel);
+    run.bolsa = mezclar(disponibles.length ? disponibles : run.pool);
   }
   return run.bolsa.pop();
 }
@@ -242,18 +241,31 @@ function guardarPartida() {
 function cargarPartida() {
   try {
     const s = JSON.parse(leerLS(CLAVE_PARTIDA));
-    if (!s) return null;
-    const por = (nombre) => todos.find((x) => x.nivel.nombre === nombre);
-    const actual = por(s.a);
-    const p = todos.filter((x) => s.d.includes(x.nivel.dificultad));
-    if (!actual || !p.length) return null;
-    return {
-      pool: p, bolsa: s.bolsa.map(por).filter(Boolean), pct: s.pct, saltos: s.saltos, actual, dificultades: s.d,
-      historial: s.h.map((x) => ({ item: por(x.n), pct: x.p })).filter((x) => x.item)
-    };
-  } catch (e) { return null; }
-}
+    if (!s || !Array.isArray(s.d) || !Array.isArray(s.bolsa) || !Array.isArray(s.h)) return null;
+    if (!Number.isInteger(s.pct) || s.pct < 1 || s.pct > 100) return null;
+    if (!Number.isInteger(s.saltos) || s.saltos < 0 || s.saltos > SALTOS_MAX) return null;
 
+    const dificultades = s.d.filter((d) => DIFICULTADES.includes(d));
+    if (!dificultades.length) return null;
+    const por = (nombre) => todos.find((x) => x.nivel.nombre === nombre);
+    const p = todos.filter((x) => dificultades.includes(x.nivel.dificultad));
+    const actual = por(s.a);
+    if (!actual || !p.includes(actual)) return null;
+
+    return {
+      pool: p,
+      bolsa: s.bolsa.map(por).filter((x) => x && p.includes(x)),
+      pct: s.pct,
+      saltos: s.saltos,
+      actual,
+      dificultades,
+      historial: s.h.map((x) => ({ item: por(x.n), pct: x.p }))
+        .filter((x) => x.item && p.includes(x.item) && Number.isInteger(x.p) && x.p >= 1 && x.p <= 100)
+    };
+  } catch (e) {
+    return null;
+  }
+}
 $("continuar").addEventListener("click", () => {
   const guardada = cargarPartida();
   if (!guardada) return;
