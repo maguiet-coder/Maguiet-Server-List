@@ -871,3 +871,13 @@ body {
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
+
+/* ---------- Fecha de caducidad de packs ---------- */
+.ed-list input[type="date"] { min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--deep); color: var(--text); color-scheme: dark; font: inherit; }
+.pack-head { align-items: center; }
+.pack-status { display: inline-flex; align-items: center; min-height: 28px; padding: .2rem .7rem; border: 1px solid rgba(var(--msl-accent-rgb), .35); border-radius: 999px; background: rgba(var(--msl-accent-rgb), .1); color: var(--orange); font-size: .76rem; font-weight: 700; white-space: nowrap; }
+.pack-status.caducado { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.055); color: var(--muted); }
+.pack-caducado { border-color: rgba(255,255,255,.11); background: linear-gradient(145deg, rgba(42,42,48,.84), rgba(27,27,32,.92)); }
+.pack-caducado .points { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.055); color: var(--muted); }
+.pack-caducado .pack-levels { opacity: .78; }
+@media (max-width: 560px) { .pack-head { align-items: flex-start; } .pack-status { white-space: normal; } }

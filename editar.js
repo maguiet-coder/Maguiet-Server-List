@@ -18,6 +18,25 @@ const fechaHoy = () => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 const fechaBonita = (f) => String(f).split("-").reverse().join("/");
+const claveJugador = (nombre) => String(nombre || "").trim().toLocaleLowerCase();
+
+function completadoresActuales(pack) {
+  if (!pack || !Array.isArray(pack.niveles) || !pack.niveles.length) return [];
+  const listas = pack.niveles.map((nombre) => {
+    const nivel = niveles.find((n) => n.nombre === nombre);
+    if (!nivel) return new Map();
+    return new Map((nivel.leaderboard || []).map((r) => [claveJugador(r.jugador), String(r.jugador || "").trim()]).filter(([clave, nombre]) => clave && nombre));
+  });
+  if (listas.some((lista) => !lista.size)) return [];
+  return [...listas[0].entries()].filter(([clave]) => listas.every((lista) => lista.has(clave))).map(([, nombre]) => nombre);
+}
+
+function guardarCompletadoresPrevios(pack) {
+  // Se congela una sola vez, al activar por primera vez la fecha límite.
+  // Cambiar la fecha más adelante no añade automáticamente completions posteriores.
+  if (Array.isArray(pack.completadosAntesDeCaducar)) return;
+  pack.completadosAntesDeCaducar = completadoresActuales(pack);
+}
 
 function h(tag, cls, txt) {
   const e = document.createElement(tag);
@@ -155,6 +174,11 @@ function detectar() {
     if (!b) { add("pack", `Nuevo pack: ${p.nombre} (+${p.puntos} pts por completar ${p.niveles.join(", ") || "sus niveles"}).`); return; }
     if (b.nombre !== p.nombre) add("pack", `Pack renombrado: ${b.nombre} → ${p.nombre}.`);
     if (b.puntos !== p.puntos) add("pack", `${p.nombre}: bonus ${b.puntos} → ${p.puntos} pts.`);
+    if ((b.fechaFin || "") !== (p.fechaFin || "")) {
+      add("pack", p.fechaFin
+        ? `${p.nombre}: fecha límite ${b.fechaFin ? fechaBonita(b.fechaFin) : "sin caducidad"} → ${fechaBonita(p.fechaFin)}.`
+        : `${p.nombre}: se ha quitado la fecha de caducidad.`);
+    }
     const viejos = b.niveles.map((x) => renombres.get(x) || x).sort().join("|");
     if (viejos !== p.niveles.slice().sort().join("|")) add("pack", `${p.nombre}: niveles del pack → ${p.niveles.join(", ") || "ninguno"}.`);
   });
@@ -261,7 +285,14 @@ function pintarPacks() {
     const fila = h("div", "row");
     fila.append(campo("Nombre del pack", p.nombre, (v) => { p.nombre = v; a.poner(v || "Pack nuevo"); }),
       campo("Puntos extra", p.puntos, (v) => { p.puntos = Number(v) || 0; }, "number"));
-    a.cuerpo.append(fila, h("p", "hint", "Niveles del pack (hay que pasárselos todos para ganar el bonus):"));
+    const fechaLimite = campo("Fecha límite (último día válido; vacío = sin caducidad)", p.fechaFin || "", (v) => {
+      if (!v) { delete p.fechaFin; delete p.completadosAntesDeCaducar; return; }
+      p.fechaFin = v;
+      guardarCompletadoresPrevios(p);
+    }, "date");
+    a.cuerpo.append(fila, fechaLimite,
+      h("p", "hint", "La fecha incluye todo ese día. Los jugadores que ya habían completado el pack conservan el bonus; después de caducar, las nuevas completions necesitan tener fecha registrada y ser anteriores o iguales al límite."),
+      h("p", "hint", "Niveles del pack (hay que pasárselos todos para ganar el bonus):"));
     niveles.forEach((n) => {
       const l = h("label", "chk");
       const cb = h("input");
@@ -323,7 +354,8 @@ const textoNiveles = () =>
   "// Dificultades: Easy Demon, Medium Demon, Hard Demon, Insane Demon, Extreme Demon.\n" +
   "// Cada jugador de \"leaderboard\" es { \"jugador\": \"Nombre\", \"fecha\": \"opcional\" }.\n\n" +
   "const NIVELES = " + JSON.stringify(niveles, null, 2) + ";\n\n" +
-  "// PACKS: quien completa TODOS los niveles de un pack gana sus puntos extra.\n" +
+  "// PACKS: quien completa TODOS los niveles antes de fechaFin gana sus puntos extra.\n" +
+  "// fechaFin (opcional): YYYY-MM-DD, último día incluido. completadosAntesDeCaducar conserva bonus ya obtenidos.\n" +
   "const PACKS = " + JSON.stringify(packs, null, 2) + ";\n";
 
 const textoCambios = () =>

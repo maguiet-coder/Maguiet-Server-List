@@ -6,7 +6,32 @@ const Jug = (function () {
   const logros = () => (typeof LOGROS === "undefined" ? [] : LOGROS);
   const categorias = () => (typeof CATEGORIAS === "undefined" ? [] : CATEGORIAS);
   const totalNiveles = () => (typeof NIVELES === "undefined" ? 0 : NIVELES.length);
-  const totalPacks = () => (typeof PACKS === "undefined" ? 0 : PACKS.length);
+  const fechaHoyISO = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  const fechaISO = (valor) => {
+    const s = String(valor || "").trim(); let y, m, d;
+    let match = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (match) [, y, m, d] = match;
+    else { match = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/); if (!match) return ""; [, d, m, y] = match; }
+    y = Number(y); m = Number(m); d = Number(d);
+    const fecha = new Date(Date.UTC(y, m - 1, d));
+    if (fecha.getUTCFullYear() !== y || fecha.getUTCMonth() !== m - 1 || fecha.getUTCDate() !== d) return "";
+    return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  };
+  const packCaducado = (pack) => { const fin = fechaISO(pack && pack.fechaFin); return !!fin && fechaHoyISO() > fin; };
+  const packsActivos = () => (typeof PACKS === "undefined" ? [] : PACKS).filter((p) => !packCaducado(p));
+  const totalPacks = () => packsActivos().length;
+  const packElegibleParaJugador = (pack, jugador) => {
+    if (!packCaducado(pack)) return true;
+    const nombre = String(jugador.nombre || "").trim().toLocaleLowerCase();
+    const previos = Array.isArray(pack.completadosAntesDeCaducar) ? pack.completadosAntesDeCaducar : [];
+    if (previos.some((x) => String(x || "").trim().toLocaleLowerCase() === nombre)) return true;
+    const fin = fechaISO(pack.fechaFin);
+    return pack.niveles.every((nivelNombre) => {
+      const completion = jugador.completions.find((c) => c.nivel.nombre === nivelNombre);
+      const fecha = fechaISO(completion && completion.fecha);
+      return !!fecha && fecha <= fin;
+    });
+  };
   const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); // 10000 -> 10.000
   // Cuántas personas distintas se han pasado un nivel
   const victores = (nivel) => new Set((nivel.leaderboard || []).map((r) => String(r.jugador || "").trim().toLowerCase()).filter(Boolean)).size;
@@ -45,7 +70,7 @@ const Jug = (function () {
       j.creados = niveles.filter((n) => String(n.creador || "").trim().toLowerCase() === j.nombre.toLowerCase()).length;
       const hechos = j.completions.map((c) => c.nivel.nombre);
       packs.forEach((p) => {
-        if (p.niveles.length && p.niveles.every((n) => hechos.includes(n))) {
+        if (p.niveles.length && p.niveles.every((n) => hechos.includes(n)) && packElegibleParaJugador(p, j)) {
           j.packs.push(p);
           j.puntos += pts(p.puntos);
         }
@@ -76,8 +101,8 @@ const Jug = (function () {
       case "variedad": return j.difs.size >= l.valor;
       case "cuantos": return j.completions.filter((c) => ORDEN_DIF.indexOf(c.nivel.dificultad) >= ORDEN_DIF.indexOf(l.valor)).length >= l.cantidad;
       case "todosNiveles": return totalNiveles() >= 3 && j.completions.length === totalNiveles();
-      case "todosPacks": return totalPacks() >= 1 && j.packs.length === totalPacks();
-      case "todo": return totalNiveles() >= 3 && j.completions.length === totalNiveles() && totalPacks() >= 1 && j.packs.length === totalPacks();
+      case "todosPacks": return totalPacks() >= 1 && packsActivos().every((p) => j.packs.includes(p));
+      case "todo": return totalNiveles() >= 3 && j.completions.length === totalNiveles() && totalPacks() >= 1 && packsActivos().every((p) => j.packs.includes(p));
       case "hardestPts": return pts(j.hardest.nivel.puntos) >= l.valor;
       case "podioNivel": return j.completions.some((c) => c.orden < l.valor);
       case "unico": return j.completions.some((c) => victores(c.nivel) === 1);
@@ -144,8 +169,8 @@ const Jug = (function () {
       case "variedad": return `Pásate al menos un nivel de ${v} dificultades distintas, de Easy Demon a Extreme Demon. Una dificultad cuenta en cuanto te has pasado un nivel de ella.`;
       case "cuantos": return `Pásate ${l.cantidad} niveles distintos de dificultad ${v}${v === "Extreme Demon" ? "" : " o más difícil"}. Cuentan todos los que hayas completado de esa dificultad hacia arriba.`;
       case "todosNiveles": return "Pásate absolutamente todos los niveles de la lista (hace falta que haya al menos 3). Si se añade un nivel nuevo, tendrás que pasártelo también para conservarlo.";
-      case "todosPacks": return "Completa todos los packs que haya en la web, con todos los niveles de cada uno. Si se añade un pack nuevo, tendrás que completarlo también para conservar el logro.";
-      case "todo": return "Pásate todos los niveles de la lista y completa todos los packs. Es el logro más difícil de conservar: cualquier nivel o pack nuevo te obliga a ponerte al día.";
+      case "todosPacks": return "Completa todos los packs que estén disponibles, con todos sus niveles. Los packs caducados dejan de contar como pendientes para este logro."
+      case "todo": return "Pásate todos los niveles de la lista y completa todos los packs disponibles. Es el logro más difícil de conservar: cualquier nivel o pack nuevo te obliga a ponerte al día."
       case "hardestPts": return `Que el nivel que más puntos te da, tu Hardest Completion, valga ${fmt(v)} puntos o más. Cuanto más difícil el nivel, más puntos da.`;
       case "podioNivel": return `Sé uno de los ${v} primeros de la leaderboard de algún nivel, es decir, de las primeras personas en pasárselo. Cuenta el orden en que aparecen en la leaderboard de ese nivel.`;
       case "unico": return "Sé la única persona de la leaderboard de algún nivel. Se pierde en cuanto otro jugador se lo pase, así que cuanto más difícil sea el nivel, más durará.";
