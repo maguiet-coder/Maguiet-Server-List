@@ -174,6 +174,9 @@ function detectar() {
     if (!b) { add("pack", `Nuevo pack: ${p.nombre} (+${p.puntos} pts por completar ${p.niveles.join(", ") || "sus niveles"}).`); return; }
     if (b.nombre !== p.nombre) add("pack", `Pack renombrado: ${b.nombre} → ${p.nombre}.`);
     if (b.puntos !== p.puntos) add("pack", `${p.nombre}: bonus ${b.puntos} → ${p.puntos} pts.`);
+    if ((b.tipo || "eterno") !== (p.tipo || "eterno")) add("pack", `${p.nombre}: tipo de pack ${b.tipo || "eterno"} → ${p.tipo || "eterno"}.`);
+    if ((b.icono || "") !== (p.icono || "")) add("pack", `${p.nombre}: emoji del pack actualizado.`);
+    if (!!b.destacado !== !!p.destacado) add("pack", p.destacado ? `${p.nombre}: marcado como evento destacado.` : `${p.nombre}: deja de estar destacado como evento.`);
     if ((b.fechaFin || "") !== (p.fechaFin || "")) {
       add("pack", p.fechaFin
         ? `${p.nombre}: fecha límite ${b.fechaFin ? fechaBonita(b.fechaFin) : "sin caducidad"} → ${fechaBonita(p.fechaFin)}.`
@@ -285,24 +288,32 @@ function pintarPacks() {
     const fila = h("div", "row");
     fila.append(campo("Nombre del pack", p.nombre, (v) => { p.nombre = v; a.poner(v || "Pack nuevo"); }),
       campo("Puntos extra", p.puntos, (v) => { p.puntos = Number(v) || 0; }, "number"));
-    const fechaLimite = campo("Fecha límite (último día válido; vacío = sin caducidad)", p.fechaFin || "", (v) => {
-      if (!v) { delete p.fechaFin; delete p.completadosAntesDeCaducar; return; }
-      p.fechaFin = v;
-      guardarCompletadoresPrevios(p);
-    }, "date");
-    a.cuerpo.append(fila, fechaLimite,
-      h("p", "hint", "La fecha incluye todo ese día. Los jugadores que ya habían completado el pack conservan el bonus; después de caducar, las nuevas completions necesitan tener fecha registrada y ser anteriores o iguales al límite."),
-      h("p", "hint", "Niveles del pack (hay que pasárselos todos para ganar el bonus):"));
-    niveles.forEach((n) => {
-      const l = h("label", "chk");
-      const cb = h("input");
-      cb.type = "checkbox";
-      cb.checked = p.niveles.includes(n.nombre);
-      cb.addEventListener("change", () => {
-        p.niveles = cb.checked ? [...p.niveles, n.nombre] : p.niveles.filter((x) => x !== n.nombre);
-      });
-      l.append(cb, document.createTextNode(" " + (n.nombre || "(sin nombre)")));
-      a.cuerpo.appendChild(l);
+    const icono = campo("Emoji del pack", p.icono || "🎁", (v) => { p.icono = v.trim(); });
+    const tipoLabel = h("label", "", "Tipo de pack");
+    const tipo = h("select");
+    [["eterno", "Eterno"], ["temporada", "De temporada"]].forEach(([valor, nombre]) => { const o=h("option","",nombre);o.value=valor;tipo.appendChild(o); });
+    tipo.value = p.tipo === "temporada" ? "temporada" : "eterno";
+    const destacadoLabel = h("label", "chk"), destacado = h("input");
+    destacado.type="checkbox";destacado.checked=!!p.destacado;destacado.disabled=tipo.value!=="temporada";
+    destacado.addEventListener("change",()=>{p.destacado=destacado.checked;});
+    destacadoLabel.append(destacado,document.createTextNode(" Destacar como evento actual"));
+    tipo.addEventListener("change",()=>{
+      p.tipo=tipo.value;
+      if(p.tipo!=="temporada"){p.destacado=false;destacado.checked=false;destacado.disabled=true;}
+      else destacado.disabled=false;
+    });
+    const meta=h("div","row");meta.append(icono,tipoLabel,destacadoLabel);tipoLabel.appendChild(tipo);
+    const fechaLimite=campo("Fecha límite (último día válido; vacío = sin caducidad)",p.fechaFin||"",v=>{
+      if(!v){delete p.fechaFin;delete p.completadosAntesDeCaducar;return;}
+      p.fechaFin=v;guardarCompletadoresPrevios(p);
+    },"date");
+    a.cuerpo.append(fila,meta,fechaLimite,
+      h("p","hint","Los packs de temporada suelen tener fecha límite. Al caducar, conservan los bonus ya obtenidos pero no admiten nuevas completions."),
+      h("p","hint","Niveles del pack (hay que pasárselos todos para ganar el bonus):"));
+    niveles.forEach(n=>{
+      const l=h("label","chk"),cb=h("input");cb.type="checkbox";cb.checked=p.niveles.includes(n.nombre);
+      cb.addEventListener("change",()=>{p.niveles=cb.checked?[...p.niveles,n.nombre]:p.niveles.filter(x=>x!==n.nombre);});
+      l.append(cb,document.createTextNode(" "+(n.nombre||"(sin nombre)")));a.cuerpo.appendChild(l);
     });
     c.appendChild(a.caja);
   });
@@ -330,7 +341,7 @@ $("add-nivel").addEventListener("click", () => {
   $("ed-niveles").lastElementChild.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 $("add-pack").addEventListener("click", () => {
-  const nuevo = { nombre: "", puntos: 0, niveles: [] };
+  const nuevo = { nombre: "", puntos: 0, niveles: [], tipo: "eterno", icono: "🎁" };
   packs.push(nuevo);
   abiertos.add(nuevo);
   pintarPacks();
