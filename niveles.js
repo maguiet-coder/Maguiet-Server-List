@@ -1134,7 +1134,7 @@ const PACKS = [
     "niveles": [
       "Frosbite Meadow",
       "Christmas Is Here",
-      "Noel Electra"
+      "Noel Electra "
     ],
     "fechaFin": "2027-01-10",
     "completadosAntesDeCaducar": [
