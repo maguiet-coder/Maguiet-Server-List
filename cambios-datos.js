@@ -15,6 +15,16 @@ const CAMBIOS = [
   "texto": "Christmas Pack : fecha límite sin caducidad → 10/01/2027."
  },
  {
+  "fecha": "2026-12-20",
+  "tipo": "pack",
+  "texto": "Christmas Pack : bonus 50 → 75 pts."
+ },
+ {
+  "fecha": "2026-12-20",
+  "tipo": "pack",
+  "texto": "Christmas Pack : fecha límite sin caducidad → 10/01/2027."
+ },
+ {
   "fecha": "2026-12-08",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Problematic (#54, 40 pts, Easy Demon)."
