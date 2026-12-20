@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8">
   <script>
-(() => {
-  // Mantiene una pantalla neutra mientras se descargan recursos y se ejecutan scripts.
-  document.documentElement.classList.add("msl-loading");
-})();
+(() => { document.documentElement.classList.add("msl-loading"); })();
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logros · Maguiet Server List</title>
+  <meta name="theme-color" content="#19191e">
+  <title>Logros y recompensas · Maguiet Server List</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,29 +21,70 @@
     <span>Cargando</span>
   </div>
   <header class="site-header">
-    <h1>Logros</h1>
-    <p class="tagline">Los hitos que se pueden conseguir y quién ya los tiene.</p>
+    <p class="logros-eyebrow">Maguiet Server List · Sistema de recompensas</p>
+    <h1>Logros y recompensas</h1>
+    <p class="tagline">Completa retos, desbloquea insignias y suma puntos extra a tu posición en la Leaderboard.</p>
   </header>
 
-  <main>
-    <p class="hint logros-aviso">Esta web no tiene cuentas, así que no puede decirte cuáles has conseguido tú: es una guía. Los símbolos de cada jugador aparecen junto a su nombre en la <a href="leaderboard.html">Leaderboard</a>.</p>
-    <div id="logros-lista"></div>
-    <p id="list-empty" class="empty" hidden></p>
+  <main class="logros-main">
+    <section class="logros-hero" aria-label="Resumen del sistema de logros">
+      <div class="logros-hero-copy">
+        <span class="logros-hero-chip">Retos para todos los niveles</span>
+        <h2>Cada completion cuenta.</h2>
+        <p>Los logros se calculan automáticamente con las completions, los packs y los niveles registrados. Sus recompensas se suman a la puntuación de cada jugador.</p>
+        <p class="logros-regla">Los hitos de puntos y puestos se calculan antes del bonus de logros, para evitar cadenas de recompensas.</p>
+      </div>
+      <div class="logros-resumen" aria-live="polite">
+        <article class="logros-resumen-card">
+          <span>Logros disponibles</span>
+          <strong id="lg-total">—</strong>
+        </article>
+        <article class="logros-resumen-card">
+          <span>Desbloqueos registrados</span>
+          <strong id="lg-desbloqueos">—</strong>
+        </article>
+        <article class="logros-resumen-card logros-resumen-puntos">
+          <span>Bonus repartido</span>
+          <strong id="lg-bonus">—</strong>
+          <small>puntos extra entre jugadores</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="logros-controles" aria-label="Buscar y filtrar logros">
+      <label class="logros-busqueda">
+        <span class="visually-hidden">Buscar un logro</span>
+        <input id="logros-buscar" class="search" type="search" placeholder="Buscar por reto, categoría o recompensa…" autocomplete="off">
+      </label>
+      <label class="logros-filtro">
+        <span class="visually-hidden">Filtrar logros</span>
+        <select id="logros-filtro" class="search">
+          <option value="todos">Todos los logros</option>
+          <option value="conseguidos">Conseguidos por alguien</option>
+          <option value="pendientes">Aún sin conseguir</option>
+        </select>
+      </label>
+    </section>
+
+    <div id="logros-lista" aria-live="polite"></div>
+    <p id="list-empty" class="empty" hidden>No hay logros que coincidan con la búsqueda.</p>
+    <p class="logros-nota-final">Las recompensas se recalculan a partir de los datos publicados. Los puntos de logros no sustituyen a los puntos de los niveles ni a los bonus de packs: se añaden a ellos.</p>
   </main>
 
   <dialog id="logro-dialog" class="level-dialog logro-dialog" aria-labelledby="lg-nombre">
     <button class="close" id="lg-cerrar" type="button" aria-label="Cerrar">&times;</button>
-    <div class="lg-cab">
+    <div class="lg-modal-top">
       <span class="lg-emoji" id="lg-emoji" aria-hidden="true"></span>
-      <div>
+      <div class="lg-modal-heading">
         <p class="hint" id="lg-tema"></p>
         <h2 id="lg-nombre"></h2>
       </div>
     </div>
+    <div class="lg-recompensa" id="lg-recompensa"></div>
     <p class="lg-larga" id="lg-larga"></p>
     <h3 class="panel-title" id="lg-titulo-quien"></h3>
     <ul id="lg-quien" class="row-list"></ul>
-    <p class="empty" id="lg-vacio">Todavía nadie lo ha conseguido. ¡Podrías ser el primero!</p>
+    <p class="empty" id="lg-vacio" hidden>Todavía nadie ha conseguido este logro con los datos registrados.</p>
   </dialog>
 
   <script src="niveles.js"></script>
