@@ -1478,3 +1478,152 @@ body.ruleta-page #vista-fin.vista-entrando {
   .pack-nivel-nombre { font-size: .77rem; }
   .pack-nivel-meta { font-size: .66rem; }
 }
+
+
+/* ---------- Historial de cambios: fechas claras y filtro compacto ---------- */
+.cambios-main { display: grid; gap: 1rem; padding-bottom: 4rem; }
+.cambios-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(47,47,54,.78), rgba(28,28,34,.82));
+}
+.cambios-resumen {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cambios-filtro {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 230px);
+  align-items: center;
+  gap: .6rem;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.cambios-filtro .search {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: .5rem .85rem;
+  font-size: .84rem;
+}
+#cambios-list { display: grid; gap: 1rem; min-width: 0; }
+.cambios-periodo {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(43,43,50,.78), rgba(28,28,34,.82));
+  box-shadow: 0 7px 22px rgba(0,0,0,.15);
+}
+.cambios-periodo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.cambios-periodo-copy {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+.cambios-periodo-total,
+.cambios-dia-total {
+  flex: none;
+  padding: .2rem .55rem;
+  border: 1px solid rgba(var(--msl-accent-rgb),.28);
+  border-radius: 999px;
+  background: rgba(var(--msl-accent-rgb),.08);
+  color: var(--msl-accent-light);
+  font-size: .7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cambios-periodo-desc { font-size: .78rem; }
+.cambios-fechas { display: grid; gap: .85rem; min-width: 0; }
+.cambios-dia { display: grid; gap: .45rem; min-width: 0; }
+.cambios-dia-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.cambios-dia .fecha-titulo {
+  margin: 0;
+  color: var(--msl-accent-light);
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.cambios-list { gap: .4rem; }
+.cambios-list > li {
+  display: grid;
+  grid-template-columns: minmax(105px, 130px) minmax(0, 1fr);
+  align-items: center;
+  justify-content: initial;
+  gap: .55rem .85rem;
+  min-width: 0;
+  padding: .62rem .75rem;
+  border-color: rgba(255,255,255,.065);
+  border-radius: 12px;
+  background: rgba(7,7,10,.2);
+  font-size: .86rem;
+}
+.cambios-list .chip {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  font-size: .69rem;
+}
+.cambio-texto {
+  min-width: 0;
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cambio-texto strong { color: var(--msl-accent-light); }
+.cambios-list .cambio-nivel { border-left: 2px solid rgba(var(--msl-accent-rgb),.55); }
+.cambios-antiguos { margin: 0; }
+.cambios-antiguos > summary {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: .65rem .9rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  background: rgba(43,43,50,.76);
+  color: var(--text);
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cambios-antiguos[open] > summary { margin-bottom: .8rem; border-color: rgba(var(--msl-accent-rgb),.32); }
+.cambios-antiguos-cuerpo { display: grid; gap: .9rem; }
+@media (max-width: 620px) {
+  .cambios-toolbar { align-items: stretch; padding: .8rem; }
+  .cambios-filtro { grid-template-columns: minmax(0,1fr); gap: .3rem; }
+  .cambios-filtro .search { max-width: none; }
+  .cambios-periodo { padding: .8rem; border-radius: 16px; }
+  .cambios-list > li {
+    grid-template-columns: minmax(0,1fr);
+    gap: .35rem;
+    padding: .6rem .65rem;
+  }
+  .cambios-list .chip { justify-self: start; }
+}
