@@ -266,89 +266,6 @@ body.msl-listo .level-list > li {
   to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
-/* Top 10 de niveles: color y brillo propios para cada escalón. */
-#level-list > li.top-level { --top-tint: rgba(255, 162, 79, .13); --top-border: rgba(255, 162, 79, .48); --top-glow: rgba(255, 162, 79, .10); }
-#level-list > li.top-level-1 { --top-tint: rgba(255, 207, 100, .19); --top-border: rgba(255, 220, 130, .9); --top-glow: rgba(255, 194, 70, .29); }
-#level-list > li.top-level-2 { --top-tint: rgba(213, 226, 242, .15); --top-border: rgba(213, 226, 242, .76); --top-glow: rgba(191, 212, 239, .2); }
-#level-list > li.top-level-3 { --top-tint: rgba(214, 151, 105, .16); --top-border: rgba(224, 160, 111, .78); --top-glow: rgba(205, 124, 76, .2); }
-#level-list > li.top-level-4 { --top-tint: rgba(255, 157, 83, .14); --top-border: rgba(255, 157, 83, .66); --top-glow: rgba(255, 157, 83, .16); }
-#level-list > li.top-level-5 { --top-tint: rgba(255, 170, 94, .13); --top-border: rgba(255, 170, 94, .62); --top-glow: rgba(255, 170, 94, .15); }
-#level-list > li.top-level-6 { --top-tint: rgba(255, 178, 109, .12); --top-border: rgba(255, 178, 109, .59); --top-glow: rgba(255, 178, 109, .14); }
-#level-list > li.top-level-7 { --top-tint: rgba(255, 184, 120, .11); --top-border: rgba(255, 184, 120, .56); --top-glow: rgba(255, 184, 120, .13); }
-#level-list > li.top-level-8 { --top-tint: rgba(255, 190, 132, .10); --top-border: rgba(255, 190, 132, .53); --top-glow: rgba(255, 190, 132, .12); }
-#level-list > li.top-level-9 { --top-tint: rgba(255, 196, 143, .095); --top-border: rgba(255, 196, 143, .5); --top-glow: rgba(255, 196, 143, .11); }
-#level-list > li.top-level-10 { --top-tint: rgba(255, 202, 153, .09); --top-border: rgba(255, 202, 153, .46); --top-glow: rgba(255, 202, 153, .10); }
-
-#level-list > li.top-level .level-card {
-  border-color: var(--top-border);
-  background: linear-gradient(112deg, var(--top-tint), rgba(38, 38, 44, .96) 58%);
-  box-shadow: 0 8px 26px rgba(0,0,0,.25), 0 0 20px var(--top-glow), inset 0 1px 0 rgba(255,255,255,.07);
-}
-#level-list > li.top-level .level-card::before {
-  opacity: 1;
-  background: var(--top-border);
-  box-shadow: 0 0 12px var(--top-glow);
-}
-#level-list > li.top-level .level-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 24%, rgba(255,255,255,.10) 48%, transparent 68%);
-  transform: translateX(-130%);
-  animation: top-level-sheen 7.5s ease-in-out infinite;
-  animation-delay: calc(var(--top-index, 1) * -0.55s);
-}
-#level-list > li.top-level-1 .level-card {
-  box-shadow: 0 10px 32px rgba(0,0,0,.3), 0 0 25px rgba(255,194,70,.23), inset 0 1px 0 rgba(255,255,255,.12);
-}
-#level-list > li.top-level-1 .rank { color: #ffdb82; text-shadow: 0 0 22px rgba(255,210,100,.42); }
-#level-list > li.top-level-2 .rank { color: #dce8f6; text-shadow: 0 0 18px rgba(204,222,244,.28); }
-#level-list > li.top-level-3 .rank { color: #e9b38d; text-shadow: 0 0 18px rgba(224,160,111,.3); }
-
-@keyframes top-level-sheen {
-  0% { transform: translateX(-130%); opacity: 0; }
-  18% { opacity: .72; }
-  100% { transform: translateX(130%); opacity: 0; }
-}
-
-/* Top 3 de la leaderboard: medallas discretas y un halo propio. */
-#player-list .player-card.top-player {
-  border-color: var(--player-border);
-  background: linear-gradient(105deg, var(--player-tint), rgba(38,38,44,.96) 55%);
-  box-shadow: 0 5px 20px rgba(0,0,0,.24), 0 0 17px var(--player-glow), inset 0 1px 0 rgba(255,255,255,.07);
-}
-#player-list .player-card.top-player::before {
-  opacity: 1;
-  background: var(--player-border);
-  box-shadow: 0 0 12px var(--player-glow);
-}
-#player-list .player-card.top-player-1 {
-  --player-border: rgba(255,220,130,.9);
-  --player-tint: rgba(255,207,100,.17);
-  --player-glow: rgba(255,194,70,.25);
-}
-#player-list .player-card.top-player-2 {
-  --player-border: rgba(213,226,242,.74);
-  --player-tint: rgba(213,226,242,.12);
-  --player-glow: rgba(191,212,239,.18);
-}
-#player-list .player-card.top-player-3 {
-  --player-border: rgba(224,160,111,.78);
-  --player-tint: rgba(214,151,105,.13);
-  --player-glow: rgba(205,124,76,.18);
-}
-#player-list .player-card.top-player-1 .player-rank { color: #ffdb82; }
-#player-list .player-card.top-player-2 .player-rank { color: #dce8f6; }
-#player-list .player-card.top-player-3 .player-rank { color: #e9b38d; }
-#player-list .player-card.top-player-1 { animation: msl-card-in .52s cubic-bezier(.18,.72,.22,1) both, top-player-pulse 4.8s ease-in-out 1s infinite; }
-@keyframes top-player-pulse {
-  0%, 100% { box-shadow: 0 5px 20px rgba(0,0,0,.24), 0 0 15px rgba(255,194,70,.16), inset 0 1px 0 rgba(255,255,255,.07); }
-  50% { box-shadow: 0 8px 26px rgba(0,0,0,.26), 0 0 25px rgba(255,194,70,.3), inset 0 1px 0 rgba(255,255,255,.1); }
-}
-
 /* Menú lateral: cada sección entra con retraso propio al desplegar el panel. */
 .nav-panel a {
   opacity: 0;
@@ -438,24 +355,9 @@ body.msl-listo .level-list > li {
 
 /* Accesibilidad y rendimiento: no animaciones costosas si el usuario las reduce. */
 @media (prefers-reduced-motion: reduce) {
-  #level-list > li.top-level .level-card::after,
-  #player-list .player-card.top-player-1 {
-    animation: none !important;
-  }
   .nav-panel.open a { animation: none !important; opacity: 1; transform: none; }
 }
 
-
-/* Las animaciones decorativas empiezan cuando el contenido ya está disponible. */
-#level-list > li.top-level .level-card::after { animation: none; }
-body.msl-listo #level-list > li.top-level .level-card::after {
-  animation: top-level-sheen 1.65s cubic-bezier(.2,.7,.25,1) both;
-  animation-delay: calc(var(--top-index, 1) * -0.55s);
-}
-#player-list .player-card.top-player-1 { animation: none; }
-body.msl-listo #player-list .player-card.top-player-1 {
-  animation: top-player-pulse 4.8s ease-in-out 1s infinite;
-}
 
 /* Con carga lenta, no gastamos ciclos animando elementos detrás del overlay. */
 html.msl-loading .level-list > li,
@@ -492,12 +394,7 @@ body.msl-listo .cambios-bloque {
 }
 
 /* El Top 1 de jugadores conserva su animación de entrada y luego pasa al pulso suave. */
-@media (prefers-reduced-motion: reduce) {
-  body.msl-listo #level-list > li.top-level .level-card::after,
-  body.msl-listo #player-list .player-card.top-player-1 {
-    animation: none !important;
-  }
-}
+
 
 
 /* Buscar en la lista no debe volver a reproducir la animación de entrada. */
@@ -881,3 +778,67 @@ body {
 .pack-caducado .points { border-color: rgba(255,255,255,.13); background: rgba(255,255,255,.055); color: var(--muted); }
 .pack-caducado .pack-levels { opacity: .78; }
 @media (max-width: 560px) { .pack-head { align-items: flex-start; } .pack-status { white-space: normal; } }
+/* ---------- Color siempre accesible, sin abrir el menú ---------- */
+.theme-dock {
+  position: fixed;
+  left: max(.85rem, env(safe-area-inset-left));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  z-index: 34;
+  display: grid;
+  gap: .28rem;
+  width: min(224px, calc(100vw - 5.2rem));
+  padding: .5rem .7rem .55rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: rgba(25,25,30,.88);
+  box-shadow: 0 8px 26px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: .9;
+  transition: opacity .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.theme-dock:hover, .theme-dock:focus-within {
+  opacity: 1;
+  border-color: rgba(var(--msl-accent-rgb),.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(var(--msl-accent-rgb),.08);
+}
+.theme-dock .nav-theme-head { margin: 0; gap: .5rem; font-size: .79rem; }
+.theme-dock .nav-theme-head label { color: var(--muted); }
+.theme-dock .nav-theme-head output { margin-left: auto; font-size: .72rem; }
+.theme-dock .nav-theme-scale { gap: .12rem; }
+.theme-dock .nav-theme-ends { font-size: .62rem; }
+.theme-dock .nav-theme-slider { height: 6px; margin: .25rem 0 .2rem; }
+.theme-dock .nav-theme-reset { flex: none; width: 25px; min-height: 25px; padding: 0; border-radius: 50%; font-size: .95rem; line-height: 1; }
+.theme-dock .nav-theme-reset:hover { transform: rotate(-35deg); }
+main { padding-bottom: 7rem; }
+
+/* ---------- Los colores de la lista se aplican a todas las tarjetas, incluidos los puestos altos ---------- */
+#level-list > li > .level-card {
+  border-color: rgba(var(--msl-accent-rgb), .34);
+  background: linear-gradient(112deg, rgba(var(--msl-accent-rgb), .15), rgba(var(--msl-accent-rgb), .055) 55%, rgba(34,34,40,.97));
+  box-shadow: 0 8px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+}
+#level-list > li > .level-card:hover {
+  border-color: var(--orange);
+  background: linear-gradient(112deg, rgba(var(--msl-accent-rgb), .22), rgba(var(--msl-accent-rgb), .085) 58%, rgba(38,38,44,.98));
+  box-shadow: 0 12px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(var(--msl-accent-rgb), .18);
+}
+#level-list .rank { color: var(--orange) !important; text-shadow: 0 0 16px rgba(var(--msl-accent-rgb), .2) !important; }
+#level-list .points { border-color: rgba(var(--msl-accent-rgb), .48); background: rgba(var(--msl-accent-rgb), .13); color: var(--msl-accent-light); }
+#level-list .level-card::before { background: var(--orange); box-shadow: none; }
+#level-list .level-card::after { content: none !important; animation: none !important; }
+
+/* Leaderboard: un solo tratamiento de color, sin podios metálicos ni pulsos. */
+#player-list .player-card {
+  border-color: rgba(var(--msl-accent-rgb), .28);
+  background: linear-gradient(112deg, rgba(var(--msl-accent-rgb), .12), rgba(var(--msl-accent-rgb), .045) 58%, rgba(34,34,40,.97));
+  box-shadow: 0 5px 20px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.06);
+  animation: none !important;
+}
+#player-list .player-rank { color: var(--orange) !important; text-shadow: 0 0 14px rgba(var(--msl-accent-rgb), .18) !important; }
+#player-list .player-card::before, #player-list .player-card::after { content: none !important; animation: none !important; }
+@media (max-width: 560px) {
+  .theme-dock { left: .65rem; bottom: .65rem; width: min(198px, calc(100vw - 5rem)); padding: .45rem .6rem .5rem; }
+  main { padding-bottom: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-dock, .theme-dock * { transition: none !important; } }
