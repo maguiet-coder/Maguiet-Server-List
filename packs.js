@@ -29,7 +29,7 @@ function tarjetaPack(pack,opciones={}){
   tituloWrap.append(eyebrow,titulo);identidad.append(icono,tituloWrap);
   const acciones=crear("div","pack-card-actions");
   const bonus=crear("span","pack-bonus"+(vencido?" is-closed":""),vencido?"Bonus cerrado · +"+fmtPuntos(pack.puntos)+" pts":"+"+fmtPuntos(pack.puntos)+" pts extra");
-  const estadoTexto=temporada?(vencido?"Caducado el "+fechaBonita(pack.fechaFin):(fechaValida(pack.fechaFin)?"Disponible hasta "+fechaBonita(pack.fechaFin):"En curso")):"Sin caducidad";
+  const estadoTexto=temporada?(vencido?"Caducado el "+fechaBonita(pack.fechaFin):(fechaValida(pack.fechaFin)?"Disponible hasta "+fechaBonita(pack.fechaFin) :"Disponible")):"Sin caducidad";
   const estado=crear("span","pack-status-new"+(vencido?" is-expired":""),estadoTexto);
   acciones.append(bonus,estado);head.append(identidad,acciones);
   const lista=crear("ul","pack-levels-new");let suma=0;
@@ -41,7 +41,7 @@ function tarjetaPack(pack,opciones={}){
     fila.append(texto,puntos);lista.appendChild(fila);
   });
   const resumen=crear("p","pack-summary");
-  if(vencido)resumen.textContent="Este evento terminó el "+fechaBonita(pack.fechaFin)+". Los bonus obtenidos antes de caducar se conservan; no se pueden conseguir nuevos bonus con completions posteriores.";
+  if(vencido)resumen.textContent="Este pack terminó el "+fechaBonita(pack.fechaFin)+". Los bonus obtenidos antes de caducar se conservan; no se pueden conseguir nuevos bonus con completions posteriores.";
   else{resumen.textContent="Completa todos los niveles para recibir "+fmtPuntos(pack.puntos)+" puntos extra. Reparto de niveles: "+fmtPuntos(suma)+" pts + bonus del pack: "+fmtPuntos(pack.puntos)+" pts.";if(temporada&&fechaValida(pack.fechaFin))resumen.textContent+=" Último día disponible: "+fechaBonita(pack.fechaFin)+".";}
   article.append(head,lista,resumen);return article;
 }
