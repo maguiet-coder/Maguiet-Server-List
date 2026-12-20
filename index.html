@@ -33,6 +33,39 @@
       <span>Todos los niveles ordenados por puesto &rarr;</span>
     </a>
 
+    <section class="hub-latest" aria-labelledby="latest-title">
+      <div class="hub-latest-head">
+        <div>
+          <p class="hub-latest-kicker">Lo último del servidor</p>
+          <h2 id="latest-title">Los cambios más recientes</h2>
+        </div>
+        <a class="hub-latest-all" href="cambios.html">Ver todos los cambios <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hub-latest-grid">
+        <article class="hub-latest-card hub-latest-level" aria-label="Último nivel añadido">
+          <a class="hub-latest-video" id="latest-video" href="cambios.html" aria-label="Ver el último nivel añadido">
+            <img id="latest-thumb" src="assets/favicon.png" alt="" width="480" height="270" loading="lazy" decoding="async">
+            <span class="hub-latest-play" aria-hidden="true"></span>
+          </a>
+          <div class="hub-latest-info">
+            <span class="hub-latest-label">Último nivel añadido</span>
+            <h3 id="latest-level-name">Cargando novedades…</h3>
+            <p class="hub-latest-meta" id="latest-level-data">Consulta la lista oficial</p>
+            <p class="hub-latest-date" id="latest-level-date"></p>
+            <a class="hub-latest-inline-link" href="cambios.html">Ver en Cambios <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="hub-latest-card hub-latest-pack" aria-label="Pack añadido más recientemente">
+          <span class="hub-latest-label">Pack más reciente</span>
+          <h3 id="latest-pack-name">Nuevos packs</h3>
+          <p class="hub-latest-pack-meta" id="latest-pack-data">Puntos extra al completar todos sus niveles.</p>
+          <a class="hub-latest-inline-link" href="packs.html">Explorar packs <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
     <div class="hub-grid">
       <a class="hub-btn" href="leaderboard.html"><strong>Leaderboard</strong><span>Clasificación de jugadores por puntos</span></a>
       <a class="hub-btn" href="logros.html"><strong>Logros</strong><span>Insignias e hitos de la Leaderboard</span></a>
@@ -43,6 +76,9 @@
     </div>
   </main>
 
+  <script src="niveles.js"></script>
+  <script src="cambios-datos.js"></script>
+  <script src="inicio.js"></script>
   <script src="nav.js"></script>
   <script src="particulas.js"></script>
   <script src="carga.js"></script>
