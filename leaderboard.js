@@ -123,10 +123,6 @@ jugadores.forEach((j, i) => {
   li.style.setProperty("--entry-index", String(Math.min(i, 18)));
   const fila = el("button", "level-card player-card");
   fila.type = "button";
-  if (puestoActual <= 3) {
-    fila.classList.add("top-player", `top-player-${puestoActual}`);
-    fila.style.setProperty("--entry-index", String(i));
-  }
 
   // Nombre con su mejor insignia de cada categoría (solo en esta leaderboard)
   const info = el("div", "card-info");
