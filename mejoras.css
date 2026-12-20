@@ -1258,7 +1258,9 @@ button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-g
  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.075) 48%,rgba(var(--msl-accent-rgb),.09) 53%,transparent 66%);
  background-size:220% 100%;background-position:150% 0;animation:top10-destello 7s ease-in-out infinite;
 }
-#level-list > li > .level-card.top-ten-level > * { position:relative;z-index:1; }
+#level-list > li > .level-card.top-ten-level .thumb,
+#level-list > li > .level-card.top-ten-level .card-info { position:relative;z-index:1; }
+#level-list > li > .level-card.top-ten-level .points { z-index:1; }
 #level-list > li > .level-card.top-ten-level .rank::after {
  content:"TOP 10";display:inline-flex;align-items:center;vertical-align:middle;margin-left:.55rem;padding:.22rem .48rem;
  border:1px solid rgba(var(--msl-accent-rgb),.45);border-radius:999px;background:rgba(var(--msl-accent-rgb),.13);
@@ -1311,4 +1313,4 @@ button.logro-card:hover { border-color:rgba(255,162,79,.65); background:linear-g
 .packs-empty{margin:0;padding:1rem 1.1rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);}
 @media(hover:hover)and(pointer:fine){.pack-card:not(.is-expired){transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}.pack-card:not(.is-expired):hover{transform:translateY(-2px);border-color:rgba(var(--msl-accent-rgb),.48);box-shadow:0 12px 30px rgba(0,0,0,.27),0 0 0 1px rgba(var(--msl-accent-rgb),.09);}}
 @media(max-width:620px){.packs-switch{gap:.3rem;padding:.3rem;}.packs-tab{min-height:46px;gap:.4rem;padding:.55rem .5rem;font-size:.82rem;}.pack-card{padding:.85rem;border-radius:18px;}.pack-icon{width:48px;height:48px;border-radius:15px;font-size:1.6rem;}.pack-card-head{align-items:flex-start;}.pack-card-actions{justify-content:flex-start;}.pack-level-row{align-items:flex-start;}}
-@media(prefers-reduced-motion:reduce){#level-list>.level-card.top-ten-level::after{animation:none;}.packs-tab,.pack-card{transition:none!important;}}
+@media(prefers-reduced-motion:reduce){#level-list>li>.level-card.top-ten-level::after{animation:none;}.packs-tab,.pack-card{transition:none!important;}}
