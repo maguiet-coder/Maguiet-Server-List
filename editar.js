@@ -323,7 +323,7 @@ function pintarPacks() {
 
     const normalizarBusqueda = (valor) => String(valor || "")
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("es")
       .trim();
 
@@ -345,10 +345,12 @@ function pintarPacks() {
       );
       opcion.dataset.busqueda = indiceBusqueda;
 
+      if (cb.checked) opcion.classList.add("is-selected");
       cb.addEventListener("change", () => {
         p.niveles = cb.checked
           ? [...p.niveles, n.nombre]
           : p.niveles.filter((x) => x !== n.nombre);
+        opcion.classList.toggle("is-selected", cb.checked);
         actualizarResumenNiveles();
       });
       return opcion;
