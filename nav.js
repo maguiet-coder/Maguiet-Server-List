@@ -274,10 +274,8 @@ function copiar(texto, hecho) {
   });
   window.addEventListener("resize", sincronizarViewport, { passive: true });
 
-  // El selector se integra en la cabecera en lugar de ocupar una esquina de la pantalla.
-  const cabecera = document.querySelector(".site-header");
-  if (cabecera) cabecera.appendChild(tema);
-  else document.body.appendChild(tema);
+  // El selector vuelve al menú lateral, debajo de los apartados de la web.
+  panel.appendChild(tema);
   document.body.append(btn, scrim, panel);
 })();
 
