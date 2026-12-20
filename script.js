@@ -30,7 +30,7 @@ function dibujar(filtro) {
     li.style.setProperty("--entry-index", String(Math.min(i, 18)));
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "level-card";
+    card.className = "level-card" + (puesto <= 10 ? " top-ten-level" : "");
     card.setAttribute("aria-label", `Abrir el nivel ${nivel.nombre}, puesto ${puesto}`);
 
     const thumb = document.createElement("div");
