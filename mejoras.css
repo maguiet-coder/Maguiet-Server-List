@@ -936,8 +936,8 @@ main { padding-bottom: 7rem; }
 /* ---------- Selector de color integrado en la cabecera ---------- */
 .site-header { position:relative; }
 .site-header > .theme-dock {
-  position:absolute; top:1rem; right:1.25rem; z-index:34;
-  display:grid; gap:.35rem; width:min(270px,calc(100vw - 6.5rem));
+  position:relative; top:auto; right:auto; bottom:auto; left:auto; z-index:34;
+  display:grid; gap:.35rem; width:min(270px,100%); margin:.9rem 0 0 auto;
   padding:.65rem .8rem .55rem;
   border:1px solid rgba(var(--msl-accent-rgb),.34); border-radius:17px;
   background:linear-gradient(135deg,rgba(var(--msl-accent-rgb),.13),rgba(25,25,30,.94) 56%);
@@ -968,7 +968,8 @@ main { padding-bottom: 7rem; }
 .site-header > .theme-dock .nav-theme-ends { color:var(--muted); font-size:.66rem; }
 @media (max-width:560px) {
   .site-header > .theme-dock {
-    top:.7rem; right:.7rem; width:min(235px,calc(100vw - 5.6rem));
+    top:auto; right:auto; bottom:auto; left:auto;
+    width:min(235px,100%); margin-top:.75rem;
     padding:.55rem .65rem .48rem; border-radius:14px;
   }
   .site-header > .theme-dock .nav-theme-head { gap:.35rem; font-size:.74rem; }
