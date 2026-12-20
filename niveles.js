@@ -1089,7 +1089,9 @@ const PACKS = [
     "niveles": [
       "Ultimate MortalTerra",
       "Bioluminescence"
-    ]
+    ],
+    "icono": "🐸",
+    "tipo": "eterno"
   },
   {
     "nombre": "RobTop Pack",
@@ -1098,7 +1100,9 @@ const PACKS = [
       "Clubstep",
       "Theory of everything 2",
       "Deadlocked"
-    ]
+    ],
+    "icono": "🎮",
+    "tipo": "eterno"
   },
   {
     "nombre": "Beginner Pack",
@@ -1109,28 +1113,35 @@ const PACKS = [
       "Platinum Adventure",
       "iSpyWithMyLittleEye",
       "iS"
-    ]
+    ],
+    "icono": "🌱",
+    "tipo": "eterno"
   },
   {
-    "nombre": "Apocalyptic triology",
+    "nombre": "Apocalyptic Trilogy",
     "puntos": 200,
     "niveles": [
       "Bloodbath",
       "aftermath",
       "Cataclysm"
-    ]
+    ],
+    "icono": "🌋",
+    "tipo": "eterno"
   },
   {
-    "nombre": "Christmas Pack ",
+    "nombre": "Christmas Pack",
     "puntos": 75,
     "niveles": [
       "Frosbite Meadow",
       "Christmas Is Here",
-      "Noel Electra "
+      "Noel Electra"
     ],
     "fechaFin": "2027-01-10",
     "completadosAntesDeCaducar": [
       "YtNeux"
-    ]
+    ],
+    "icono": "🎄",
+    "tipo": "temporada",
+    "destacado": true
   }
 ];
