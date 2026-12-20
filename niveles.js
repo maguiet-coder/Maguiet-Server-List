@@ -825,7 +825,7 @@ const NIVELES = [
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy"
       }
     ]
   },
