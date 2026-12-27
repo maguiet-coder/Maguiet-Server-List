@@ -504,6 +504,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "AXEL708"
+      },
+      {
+        "jugador": "Anexy_GD"
       }
     ]
   },
@@ -574,7 +577,7 @@ const NIVELES = [
     "dificultad": "Medium Demon",
     "leaderboard": [
       {
-        "jugador": "Anexy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "YtNeux"
@@ -797,7 +800,7 @@ const NIVELES = [
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       }
     ]
   },
@@ -819,7 +822,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "Shamyron"
@@ -838,7 +841,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       }
     ]
   },
@@ -851,7 +854,7 @@ const NIVELES = [
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Anexy"
+        "jugador": "Anexy_GD"
       }
     ]
   },
@@ -883,7 +886,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "Shamyron"
@@ -949,7 +952,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "Shamyron"
@@ -1006,7 +1009,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "Shamyron"
@@ -1031,7 +1034,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       },
       {
         "jugador": "Shamyron"
@@ -1059,7 +1062,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       }
     ]
   },
@@ -1100,11 +1103,11 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexzy"
+        "jugador": "Anexy_GD"
       }
     ]
   }
-];
+]
 
 // PACKS: quien completa TODOS los niveles antes de fechaFin gana sus puntos extra.
 // fechaFin (opcional): YYYY-MM-DD, último día incluido. completadosAntesDeCaducar conserva bonus ya obtenidos.
