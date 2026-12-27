@@ -491,6 +491,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -507,6 +510,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexy_QEPD"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1107,7 +1113,7 @@ const NIVELES = [
       }
     ]
   }
-]
+];
 
 // PACKS: quien completa TODOS los niveles antes de fechaFin gana sus puntos extra.
 // fechaFin (opcional): YYYY-MM-DD, último día incluido. completadosAntesDeCaducar conserva bonus ya obtenidos.
