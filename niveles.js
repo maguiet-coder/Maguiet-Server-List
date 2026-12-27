@@ -539,6 +539,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Aiman89"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -603,6 +606,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -619,6 +625,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -734,6 +743,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -794,6 +806,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
