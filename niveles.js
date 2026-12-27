@@ -506,7 +506,7 @@ const NIVELES = [
         "jugador": "AXEL708"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   },
@@ -577,7 +577,7 @@ const NIVELES = [
     "dificultad": "Medium Demon",
     "leaderboard": [
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "YtNeux"
@@ -800,7 +800,7 @@ const NIVELES = [
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   },
@@ -822,7 +822,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "Shamyron"
@@ -841,7 +841,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   },
@@ -854,7 +854,7 @@ const NIVELES = [
     "dificultad": "Easy Demon",
     "leaderboard": [
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   },
@@ -886,7 +886,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "Shamyron"
@@ -952,7 +952,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "Shamyron"
@@ -1009,7 +1009,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "Shamyron"
@@ -1034,7 +1034,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       },
       {
         "jugador": "Shamyron"
@@ -1062,7 +1062,7 @@ const NIVELES = [
         "jugador": "Aiman89"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   },
@@ -1103,7 +1103,7 @@ const NIVELES = [
         "jugador": "Maguiet"
       },
       {
-        "jugador": "Anexy_GD"
+        "jugador": "Anexy_QEDP"
       }
     ]
   }
