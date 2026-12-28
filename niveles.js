@@ -574,6 +574,9 @@ const NIVELES = [
       },
       {
         "jugador": "YtNeux"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -847,6 +850,9 @@ const NIVELES = [
       },
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -876,6 +882,9 @@ const NIVELES = [
     "leaderboard": [
       {
         "jugador": "Anexy_QEPD"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -911,6 +920,9 @@ const NIVELES = [
       },
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1034,6 +1046,9 @@ const NIVELES = [
       },
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1059,6 +1074,9 @@ const NIVELES = [
       },
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1084,6 +1102,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexy_QEPD"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1103,6 +1124,9 @@ const NIVELES = [
       },
       {
         "jugador": "Maguiet"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -1125,6 +1149,9 @@ const NIVELES = [
       },
       {
         "jugador": "Anexy_QEPD"
+      },
+      {
+        "jugador": "Rip_IanOficial"
       }
     ]
   }
