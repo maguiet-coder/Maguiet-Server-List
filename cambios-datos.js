@@ -5,6 +5,11 @@
 
 const CAMBIOS = [
  {
+  "fecha": "2026-12-28",
+  "tipo": "puesto",
+  "texto": "Noting: sube del puesto #59 al #54."
+ },
+ {
   "fecha": "2026-12-20",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Nine Circles (#38, 180 pts, Hard Demon)."
