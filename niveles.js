@@ -513,6 +513,9 @@ const NIVELES = [
       },
       {
         "jugador": "Rip_IanOficial"
+      },
+      {
+        "jugador": "Astral [GD]"
       }
     ]
   },
@@ -772,6 +775,22 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Noting",
+    "video": "https://youtu.be/DeSXTh06h40",
+    "id": "68061608",
+    "creador": "iriswolfx.",
+    "puntos": 35,
+    "dificultad": "Easy Demon",
+    "leaderboard": [
+      {
+        "jugador": "Anexy_QEPD"
+      },
+      {
+        "jugador": "Rip_IanOficial"
+      }
+    ]
+  },
+  {
     "nombre": "Shiver",
     "video": "https://youtu.be/TRcvzgpTMO8?si=cjeIVIpm3SEUruJx",
     "id": "56210242",
@@ -790,6 +809,9 @@ const NIVELES = [
       },
       {
         "jugador": "Shamyron"
+      },
+      {
+        "jugador": "Astral [GD]"
       }
     ]
   },
@@ -853,6 +875,9 @@ const NIVELES = [
       },
       {
         "jugador": "Rip_IanOficial"
+      },
+      {
+        "jugador": "Astral [GD]"
       }
     ]
   },
@@ -869,22 +894,6 @@ const NIVELES = [
       },
       {
         "jugador": "Anexy_QEPD"
-      }
-    ]
-  },
-  {
-    "nombre": "Noting",
-    "video": "https://youtu.be/DeSXTh06h40",
-    "id": "68061608",
-    "creador": "iriswolfx.",
-    "puntos": 35,
-    "dificultad": "Easy Demon",
-    "leaderboard": [
-      {
-        "jugador": "Anexy_QEPD"
-      },
-      {
-        "jugador": "Rip_IanOficial"
       }
     ]
   },
@@ -923,6 +932,9 @@ const NIVELES = [
       },
       {
         "jugador": "Rip_IanOficial"
+      },
+      {
+        "jugador": "Astral [GD]"
       }
     ]
   },
@@ -1077,6 +1089,9 @@ const NIVELES = [
       },
       {
         "jugador": "Rip_IanOficial"
+      },
+      {
+        "jugador": "Astral [GD]"
       }
     ]
   },
