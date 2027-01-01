@@ -851,6 +851,15 @@ const NIVELES = [
     ]
   },
   {
+    "nombre": "Chromatic",
+    "video": "https://youtu.be/5EkJjLDpW2M?si=YNHVGCqhH6gdjJrO",
+    "id": "105383537",
+    "creador": "StyphonTV ",
+    "puntos": 40,
+    "dificultad": "Easy Demon",
+    "leaderboard": []
+  },
+  {
     "nombre": "iSpyWithMyLittleEye",
     "video": "https://youtu.be/Ow7nDnZTbDw?si=sZwpqKisu6eFdejC",
     "id": "89886591",
