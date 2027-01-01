@@ -857,7 +857,11 @@ const NIVELES = [
     "creador": "StyphonTV ",
     "puntos": 40,
     "dificultad": "Easy Demon",
-    "leaderboard": []
+    "leaderboard": [
+      {
+        "jugador": "Rip_IanOficial"
+      }
+    ]
   },
   {
     "nombre": "iSpyWithMyLittleEye",
