@@ -851,7 +851,7 @@ const NIVELES = [
     ]
   },
   {
-    "nombre": "Chromatic",
+    "nombre": "Chromatique",
     "video": "https://youtu.be/5EkJjLDpW2M?si=YNHVGCqhH6gdjJrO",
     "id": "105383537",
     "creador": "StyphonTV ",
