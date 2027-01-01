@@ -6,6 +6,11 @@
 const CAMBIOS = [
  {
   "fecha": "2026-12-31",
+  "tipo": "renombrado",
+  "texto": "Nivel renombrado: Chromatic → Chromatique."
+ },
+ {
+  "fecha": "2026-12-31",
   "tipo": "nivel",
   "texto": "Nuevo nivel: Chromatic (#58, 40 pts, Easy Demon)."
  },
